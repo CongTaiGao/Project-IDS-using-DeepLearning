@@ -50,9 +50,9 @@ data/*
 
 | Dataset | Mục đích sử dụng chính | Tầng kiểm soát | Kiểu dữ liệu đầu vào | Mô hình áp dụng phù hợp |
 |----------|-------------------------|----------------|----------------------|--------------------------|
-| **Superviz25-SQL** | Kiểm thử và phát hiện chuyên sâu các dạng **SQL Injection** độc lập. | **Database Layer** (Truy vấn SQL) | Chuỗi câu lệnh SQL thô (`full_query`) | - Bi-LSTM / Bi-GRU Classifier<br>- LSTM Autoencoder<br>- Random Forest (TF-IDF) |
-| **SR-BH 2020** | Phát hiện đa dạng các loại **Web Attack** trên lưu lượng thực tế. | **Application / WAF Layer** | 24 đặc trưng số + HTTP Headers/Parameters | - Isolation Forest<br>- Random Forest<br>- GRU Classifier |
-| **CSIC 2010** | Đánh giá lưu lượng **HTTP Request** thô làm bộ dữ liệu baseline cho WAF. | **Network / HTTP Layer** | Raw HTTP Request (Method, URI, Body) | - Character-level LSTM<br>- Autoencoder Anomaly Detector |
+| **Superviz25-SQL** | Kiểm thử và phát hiện chuyên sâu các dạng **SQL Injection** độc lập. | **Database Layer** (Truy vấn SQL) | Chuỗi câu lệnh SQL thô (`full_query`) |  - Isolation Forest<br>- Random Forest<br>- LSTM Autoencoder<br>- Random Forest |
+| **SR-BH 2020** | Phát hiện đa dạng các loại **Web Attack** trên lưu lượng thực tế. | **Application / WAF Layer** | 24 đặc trưng số + HTTP Headers/Parameters |  - Isolation Forest<br>- Random Forest<br>- LSTM Autoencoder<br>- Random Forest |
+| **CSIC 2010** | Đánh giá lưu lượng **HTTP Request** thô làm bộ dữ liệu baseline cho WAF. | **Network / HTTP Layer** | Raw HTTP Request (Method, URI, Body) |  - Isolation Forest<br>- Random Forest<br>- LSTM Autoencoder<br>- Random Forest |
 
 ---
 
