@@ -1,3 +1,8 @@
+# Bỏ qua push dataset 
+git rm --cached data_capec_multilabel.csv
+git commit -m "Ignore data_capec_multilabel.csv"
+git push
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
