@@ -8,16 +8,15 @@ Tập dữ liệu xử lý: SR-BH20
 
 
 ### Chuẩn hóa dữ liệu
+***Format chuẩn hóa***: *<HTTP_METHOD> <REQUEST_URI> <HTTP_PROTOCOL> user_agent=<USER_AGENT> referer=<REFERER> host=<HOST> origin=<ORIGIN> cookie=<COOKIE> content_type=<CONTENT_TYPE> accept=<ACCEPT> accept_language=<ACCEPT_LANGUAGE> accept_encoding=<ACCEPT_ENCODING> do_not_track=<DO_NOT_TRACK> connection=<CONNECTION> body=<REQUEST_BODY>*
 
-| source_record_id | normalized_request | 000 - Norm | 272 - Prot | 242 - Code | 88 - OS Com | 126 - Path T | 66 - SQL Inj | 16 - Diction | 310 - Scann | 153 - Input | 248 - Comm | 274 - HTTP | 194 - Fake t | 34 - HTTP R | 33 - HTTP R |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 27 | get /blog/index.php/wp-json/oembed/1.0/embed?url=http://test-site.com/blog/index.php/registration/ | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 49 | get /blog/wp-login.php?action=register | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 58 | get /blog/index.php/wp-json/oembed/1.0/embed?url=http://test-site.com/blog/index.php/2020/04/04/hic-porro-nihil-non-rerum/ | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+![alt text](image-1.png)
 
 ---
 
 ### Tử điển ký tự
+
+![alt text](image-2.png)
 
 - Thống kê phân loại nhóm ký tự
 
