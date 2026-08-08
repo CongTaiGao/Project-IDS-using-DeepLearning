@@ -13,13 +13,6 @@
 
 ---
 
-**Mô tả đề tài**:
-
-Sự gia tăng của các kỹ thuật né tránh tấn công Web làm gia tăng rủi ro an ninh mạng, khiến bài toán phát hiện truy vấn bất thường trở nên phức tạp. Các kiến trúc Autoencoder tái tạo truyền thống thường gặp hiện tượng quá tổng quát hóa (Over-generalization) và ghi nhớ nhiễu (Memorization effect), dẫn đến việc tái tạo quá tốt các payload tấn công tinh vi và làm suy giảm độ chính xác. Đề tài đề xuất mô hình MS-1D-CNN-AE nâng cấp, tích hợp bộ lọc đặc trưng ẩn và cơ chế tối ưu gradient động cho bài toán phát hiện truy vấn Web bất thường.
-
-Mô hình giải quyết các hạn chế trên qua ba thành phần cốt lõi. Thứ nhất là khối Tích chập 1D Đa tỷ lệ (MS-1D-CNN) sử dụng các kích thước kernel 3, 5 và 7 để trích xuất song song ngữ cảnh ký tự từ chuỗi ngắn đến chuỗi dài. Thứ hai là khối Lọc đặc trưng ẩn (Latent Feature Gate) ứng dụng cơ chế cổng điều tiết tại Bottleneck, giúp tự động triệt tiêu các đặc trưng rác và nhiễu trước khi đưa qua Decoder tái tạo. Thứ ba là hàm Composite Loss kết hợp giữa Reconstruction Loss và Latent Consistency Loss. Mô hình ưu tiên sử dụng cơ chế điều chỉnh trọng số gradient động (Adaptive Gradient Weighting) dựa trên tỷ lệ Frobenius Norm của Gradient kết hợp EMA để cân bằng độ lớn gradient giữa hai thành phần loss nhằm hạn chế sự mất cân bằng trong quá trình tối ưu hóa. Trong trường hợp cơ chế Adaptive chưa đảm bảo tính ổn định hoặc hội tụ, mô hình chuyển sang sử dụng Fixed Composite Loss với trọng số λ cố định làm phương án thay thế nhằm đảm bảo tiến độ và tính ổn định của quá trình huấn luyện.
-
-
 ---
 
 ### Cấu trúc thư mục:
@@ -63,6 +56,6 @@ Google colab
 - **Một số tập dữ liệu khác**: CISC2010, Superviz25SQL
 
 ## Tuần 2
-
+[Thí nghiệm](src/README.md)
 
 *Nội dung đang cập nhật...*
