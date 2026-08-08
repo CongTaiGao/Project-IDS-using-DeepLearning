@@ -10,13 +10,13 @@ Tập dữ liệu xử lý: SR-BH20
 ### Chuẩn hóa dữ liệu
 ***Format chuẩn hóa***: *<HTTP_METHOD> <REQUEST_URI> <HTTP_PROTOCOL> user_agent=<USER_AGENT> referer=<REFERER> host=<HOST> origin=<ORIGIN> cookie=<COOKIE> content_type=<CONTENT_TYPE> accept=<ACCEPT> accept_language=<ACCEPT_LANGUAGE> accept_encoding=<ACCEPT_ENCODING> do_not_track=<DO_NOT_TRACK> connection=<CONNECTION> body=<REQUEST_BODY>*
 
-![alt text](image-1.png)
+![alt text](../docs/images/Preprocess/image-1.png)
 
 ---
 
 ### Tử điển ký tự
 
-![alt text](image-2.png)
+![alt text](../docs/images/Preprocess/image-2.png)
 
 - Thống kê phân loại nhóm ký tự
 
