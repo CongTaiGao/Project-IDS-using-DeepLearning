@@ -2,7 +2,7 @@
 ---
 ## *Tuần 2: Xử lý dữ liệu*
 
-Notebook (.ipynb):
+Mã nguồn: [notebook.ipynb](../../../src/notebook.ipynb)
 
 Tập dữ liệu xử lý: SR-BH20
 
@@ -59,6 +59,7 @@ Xây dựng pipeline tiền xử lý dữ liệu truy vấn Web/HTTP: làm sạc
 
 
 ![Lỗi dữ liệu](images/sv1_dulieuNull.png)
+
 *Hình ảnh dữ liệu rõng tại hàng 14412*
 
 ![Bảng thong ke lam sach](images/sv1_locdulieu.png)
@@ -191,6 +192,6 @@ char_to_index.update({
     for index, character in enumerate(sorted(characters), start=2)
 })
 ```
-*Code: Tạo bảng từ điển *
+*Code: Tạo bảng từ điển*
 
 

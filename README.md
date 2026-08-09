@@ -21,7 +21,7 @@ Project/
 │
 ├── datasets/    #Chứa các tập dữ liệu
 │
-├── docs/        #Chứa các tài liệu, báo cáo dự án
+├── docs/        #Chứa các tài liệu, log báo cáo dự án
 │
 ├── src/         #Chứa mã nguồn
 │
@@ -31,6 +31,11 @@ Project/
 ```
 
 ---
+
+
+## Tuần 2
+[Log Tiền xử lý dữ liệu SV1](docs/logs/week2/sv1.md)
+
 
 ## Tuần 1
 
@@ -55,7 +60,8 @@ Google colab
 
 - **Một số tập dữ liệu khác**: CISC2010, Superviz25SQL
 
-## Tuần 2
-[Thí nghiệm](src/README.md)
 
 *Nội dung đang cập nhật...*
+
+
+
