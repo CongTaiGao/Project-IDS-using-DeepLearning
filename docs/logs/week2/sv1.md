@@ -49,6 +49,26 @@ Xây dựng pipeline tiền xử lý dữ liệu truy vấn Web/HTTP: làm sạc
 ![Chuan hoa du lieu](images/sv1_chuanhoa.png)
 *Hình ảnh output sau khi chuẩn hóa*
 
+***Mã nguồn***: 
+
+```bash
+data["normalized_request"] = (
+    data[request_columns[0]] + " " +
+    data[request_columns[1]] + " " +
+    data[request_columns[2]]
+)
+
+for column in request_columns[3:]:
+    data["normalized_request"] += np.where(
+        data[column].eq(""),
+        "",
+        " " + column.removeprefix("request_") + "=" + data[column]
+    )
+```
+
+*Code: Ghép các trường cần thiết trong request*
+
+
 ---
 <a id="cleaning2"></a>
 ### 2.Kết quả thống kê làm sạch dữ liệu
@@ -89,22 +109,6 @@ data[request_columns] = (
 )
 ```
 *Code: Chuẩn hóa dữ liệu unicode, khử NULL, lowercase các ký tự*
-
-```bash
-data["normalized_request"] = (
-    data[request_columns[0]] + " " +
-    data[request_columns[1]] + " " +
-    data[request_columns[2]]
-)
-
-for column in request_columns[3:]:
-    data["normalized_request"] += np.where(
-        data[column].eq(""),
-        "",
-        " " + column.removeprefix("request_") + "=" + data[column]
-    )
-```
-*Code: Ghép các trường cần thiết trong request*
 
 ```bash
 before_deduplication = len(data)
