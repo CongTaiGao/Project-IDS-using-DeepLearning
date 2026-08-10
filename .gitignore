@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Claude
+.claude
+
+# Dữ liệu đã xử lý (dung lượng lớn, tái tạo được từ notebook.ipynb)
+datasets/processed/
+
+# Dữ liệu giải nén từ các file .zip/.rar gốc trong datasets/ (dung lượng lớn, tái tạo được bằng cách giải nén lại)
+datasets/SR-BH 2020/
+datasets/CISC2010/
+datasets/Superviz25SQL/
+datasets/*.csv
