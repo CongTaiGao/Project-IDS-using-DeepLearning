@@ -12,6 +12,7 @@ import os
 import re
 import time
 import pandas as pd
+import zipfile
 
 #VISUALIZE
 import matplotlib.pyplot as plt
@@ -67,7 +68,33 @@ def preprocess_web_logs(file_path):
     print(f"\nKích thước từ điển (gồm <PAD>, <UNK>): {len(char_to_index)}")
     return data, char_to_index
 
-data_path = os.path.join("..", "datasets", "data_capec_multilabel.csv") if os.path.basename(os.getcwd()) == "src" else os.path.join("datasets", "data_capec_multilabel.csv")
+def resolve_dataset_csv(datasets_dir, csv_name="data_capec_multilabel.csv", zip_name="SR-BH 2020.zip"):
+    # CSV đã có sẵn dạng phẳng (đã giải nén và đặt đúng chỗ từ trước)
+    flat_path = os.path.join(datasets_dir, csv_name)
+    if os.path.exists(flat_path):
+        return flat_path
+    # CSV đã giải nén nhưng nằm trong thư mục con (đúng cấu trúc gốc bên trong SR-BH 2020.zip)
+    for root, _, files in os.walk(datasets_dir):
+        if csv_name in files:
+            return os.path.join(root, csv_name)
+    # Chưa giải nén -> tự giải nén từ file zip có sẵn trong datasets/
+    zip_path = os.path.join(datasets_dir, zip_name)
+    if not os.path.exists(zip_path):
+        raise FileNotFoundError(
+            f"Không tìm thấy '{csv_name}' hoặc '{zip_name}' trong '{datasets_dir}'. "
+            "Kiểm tra lại: đã clone/upload đúng thư mục datasets/ chưa, và notebook đang chạy từ đúng thư mục (src/) chưa."
+        )
+    with zipfile.ZipFile(zip_path) as compressed_file:
+        compressed_file.extractall(datasets_dir)
+    for root, _, files in os.walk(datasets_dir):
+        if csv_name in files:
+            return os.path.join(root, csv_name)
+    raise FileNotFoundError(f"Đã giải nén '{zip_name}' nhưng không thấy '{csv_name}' bên trong.")
+
+
+datasets_dir = os.path.join("..", "datasets") if os.path.basename(os.getcwd()) == "src" else "datasets"
+data_path = resolve_dataset_csv(datasets_dir)
+print(f"Dùng dataset tại: {data_path}")
 clean_data, char_to_index = preprocess_web_logs(data_path)
 
 request_preview = clean_data[["source_record_id", "normalized_request"]].head(5).copy()
