@@ -1,5 +1,6 @@
-torch==2.13.0
+torch>=2.13.0
 numpy
 pandas
 matplotlib
 seaborn
+scikit-learn
