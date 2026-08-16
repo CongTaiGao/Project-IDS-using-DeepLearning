@@ -6,7 +6,7 @@
 
 **Thành viên thực hiện**:
 
-- Cao Thông Thái
+- Cao Thông Thái (https://github.com/CongTaiGao)
 - Phạm Thủy Tiên (https://github.com/ttien-pham)
 
 **Giảng viên hướng dẫn**: TS. Trần Trung Tín (Email: trantrungtin@tdtu.edu.vn)
@@ -33,9 +33,13 @@ Project/
 ---
 
 
-## Tuần 2
-[Log Tiền xử lý dữ liệu SV1](docs/logs/week2/sv1.md)
+## Tuần 3
+- [Log Tuần 3 Cao Thông Thái](docs/logs/week3/sv1.md)
 
+## Tuần 2
+- [Log Tuần 2 Cao Thông Thái](docs/logs/week2/sv1.md)
+
+- [Log Tuần 2 Phạm Thủy Tiên](docs/logs/week2/sv2.md)
 
 ## Tuần 1
 
