@@ -89,6 +89,8 @@ Sử dụng hàm có sẵn nn.conv1d trong thư viện Pytorch để xây dựng
 
 - Hàm huấn luyện MSE: Để mô hình học được, ta sẽ sử dụng kỹ thuật one-hot để chuyển giá trị cần valid hiện tại (Các index ký tự) sang vector có dãy số [0,1] kích thước 69 chiều tương đương với decode (69)
 
+- seed = 523; Learning rate = 0.001 ; Weight decay = 0.0
+
 <div align="center">
 
 
@@ -159,12 +161,45 @@ Dưới đây là chỉ số tham khảo (Acc, Pre, Recall, F1, ROC-AUC) khi mô
 <div align="center">
 
 
-![Huấn luyện mô hình](images/sv1_test_10epoch.png)
+![Huấn luyện mô hình 1](images/sv1_test_10epoch.png)
 
-<i>Đánh giá thử nghiệm mô hình</i>
+<i>Đánh giá thử nghiệm mô hình (threshhold 95)</i>
+
+![Huấn luyện mô hình 2](images/sv1_test_th15.png)
+
+<i>Đánh giá thử nghiệm mô hình (threshhold 15)</i>
+
+
+</div>
+
+**Trường hợp khác** : nếu chỉ giữ lại 3 trường chính METHOD/REQUEST/PROTOCOL khi chuẩn hóa dữ liệu được thực hiện ở Tuần 2
+```bash
+request_columns = ["request_http_method", "request_http_request", "request_http_protocol"]
+```
+
+thay vì
+
+```bash
+request_columns = ["request_http_method", "request_http_request", "request_http_protocol", "request_user_agent", "request_referer", "request_origin", "request_cookie", "request_content_type", "request_accept", "request_accept_language", "request_accept_encoding", "request_do_not_track", "request_connection", "request_body"]
+```
+
+thì mô hình phân biệt tốt hơn từ `ROC-AUC` $\approx$ `0.59` -> $\approx$ `0.708` gợi ý rằng các trường mở rộng khác có rủi ro gây nhiễu cho mô hình hiện tại (Ví dụ: `user-agent` Mozilla có thể xuất hiện ở các tập attack và normal)
+
+![Chia tập dữ liệu](images/sv1_split2.png)
+
+<div align="center">
+    <i>Hình ảnh kết quả chia tập dữ liệu (normalized trên 3 trường chính)</i>
+</div>
 
 
 
+<div align="center">
+
+![Huấn luyện mô hình 2](images/sv1_test_3h.png)
+
+<i>Đánh giá thử nghiệm mô hình (Khi giữ lại 3 trường chính)</i>
+
+</div>
 
 <!-- 
 ***Mã nguồn***: 
