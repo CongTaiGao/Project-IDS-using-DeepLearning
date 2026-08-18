@@ -233,3 +233,6 @@ datasets/SR-BH 2020/
 datasets/CISC2010/
 datasets/Superviz25SQL/
 datasets/*.csv
+
+# Checkpoint model đã huấn luyện (dung lượng lớn, tái tạo được bằng cách chạy lại notebook)
+models/*.pth

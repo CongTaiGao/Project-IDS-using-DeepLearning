@@ -1,3 +1,4 @@
+import os
 import torch
 import torch.nn.functional as F
 import numpy as np
@@ -38,9 +39,58 @@ def train_epoch(model, loader, optimizer, criterion, device):
         reconstruction = model(input_ids)
         loss = criterion(reconstruction, target)
         loss.backward()
-        optimizer.step() 
+        optimizer.step()
         total_loss += loss.item() * input_ids.size(0)
     return total_loss / len(loader.dataset)
+
+
+def validate_epoch(model, loader, criterion, device):
+    # Chỉ tính Val Loss trên mẫu Benign (label == 0): khớp đúng mục tiêu huấn luyện one-class
+    # của AE (chỉ học tái tạo Benign) - dùng để chọn checkpoint/early-stop, KHÔNG dùng chung
+    # với tập Validation trộn cả Attack (vốn để dành tính ngưỡng T*/AUROC ở các tuần sau).
+    model.eval()
+    total_loss = 0.0
+    total_samples = 0
+    with torch.no_grad():
+        for input_ids, label in loader:
+            benign_mask = label == 0
+            if benign_mask.sum() == 0:
+                continue
+            input_ids = input_ids[benign_mask].to(device, non_blocking=True)
+            target = F.one_hot(input_ids, num_classes=model.vocab_size).permute(0, 2, 1).float()
+            reconstruction = model(input_ids)
+            loss = criterion(reconstruction, target)
+            total_loss += loss.item() * input_ids.size(0)
+            total_samples += input_ids.size(0)
+    return total_loss / total_samples if total_samples else float("nan")
+
+
+class EarlyStopping:
+    """Theo dõi Val Loss qua từng epoch: lưu checkpoint khi cải thiện, bật early_stop khi
+    không cải thiện quá `patience` epoch liên tiếp. patience/min_delta là giá trị khởi điểm,
+    có thể tinh chỉnh qua thực nghiệm."""
+
+    def __init__(self, patience=5, min_delta=0.0, checkpoint_path="best_model.pth"):
+        self.patience = patience
+        self.min_delta = min_delta
+        self.checkpoint_path = checkpoint_path
+        self.best_loss = float("inf")
+        self.counter = 0
+        self.early_stop = False
+
+    def step(self, val_loss, model, epoch=None):
+        improved = val_loss < self.best_loss - self.min_delta
+        if improved:
+            self.best_loss = val_loss
+            self.counter = 0
+            checkpoint_dir = os.path.dirname(self.checkpoint_path)
+            if checkpoint_dir:
+                os.makedirs(checkpoint_dir, exist_ok=True)
+            torch.save({"epoch": epoch, "model_state_dict": model.state_dict(), "val_loss": val_loss}, self.checkpoint_path)
+        else:
+            self.counter += 1
+            self.early_stop = self.counter >= self.patience
+        return improved
 
 
 def test_model(model, test_loader, device, threshold):
