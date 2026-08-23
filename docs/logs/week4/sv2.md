@@ -87,6 +87,8 @@ class MS1DCNNAEGate(nn.Module):
 
 `use_gate` là cờ bật/tắt Gate ngay trên cùng 1 lớp - chuẩn bị sẵn cho Pilot Check Cấu hình 1 (Baseline, không Gate) vs Cấu hình 2 (+Gate) bắt buộc ở Tuần 6, không cần dựng lại kiến trúc riêng cho từng cấu hình.
 
+**Lưu ý diễn giải công thức (đối chiếu với TechNote LFG & Composite Loss):** công thức gốc `g = sigmoid(W_g*z + b_g)` viết cho `z` là một **vector** (`z in R^d`). Latent thực tế do Encoder trả về là **feature map** `(channels, length)` (~64 kênh × ~54 vị trí sau 2 lần stride=2), không phải vector phẳng. Vì vậy đã thêm bước **"squeeze"** (`z.mean(dim=2)`, global average pooling theo chiều `length`) trước khi tính `g` - đây chính là bước Squeeze trong Squeeze-and-Excitation gốc (Hu et al., 2018), không phải suy diễn tự do; `g` sau đó là 1 giá trị/kênh, dùng chung (broadcast) cho mọi vị trí trong `length`. Nên nêu rõ điểm này khi trình bày công thức (1)-(2) ở Chương 3.
+
 ---
 <a id="sanity2"></a>
 ### 2. Sanity check Gate
@@ -135,15 +137,19 @@ Sau smoke test 3 epoch (nạp lại checkpoint tốt nhất), đo giá trị `g`
 <a id="preview5"></a>
 ### 5. Thử nghiệm trước (chưa chính thức) cho Tuần 5
 
-Để có cơ sở kiểm thử sớm cơ chế Adaptive Gradient Weighting (GradNorm-style, Tuần 5) trên chính `MS1DCNNAEGate` vừa dựng ở trên, đã chạy thử nghiệm trước bằng một bản composite loss + unit test - **chưa chính thức**, chưa dùng `train_epoch`/`EarlyStopping` chuẩn, phần Latent Consistency Loss/hàm augment nhẹ trong đó là bản nháp tạm thời của SV2 để tự kiểm thử độc lập, chờ SV1 hoàn thiện bản chính thức theo đúng phân công kế hoạch ở Tuần 5. Kết quả và mã nguồn đầy đủ:
+Để có cơ sở kiểm thử sớm cơ chế Adaptive Gradient Weighting (GradNorm-style, Tuần 5) trên chính `MS1DCNNAEGate` vừa dựng ở trên, đã chạy thử nghiệm trước bằng một bản composite loss + unit test - **chưa chính thức**, chưa dùng `train_epoch`/`EarlyStopping` chuẩn, phần Latent Consistency Loss/hàm augment nhẹ trong đó là bản nháp tạm thời của SV2 để tự kiểm thử độc lập, chờ SV1 hoàn thiện bản chính thức theo đúng phân công kế hoạch ở Tuần 5. Bản nháp `L_con` đã dùng đúng định nghĩa "augmentation consistency" (so `g(Enc(x))⊙Enc(x)` giữa mẫu gốc `x` và mẫu tăng cường nhẹ `x'`), **không phải** định nghĩa trước/sau-gate cùng 1 mẫu (đã bị TechNote LFG & Composite Loss xác định là sai). Kết quả và mã nguồn đầy đủ:
 
 [src/snapshots/week5/sv2_week5_01_notebook.ipynb (branch `test`)](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week5/sv2_week5_01_notebook.ipynb)
+
+**Lưu ý quy ước (khi trình bày công thức ở Chương 3):** công thức gốc dùng `||·||²` (tổng bình phương) và `||g||₁` (tổng trị tuyệt đối); code hiện dùng `F.mse_loss` và `g.abs().mean()` - tức **trung bình** thay vì **tổng**, để hệ số `λ_con`/`λ_sparse` không phụ thuộc vào kích thước tensor/batch. Đây là quy ước chuẩn hóa phổ biến, không phải sai công thức, nhưng cần ghi rõ trong Chương 3 để khớp với ký hiệu toán học đã trình bày.
 
 ---
 <a id="preview6"></a>
 ### 6. Thử nghiệm trước (chưa chính thức) cho Tuần 6: PILOT CHECK Gate
 
 Để trả lời sớm câu hỏi "Latent Feature Gate có thực sự giúp ích không?", đã chạy trước **PILOT CHECK bắt buộc theo yêu cầu GVHD** (mục Tuần 6 trong kế hoạch) - so Cấu hình 1 (Baseline, không Gate) vs Cấu hình 2 (+Gate) vs Cấu hình 2' (+Gate Highway-style, Phương án A') trên Validation set, đo Precision/Recall/F1/**F2**, 1 seed=523, tối đa 15 epoch/`patience=3` cho cả 3 cấu hình (Reconstruction Loss thuần, chưa cần Composite Loss vì đúng định nghĩa Cấu hình 1/2 trong Bảng Ablation Tuần 11). Cùng dịp, lập trình sẵn `fallback_loss()` (`L = L_rec + lambda*L_cons`) + `is_adaptive_unstable()` - sản phẩm chính thức Tuần 6 của SV2.
+
+**Lưu ý về ngưỡng phân loại:** bảng dưới đây (và cả Tuần 7) dùng ngưỡng **percentile-15 trên Validation** (quy ước tạm thời đã có sẵn từ code SV1 Tuần 3-4), **chưa phải** ngưỡng `T* = μ_e + k·σ_e` chính thức theo TechNote LFG & Composite Loss (mục 3) - việc dò `T*` chuẩn hóa là phạm vi Tuần 8 theo đúng kế hoạch. Vì vậy các số Precision/Recall/F1/F2 trong bảng có thể thay đổi khi áp `T*` thật; kết luận A/A'/B dựa trên **so sánh tương đối giữa các cấu hình cùng 1 ngưỡng**, không phụ thuộc vào việc ngưỡng đó là tạm hay chính thức, nên quyết định Phương án B vẫn giữ nguyên giá trị.
 
 | Cấu hình | Params | Val Loss (recon.) | Precision | Recall | F1 | **F2** | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

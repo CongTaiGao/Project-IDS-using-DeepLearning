@@ -16,6 +16,12 @@ class LatentFeatureGate(nn.Module):
     tại latent bottleneck của Autoencoder cho bài toán char-level web anomaly detection, nhằm giảm
     hiện tượng over-generalization (AE tái tạo tốt cả mẫu Attack) đã ghi nhận trong MemAE
     (Gong et al., 2019).
+
+    Lưu ý diễn giải: công thức gốc g = sigmoid(W_g*z + b_g) viết cho z là một VECTOR (z in R^d).
+    Latent thực tế ở đây là feature map (channels, length) chứ không phải vector phẳng, nên bước
+    "squeeze" (global average pooling theo length) được thêm vào TRƯỚC khi tính g - đây chính là
+    bước Squeeze trong Squeeze-and-Excitation gốc (Hu et al., 2018), không phải suy diễn tự do.
+    g sau đó là một giá trị/kênh, dùng chung (broadcast) cho mọi vị trí trong length.
     """
 
     def __init__(self, channels):
