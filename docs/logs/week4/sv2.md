@@ -21,6 +21,8 @@ Lập trình khối Latent Feature Gate (Gated Bottleneck) tại không gian ẩ
 ### 3. [Kiểm tra khả năng huấn luyện - smoke test 3 epoch](#smoke3)
 ### 4. [Kết quả thử nghiệm ban đầu: g trung bình Benign vs Attack](#result4)
 ### 5. [Thử nghiệm trước (chưa chính thức) cho Tuần 5](#preview5)
+### 6. [Thử nghiệm trước (chưa chính thức) cho Tuần 6: PILOT CHECK Gate](#preview6)
+### 7. [Thử nghiệm trước (chưa chính thức) cho Tuần 7: 2 Baselines đối sánh](#preview7)
 
 ---
 
@@ -136,3 +138,35 @@ Sau smoke test 3 epoch (nạp lại checkpoint tốt nhất), đo giá trị `g`
 Để có cơ sở kiểm thử sớm cơ chế Adaptive Gradient Weighting (GradNorm-style, Tuần 5) trên chính `MS1DCNNAEGate` vừa dựng ở trên, đã chạy thử nghiệm trước bằng một bản composite loss + unit test - **chưa chính thức**, chưa dùng `train_epoch`/`EarlyStopping` chuẩn, phần Latent Consistency Loss/hàm augment nhẹ trong đó là bản nháp tạm thời của SV2 để tự kiểm thử độc lập, chờ SV1 hoàn thiện bản chính thức theo đúng phân công kế hoạch ở Tuần 5. Kết quả và mã nguồn đầy đủ:
 
 [src/snapshots/week5/sv2_week5_01_notebook.ipynb (branch `test`)](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week5/sv2_week5_01_notebook.ipynb)
+
+---
+<a id="preview6"></a>
+### 6. Thử nghiệm trước (chưa chính thức) cho Tuần 6: PILOT CHECK Gate
+
+Để trả lời sớm câu hỏi "Latent Feature Gate có thực sự giúp ích không?", đã chạy trước **PILOT CHECK bắt buộc theo yêu cầu GVHD** (mục Tuần 6 trong kế hoạch) - so Cấu hình 1 (Baseline, không Gate) vs Cấu hình 2 (+Gate) vs Cấu hình 2' (+Gate Highway-style, Phương án A') trên Validation set, đo Precision/Recall/F1/**F2**, 1 seed=523, tối đa 15 epoch/`patience=3` cho cả 3 cấu hình (Reconstruction Loss thuần, chưa cần Composite Loss vì đúng định nghĩa Cấu hình 1/2 trong Bảng Ablation Tuần 11). Cùng dịp, lập trình sẵn `fallback_loss()` (`L = L_rec + lambda*L_cons`) + `is_adaptive_unstable()` - sản phẩm chính thức Tuần 6 của SV2.
+
+| Cấu hình | Params | Val Loss (recon.) | Precision | Recall | F1 | **F2** | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 - Baseline (không Gate) | 26.692 | 0,001724 | 0,7878 | 0,8847 | 0,8334 | **0,8634** | 0,6970 |
+| 2 - +Gate (Phương án A) | 26.692 | 0,001756 | 0,7864 | 0,8831 | 0,8320 | **0,8619** | 0,6928 |
+| 2' - +Gate Highway (Phương án A') | 30.852 | 0,002171 | 0,7840 | 0,8804 | 0,8294 | **0,8592** | 0,6856 |
+
+**Áp dụng đúng ngưỡng quyết định của kế hoạch:** F2(Cấu hình 2) < F2(Cấu hình 1) → thử Phương án A'; F2(Cấu hình 2') **vẫn** thấp hơn Cấu hình 1 (và thấp hơn cả Cấu hình 2) → **theo đúng kế hoạch, chính thức chuyển sang Phương án B**: Cấu hình 1 (Baseline, không Gate) làm kết quả chính cho thực nghiệm chính thức tiếp theo; Latent Feature Gate (LFG) trở thành phần thử nghiệm/phân tích nguyên nhân ở Chương 4 - kết quả âm tính này vẫn có giá trị khoa học. Lưu ý quan trọng: Pilot Check này mới chạy với Reconstruction Loss thuần (chưa có `Sparsity penalty`/`Consistency Loss` chính thức của Tuần 5) nên **khuyến nghị chạy lại Pilot Check một lần nữa sau khi có Composite Loss chính thức** trước khi khép lại hoàn toàn hướng Gate trong báo cáo.
+
+[src/snapshots/week6/sv2_week6_01_notebook.ipynb (branch `test`)](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week6/sv2_week6_01_notebook.ipynb)
+
+---
+<a id="preview7"></a>
+### 7. Thử nghiệm trước (chưa chính thức) cho Tuần 7: 2 Baselines đối sánh
+
+Cài đặt và chạy nhanh 2 mô hình đối sánh theo phân công Tuần 7 của SV2: `LSTM-AE` (PyTorch, tái sử dụng `train_epoch()`/`validate_epoch()`/`EarlyStopping` sẵn có) và `Isolation Forest` (sklearn, fit trực tiếp trên ma trận char-index của tập Train Benign). Đánh giá cùng Validation set/ngưỡng percentile-15 như PILOT CHECK Tuần 6 để so sánh sơ bộ với MS-1D-CNN-AE (Cấu hình 1):
+
+| Mô hình | Params | Precision | Recall | F1 | **F2** | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **MS-1D-CNN-AE (Baseline)** | 26.692 | 0,7878 | 0,8847 | 0,8334 | **0,8634** | **0,6970** |
+| LSTM-AE | 16.132 | 0,7798 | 0,8756 | 0,8249 | 0,8546 | 0,6486 |
+| Isolation Forest | - | 0,7833 | 0,8796 | 0,8287 | 0,8585 | 0,6793 |
+
+**Tín hiệu ban đầu khả quan cho RQ1:** ở lần chạy nhanh 1 seed này, MS-1D-CNN-AE đã vượt cả 2 baseline trên cả F2 lẫn ROC-AUC - đúng hướng kỳ vọng của đề tài, dù khoảng cách còn nhỏ và chưa có ý nghĩa thống kê (sẽ kiểm định chính thức bằng Paired t-test/Wilcoxon ở Tuần 10 với nhiều seed).
+
+[src/snapshots/week7/sv2_week7_01_notebook.ipynb (branch `test`)](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week7/sv2_week7_01_notebook.ipynb)
