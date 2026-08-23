@@ -33,6 +33,9 @@ Project/
 ---
 
 
+## Tuần 4
+- [Log Tuần 4 Phạm Thủy Tiên](docs/logs/week4/sv2.md)
+
 ## Tuần 3
 - [Log Tuần 3 Cao Thông Thái](docs/logs/week3/sv1.md)
 
