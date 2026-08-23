@@ -32,6 +32,9 @@ Project/
 
 ---
 
+## Tuần 4
+- [Log Tuần 4 Cao Thông Thái](docs/logs/week4/sv1.md)
+
 
 ## Tuần 3
 - [Log Tuần 3 Cao Thông Thái](docs/logs/week3/sv1.md)
