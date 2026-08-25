@@ -121,8 +121,9 @@ So sánh sẽ thử nghiệm trên các tập validation và test với các kí
 
 **Case 3:** [[Link](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week4/sv1_week4_08_notebook.ipynb)]
 
-- MS: 4 kernel tỷ lệ 3, 5, 7, 9 ở layer 1, kernel tỷ lệ 4 ở layer 2 
-- Baseline: kernel tỷ lệ 4 ở 2 layer
+- MS: 3 kernel tỷ lệ 3, 5, 7 ở layer 1, kernel tỷ lệ 3 ở layer 2 
+- Baseline: kernel tỷ lệ 3 ở 2 layer
+
 
 <div align="center">
 
@@ -136,8 +137,9 @@ So sánh sẽ thử nghiệm trên các tập validation và test với các kí
 
 
 **Case 4:** [[Link](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week4/sv1_week4_09_notebook.ipynb)]
-- MS: 3 kernel tỷ lệ 3, 5, 7 ở layer 1, kernel tỷ lệ 3 ở layer 2 
-- Baseline: kernel tỷ lệ 3 ở 2 layer
+
+- MS: 3 kernel tỷ lệ 3, 5, 7 ở layer 1, kernel tỷ lệ 4 ở layer 2, channels=(768,69), branch_channals=(256,256,256), embedding_dim=32
+- Baseline: kernel tỷ lệ 4, channels=(768,64), embedding_dim=64
 
 
 <div align="center">
