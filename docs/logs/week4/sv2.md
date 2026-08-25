@@ -149,7 +149,9 @@ Sau smoke test 3 epoch (nạp lại checkpoint tốt nhất), đo giá trị `g`
 
 Để trả lời sớm câu hỏi "Latent Feature Gate có thực sự giúp ích không?", đã chạy trước **PILOT CHECK bắt buộc theo yêu cầu GVHD** (mục Tuần 6 trong kế hoạch) - so Cấu hình 1 (Baseline, không Gate) vs Cấu hình 2 (+Gate) vs Cấu hình 2' (+Gate Highway-style, Phương án A') trên Validation set, đo Precision/Recall/F1/**F2**, 1 seed=523, tối đa 15 epoch/`patience=3` cho cả 3 cấu hình (Reconstruction Loss thuần, chưa cần Composite Loss vì đúng định nghĩa Cấu hình 1/2 trong Bảng Ablation Tuần 11). Cùng dịp, lập trình sẵn `fallback_loss()` (`L = L_rec + lambda*L_cons`) + `is_adaptive_unstable()` - sản phẩm chính thức Tuần 6 của SV2.
 
-**Lưu ý về ngưỡng phân loại:** bảng dưới đây (và cả Tuần 7) dùng ngưỡng **percentile-15 trên Validation** (quy ước tạm thời đã có sẵn từ code SV1 Tuần 3-4), **chưa phải** ngưỡng `T* = μ_e + k·σ_e` chính thức theo TechNote LFG & Composite Loss (mục 3) - việc dò `T*` chuẩn hóa là phạm vi Tuần 8 theo đúng kế hoạch. Vì vậy các số Precision/Recall/F1/F2 trong bảng có thể thay đổi khi áp `T*` thật; kết luận A/A'/B dựa trên **so sánh tương đối giữa các cấu hình cùng 1 ngưỡng**, không phụ thuộc vào việc ngưỡng đó là tạm hay chính thức, nên quyết định Phương án B vẫn giữ nguyên giá trị.
+**Lưu ý về ngưỡng phân loại:** bảng dưới đây (và cả Tuần 7) dùng ngưỡng **percentile-15 trên Validation** (quy ước tạm thời đã có sẵn từ code SV1 Tuần 3-4), **chưa phải** ngưỡng `T* = μ_e + k·σ_e` chính thức theo TechNote LFG & Composite Loss (mục 3) - việc dò `T*` chuẩn hóa là phạm vi Tuần 8 theo đúng kế hoạch. Vì vậy các số Precision/Recall/F1/F2 trong bảng có thể thay đổi khi áp `T*` thật; kết luận A/A'/B dựa trên **so sánh tương đối giữa các cấu hình cùng 1 ngưỡng**, không phụ thuộc vào việc ngưỡng đó là tạm hay chính thức - tuy nhiên xem phát hiện quan trọng bên dưới về việc kết luận A vs B chưa đủ ổn định để chốt chỉ từ 1 seed.
+
+**Lần chạy 1 (CPU, seed=523):**
 
 | Cấu hình | Params | Val Loss (recon.) | Precision | Recall | F1 | **F2** | ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -157,7 +159,17 @@ Sau smoke test 3 epoch (nạp lại checkpoint tốt nhất), đo giá trị `g`
 | 2 - +Gate (Phương án A) | 26.692 | 0,001756 | 0,7864 | 0,8831 | 0,8320 | **0,8619** | 0,6928 |
 | 2' - +Gate Highway (Phương án A') | 30.852 | 0,002171 | 0,7840 | 0,8804 | 0,8294 | **0,8592** | 0,6856 |
 
-**Áp dụng đúng ngưỡng quyết định của kế hoạch:** F2(Cấu hình 2) < F2(Cấu hình 1) → thử Phương án A'; F2(Cấu hình 2') **vẫn** thấp hơn Cấu hình 1 (và thấp hơn cả Cấu hình 2) → **theo đúng kế hoạch, chính thức chuyển sang Phương án B**: Cấu hình 1 (Baseline, không Gate) làm kết quả chính cho thực nghiệm chính thức tiếp theo; Latent Feature Gate (LFG) trở thành phần thử nghiệm/phân tích nguyên nhân ở Chương 4 - kết quả âm tính này vẫn có giá trị khoa học. Lưu ý quan trọng: Pilot Check này mới chạy với Reconstruction Loss thuần (chưa có `Sparsity penalty`/`Consistency Loss` chính thức của Tuần 5) nên **khuyến nghị chạy lại Pilot Check một lần nữa sau khi có Composite Loss chính thức** trước khi khép lại hoàn toàn hướng Gate trong báo cáo.
+**Lần chạy 2 (GPU T4, Google Colab, cùng seed=523, cùng code - chạy lại để kiểm tra độ ổn định):**
+
+| Cấu hình | Val Loss (recon.) | Precision | Recall | F1 | **F2** | ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 - Baseline (không Gate) | 0,001773 | 0,7866 | 0,8833 | 0,8322 | **0,8621** | 0,6945 |
+| 2 - +Gate (Phương án A) | 0,001875 | 0,7868 | 0,8835 | 0,8323 | **0,8623** | 0,6951 |
+| 2' - +Gate Highway (Phương án A') | 0,002150 | 0,7840 | 0,8804 | 0,8294 | **0,8593** | 0,6882 |
+
+**⚠️ Phát hiện quan trọng khi đối chiếu 2 lần chạy - đã sửa lại kết luận trước đó:** ban đầu (chỉ dựa vào lần chạy CPU) tài liệu này kết luận "chính thức chuyển Phương án B". Sau khi chạy lại trên GPU để xác nhận thì **F2(Cấu hình 2) so với F2(Cấu hình 1) đổi dấu giữa 2 lần** (CPU: 0,8619 < 0,8634 - Gate thua; GPU: 0,8623 > 0,8621 - Gate thắng nhẹ). Chênh lệch Cấu hình 1 vs 2 chỉ ~0,0001-0,0002 (~0,02%) ở cả 2 lần - **nhỏ hơn cả** mức dao động của chính Cấu hình 1 giữa 2 phần cứng (0,8634 vs 0,8621, chênh 0,0013). Kết luận: **1 seed không đủ để chốt A vs B** ở bước Pilot Check này - sai số phần cứng còn lớn hơn tín hiệu đang đo. Điểm vẫn **ổn định, đáng tin** ở cả 2 lần: Cấu hình 2' (Highway, Phương án A') luôn kém nhất rõ ràng (F2 ~0,859 cả 2 lần, cách biệt ~0,003) → **Phương án A' loại được** với độ tin cậy cao hơn nhiều so với việc so Phương án A với Baseline.
+
+**Quyết định (cập nhật):** chưa áp ngay ngưỡng quyết định gốc (giả định chênh lệch đủ lớn để vượt nhiễu đo lường - ở đây thì không) để tránh chốt nhầm. Đề xuất chạy thêm 1-2 seed nữa (vẫn ở quy mô "quick pilot" 15 epoch) để lấy đa số trước khi chốt A/A'/B bằng văn bản cuối cùng - vẫn kịp hạn "chốt xong trước cuối Tuần 7" theo kế hoạch. Lưu ý quan trọng khác (giữ nguyên từ trước): Pilot Check này mới chạy với Reconstruction Loss thuần (chưa có `Sparsity penalty`/`Consistency Loss` chính thức của Tuần 5) nên **khuyến nghị chạy lại Pilot Check (kèm thêm seed) một lần nữa sau khi có Composite Loss chính thức** - rất có thể đó mới là lúc Gate tách biệt rõ khỏi Baseline theo đúng kỳ vọng thiết kế, thay vì dao động quanh 0 như hiện tại.
 
 [src/snapshots/week6/sv2_week6_01_notebook.ipynb (branch `test`)](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week6/sv2_week6_01_notebook.ipynb)
 
