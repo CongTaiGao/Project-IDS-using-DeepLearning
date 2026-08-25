@@ -167,9 +167,20 @@ Sau smoke test 3 epoch (nạp lại checkpoint tốt nhất), đo giá trị `g`
 | 2 - +Gate (Phương án A) | 0,001875 | 0,7868 | 0,8835 | 0,8323 | **0,8623** | 0,6951 |
 | 2' - +Gate Highway (Phương án A') | 0,002150 | 0,7840 | 0,8804 | 0,8294 | **0,8593** | 0,6882 |
 
-**⚠️ Phát hiện quan trọng khi đối chiếu 2 lần chạy - đã sửa lại kết luận trước đó:** ban đầu (chỉ dựa vào lần chạy CPU) tài liệu này kết luận "chính thức chuyển Phương án B". Sau khi chạy lại trên GPU để xác nhận thì **F2(Cấu hình 2) so với F2(Cấu hình 1) đổi dấu giữa 2 lần** (CPU: 0,8619 < 0,8634 - Gate thua; GPU: 0,8623 > 0,8621 - Gate thắng nhẹ). Chênh lệch Cấu hình 1 vs 2 chỉ ~0,0001-0,0002 (~0,02%) ở cả 2 lần - **nhỏ hơn cả** mức dao động của chính Cấu hình 1 giữa 2 phần cứng (0,8634 vs 0,8621, chênh 0,0013). Kết luận: **1 seed không đủ để chốt A vs B** ở bước Pilot Check này - sai số phần cứng còn lớn hơn tín hiệu đang đo. Điểm vẫn **ổn định, đáng tin** ở cả 2 lần: Cấu hình 2' (Highway, Phương án A') luôn kém nhất rõ ràng (F2 ~0,859 cả 2 lần, cách biệt ~0,003) → **Phương án A' loại được** với độ tin cậy cao hơn nhiều so với việc so Phương án A với Baseline.
+**Phát hiện khi đối chiếu 2 lần chạy đầu (CPU vs GPU, cùng seed=523):** F2(Cấu hình 2) so với F2(Cấu hình 1) **đổi dấu** giữa 2 lần (CPU: 0,8619 < 0,8634 - Gate thua; GPU: 0,8623 > 0,8621 - Gate thắng nhẹ). Chênh lệch chỉ ~0,0001-0,0002 (~0,02%) - **nhỏ hơn cả** mức dao động của chính Cấu hình 1 giữa 2 phần cứng (0,8634 vs 0,8621, chênh 0,0013) → 1 seed không đủ để chốt A vs B ở bước này. Riêng Cấu hình 2' (Highway, Phương án A') ổn định kém nhất rõ ràng cả 2 lần (F2 ~0,859, cách biệt ~0,003) → **loại được ngay**.
 
-**Quyết định (cập nhật):** chưa áp ngay ngưỡng quyết định gốc (giả định chênh lệch đủ lớn để vượt nhiễu đo lường - ở đây thì không) để tránh chốt nhầm. Đề xuất chạy thêm 1-2 seed nữa (vẫn ở quy mô "quick pilot" 15 epoch) để lấy đa số trước khi chốt A/A'/B bằng văn bản cuối cùng - vẫn kịp hạn "chốt xong trước cuối Tuần 7" theo kế hoạch. Lưu ý quan trọng khác (giữ nguyên từ trước): Pilot Check này mới chạy với Reconstruction Loss thuần (chưa có `Sparsity penalty`/`Consistency Loss` chính thức của Tuần 5) nên **khuyến nghị chạy lại Pilot Check (kèm thêm seed) một lần nữa sau khi có Composite Loss chính thức** - rất có thể đó mới là lúc Gate tách biệt rõ khỏi Baseline theo đúng kỳ vọng thiết kế, thay vì dao động quanh 0 như hiện tại.
+**Vòng 3 - thêm 2 seed mới thật sự khác nhau (42, 7), CPU, để lấy đa số phiếu:**
+
+| Seed / Máy | F2(Cấu hình 1) | F2(Cấu hình 2) | Chênh lệch (C2 − C1) | Gate thắng/thua |
+| :---: | :---: | :---: | :---: | :---: |
+| 523 (CPU) | 0,8634 | 0,8619 | −0,0015 | Thua |
+| 523 (GPU) | 0,8621 | 0,8623 | +0,0001 | Thắng (rất nhẹ) |
+| 42 (CPU) | 0,8609 | 0,8627 | **+0,0018** | Thắng |
+| 7 (CPU) | 0,8621 | 0,8623 | +0,0002 | Thắng (rất nhẹ) |
+
+**Tổng kết 4 lần đo:** trung bình chênh lệch = **+0,00015** (dương nhẹ); **3/4 lần (75%) nghiêng về Gate thắng**, chỉ seed=523 trên CPU đi ngược. Biên độ dao động (từ −0,0015 đến +0,0018) vẫn lớn hơn nhiều so với trị trung bình - đúng dạng "hiệu ứng nhỏ, phương sai cao" mà kế hoạch dành hẳn 3-5 seed chính thức ở Tuần 9-11 để xử lý.
+
+**Quyết định (cập nhật lần 2, dựa trên đa số phiếu 4 lần đo):** giữ nguyên **Phương án A** (Gate thường) làm hướng chính đi tiếp - đa số bằng chứng (3/4) nghiêng nhẹ có lợi, không có căn cứ rõ ràng để loại Gate ở giai đoạn này. Phương án A' (Highway) loại chắc chắn. Đây **vẫn chưa phải kết luận cuối cùng** - hiệu ứng quá nhỏ để tự tin tuyệt đối, sẽ được xác nhận lại chính thức bằng Ablation Study 3-5 seed ở Tuần 9-11, và **đặc biệt nên chạy lại Pilot Check một lần nữa sau khi có Composite Loss chính thức** (`L_sparse` + `L_con` thật của SV1, Tuần 5) - Gate hiện mới học thụ động qua Reconstruction Loss thuần, khi có Sparsity/Consistency Loss thật có thể tách biệt rõ hơn hẳn khỏi mức nhiễu hiện tại.
 
 [src/snapshots/week6/sv2_week6_01_notebook.ipynb (branch `test`)](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/blob/test/src/snapshots/week6/sv2_week6_01_notebook.ipynb)
 
