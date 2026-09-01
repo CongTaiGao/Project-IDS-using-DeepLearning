@@ -32,6 +32,9 @@ Project/
 
 ---
 
+## Tuần 5
+(*Nghĩ lễ quốc khánh 2/9*)
+
 ## Tuần 4
 - [Log Tuần 4 Cao Thông Thái](docs/logs/week4/sv1.md)
 
