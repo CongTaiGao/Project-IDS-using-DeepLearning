@@ -50,9 +50,7 @@ $$
 Latent Consistency Loss được tính trên hai latent sau Gate:
 
 $$
-
 L_{\text{con}} = \left\| z_g - z'_g \right\|_2^2
-
 $$
 
 Tương ứng với:
