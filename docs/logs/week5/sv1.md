@@ -81,13 +81,7 @@ $$
 Cuối cùng, các thành phần loss được kết hợp thành hàm loss tổng:
 
 $$
-L_{\text{total}}
-=
-L_{\text{rec}}
-+
-\lambda_{\text{con}} L_{\text{con}}
-+
-\lambda_{\text{sparse}} L_{\text{sparse}}
+L_{\text{total}}=L_{\text{rec}}+\lambda_{\text{con}} L_{\text{con}}+\lambda_{\text{sparse}}L_{\text{sparse}}
 $$
 
 ***Mã nguồn***
