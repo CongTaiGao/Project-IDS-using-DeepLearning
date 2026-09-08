@@ -1,4 +1,15 @@
 
+> **⚠ ĐÍNH CHÍNH SỐ LIỆU (cập nhật 08/09/2026).** Log này ban đầu ghi số của bản chuẩn hóa **14 trường** (gộp cả `user_agent`, `referer`, `cookie`, `body`...). Từ Tuần 3, nhóm đã chuyển sang bản **3 trường** `method / URI / protocol` sau khi thực nghiệm cho thấy các header mở rộng gây nhiễu (ROC-AUC ≈ 0,59 → ≈ 0,708 — xem [week3/sv1.md](../week3/sv1.md) mục 3). Toàn bộ số liệu dưới đây **đã được tính lại** trên bản 3 trường đang dùng thật; số của bản 14 trường ghi trong ngoặc để đối chiếu.
+>
+> | Chỉ tiêu | Bản 14 trường (cũ) | **Bản 3 trường (đang dùng)** |
+> | :--- | :---: | :---: |
+> | Số mẫu sau cleaning | 534.460 | **349.925** |
+> | MAX_LEN | 800 | **216** |
+> | Kích thước từ điển | 69 | **68** |
+> | Tỷ lệ Benign / Attack | 31,88% / 68,12% | **24,32% / 75,68%** |
+
+---
+
 ---
 ## *Tuần 2: Xử lý dữ liệu*
 
@@ -57,17 +68,19 @@ Trước khi chạy trên toàn bộ dữ liệu thật, hàm được kiểm tr
 
 **Lý do chọn percentile 95% thay vì max tuyệt đối:** một vài request bất thường (rất dài) có thể kéo `MAX_LEN` lên quá cao, làm phần lớn các mẫu còn lại phải đệm `<PAD>` quá nhiều - vừa lãng phí bộ nhớ/tính toán, vừa loãng tín hiệu thật trong chuỗi. Percentile 95% giữ lại phần lớn thông tin của đa số request trong khi chấp nhận cắt bớt một tỷ lệ nhỏ các request dài bất thường.
 
-Kết quả thực nghiệm trên tập SR-BH20 sau cleaning (534.460 mẫu):
+Kết quả thực nghiệm trên tập SR-BH20 sau cleaning (349.925 mẫu):
 
 | Percentile | Độ dài (ký tự) |
 | :---: | :---: |
-| 50% | 503 |
-| 90% | 732 |
-| 95% | 794 |
-| 99% | 913 |
-| 100% (max) | 1.207 |
+| 50% | 106 |
+| 90% | 179 |
+| 95% | 212 |
+| 99% | 286 |
+| 100% (max) | 694 |
 
-→ **MAX_LEN = 800** (794 làm tròn lên bội số 8) → **4,71%** số request bị cắt bớt phần cuối.
+→ **MAX_LEN = 216** (212 làm tròn lên bội số 8) → **4,55%** số request bị cắt bớt phần cuối.
+
+*(Bản 14 trường trước đây: percentile 95% = 794 → MAX_LEN = 800, cắt cụt 4,71%.)*
 
 ***Mã nguồn***:
 
@@ -86,9 +99,9 @@ truncated_ratio = request_lengths.gt(MAX_LEN).mean() * 100
 
 **Vector hóa toàn bộ dataset:**
 
-Áp dụng `encode_char_level` cho toàn bộ `normalized_request`, lưu kết quả dạng ma trận NumPy dtype `int16` (đủ chứa index vì kích thước từ điển hiện tại là 69, nhỏ hơn nhiều so với giới hạn `int16` là 32.767) để giảm dung lượng so với `int64` mặc định.
+Áp dụng `encode_char_level` cho toàn bộ `normalized_request`, lưu kết quả dạng ma trận NumPy dtype `int16` (đủ chứa index vì kích thước từ điển hiện tại là 68, nhỏ hơn nhiều so với giới hạn `int16` là 32.767) để giảm dung lượng so với `int64` mặc định.
 
-Kích thước dataset sau mã hóa: **(534.460, 800)** tương ứng (N mẫu, MAX_LEN).
+Kích thước dataset sau mã hóa: **(349.925 × 216)** tương ứng (N mẫu, MAX_LEN).
 
 ***Mã nguồn***:
 
@@ -108,14 +121,14 @@ encoded_matrix = np.array(
 
 | Thống kê | Giá trị |
 | :--- | :---: |
-| Số mẫu | 534.460 |
-| Trung bình (mean) | 492,70 |
-| Độ lệch chuẩn (std) | 191,06 |
+| Số mẫu | 349.925 |
+| Trung bình (mean) | 114,92 |
+| Độ lệch chuẩn (std) | 49,65 |
 | Nhỏ nhất (min) | 14 |
-| 25% | 343 |
-| 50% (median) | 503 |
-| 75% | 630 |
-| Lớn nhất (max) | 1.207 |
+| 25% | 84 |
+| 50% (median) | 106 |
+| 75% | 135 |
+| Lớn nhất (max) | 694 |
 
 ***Mã nguồn***:
 
@@ -134,25 +147,25 @@ plt.show()
 <a id="charfreq3"></a>
 ### 3. Thống kê phân bố ký tự
 
-Số ký tự khác nhau xuất hiện trong dữ liệu sau cleaning: **67** (chưa tính 2 token dự phòng `<PAD>`, `<UNK>` → khớp với kích thước từ điển 69 mà SV1 đã xây dựng).
+Số ký tự khác nhau xuất hiện trong dữ liệu sau cleaning: **66** (chưa tính 2 token dự phòng `<PAD>`, `<UNK>` → khớp với kích thước từ điển 68 mà SV1 đã xây dựng).
 
 *Top 20 ký tự xuất hiện nhiều nhất:*
 
 | Ký tự | Số lần xuất hiện | Tỷ lệ |
 | :---: | :---: | :---: |
-| e | 21.032.565 | 7,99% |
-| o | 12.121.566 | 4,60% |
-| a | 10.660.216 | 4,05% |
-| t | 10.164.804 | 3,86% |
-| c | 9.829.863 | 3,73% |
-| f | 9.553.463 | 3,63% |
-| 2 | 9.034.281 | 3,43% |
-| 0 | 8.890.180 | 3,38% |
-| 3 | 8.597.508 | 3,26% |
-| d | 7.915.448 | 3,01% |
+| 2 | 2.625.196 | 6,53% |
+| e | 2.449.412 | 6,09% |
+| / | 2.245.073 | 5,58% |
+| % | 2.202.275 | 5,48% |
+| t | 2.161.182 | 5,37% |
+| l | 1.880.037 | 4,68% |
+| n | 1.497.149 | 3,72% |
+| p | 1.405.026 | 3,49% |
+| c | 1.402.265 | 3,49% |
+| . | 1.327.090 | 3,30% |
 | ... | ... | ... |
 
-Nhận xét: các ký tự chiếm tỷ trọng cao nhất là chữ cái phổ biến trong URL/User-Agent (`e`, `o`, `a`, `t`) và các chữ số/dấu `/` xuất hiện trong đường dẫn, version, timestamp - phù hợp với đặc trưng dữ liệu HTTP request đã được lowercase.
+Nhận xét: sau khi bỏ các header mở rộng, phân bố ký tự dịch hẳn về đặc trưng của URL - dẫn đầu là chữ số `2`, ký tự `/` (phân tách đường dẫn) và `%` (URL-encoding), thay vì các chữ cái phổ biến của chuỗi User-Agent như ở bản 14 trường. Đây là dấu hiệu cho thấy tín hiệu còn lại tập trung vào cấu trúc đường dẫn và phần mã hóa - đúng nơi payload tấn công xuất hiện.
 
 ***Mã nguồn***:
 
@@ -179,11 +192,11 @@ Nhãn gốc của SR-BH20 là **đa nhãn (multilabel)** theo chuẩn CAPEC (c�
 
 | Nhãn | Số lượng | Tỷ lệ |
 | :--- | :---: | :---: |
-| Benign | 170.363 | 31,88% |
-| Attack | 364.097 | 68,12% |
+| Benign | 85.091 | 24,32% |
+| Attack | 264.834 | 75,68% |
 | Mâu thuẫn nhãn (Normal + Attack cùng lúc) | 0 | 0,00% |
 
-Không phát hiện mẫu nào vừa gắn `"000 - Normal"` vừa gắn nhãn tấn công khác - dữ liệu nhãn sạch, không mâu thuẫn. Tập dữ liệu mất cân bằng nghiêng về Attack (~68%), cần lưu ý khi tách tập Train/Validation/Test ở tuần 3 (Train chỉ nên lấy từ phần Benign cho hướng Autoencoder one-class).
+Không phát hiện mẫu nào vừa gắn `"000 - Normal"` vừa gắn nhãn tấn công khác - dữ liệu nhãn sạch, không mâu thuẫn. Tập dữ liệu mất cân bằng nghiêng về Attack (~76%), cần lưu ý khi tách tập Train/Validation/Test ở tuần 3 (Train chỉ nên lấy từ phần Benign cho hướng Autoencoder one-class).
 
 ***Mã nguồn***:
 
@@ -207,7 +220,7 @@ Dataset Char-level đã mã hóa và từ điển ký tự được lưu cục b
 
 | File | Nội dung |
 | :--- | :--- |
-| `char_level_dataset.npz` | `X` (534.460 × 800, int16 - dữ liệu Char-level đã mã hóa), `y_binary` (nhãn Benign/Attack), `y_multilabel` (14 cột nhãn CAPEC gốc), `max_len` |
+| `char_level_dataset.npz` | `X` (349.925 × 216, int16 - dữ liệu Char-level đã mã hóa), `y_binary` (nhãn Benign/Attack), `y_multilabel` (14 cột nhãn CAPEC gốc), `max_len` |
 | `char_to_index.json` | Từ điển ký tự do SV1 xây dựng, dùng lại khi load model/inference sau này |
 
 ***Mã nguồn***:

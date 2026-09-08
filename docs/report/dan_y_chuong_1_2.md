@@ -19,7 +19,7 @@ Mục đích: bản dàn ý này là khung sườn để viết đầy đủ Ch�
 
 **Nguồn/minh chứng:**
 - Phân loại các dạng tấn công trong dataset: [datasets/README.md](../../datasets/README.md)
-- Số liệu thực tế: tỷ lệ Benign/Attack trong SR-BH20 (31,88% / 68,12%) — [docs/logs/week2/sv2.md](../logs/week2/sv2.md) mục 4.
+- Số liệu thực tế: tỷ lệ Benign/Attack trong SR-BH20 sau cleaning. bản chuẩn hóa 3 trường (24.32% / 75.68%. tức 85.091 / 264.834 trên tổng 349.925 mẫu) — [docs/logs/week2/sv2.md](../logs/week2/sv2.md) mục 4.
 
 ### 1.2 Mục tiêu nghiên cứu
 
@@ -37,13 +37,15 @@ Mục đích: bản dàn ý này là khung sườn để viết đầy đủ Ch�
 ### 1.3 Đối tượng và phạm vi nghiên cứu
 
 **Nội dung:**
-- Đối tượng: chuỗi HTTP request/URL (method, URI, header, body) đã được chuẩn hóa, không xét các trường thuộc lớp mạng (IP, port) hay mã phản hồi HTTP.
+- Đối tượng: chuỗi HTTP request line đã được chuẩn hóa, gồm **3 trường: method, URI, protocol**. Không xét các trường thuộc lớp mạng (IP, port), mã phản hồi HTTP, và **không dùng các header mở rộng** (`user_agent`, `referer`, `cookie`, `body`...).
+- **Cơ sở của quyết định này (cần trình bày như một mini-ablation ở Chương 3):** các header mở rộng gây nhiễu cho mô hình — ROC-AUC tăng từ ≈ 0,59 (14 trường) lên ≈ 0,708 (3 trường), xem [docs/logs/week3/sv1.md](../logs/week3/sv1.md) mục 3.
+- **Giới hạn cần nêu rõ:** bỏ `body` đồng nghĩa với việc không quan sát được các tấn công nằm trong phần thân request (SQLi/Command Injection qua POST, XSS qua form) — điều này đặt trần cho Recall và phải được ghi nhận trong phần Hạn chế.
 - Phạm vi dữ liệu: tập SR-BH20 (dùng chính trong đồ án), có đối chiếu/nhắc đến CSIC 2010 và Superviz25-SQL như dữ liệu tham khảo/mở rộng.
 - Phạm vi kỹ thuật: biểu diễn char-level (không dùng word-level/token BPE), kiến trúc Autoencoder một lớp (one-class), không triển khai thực tế thành sản phẩm WAF hoàn chỉnh (dừng ở mức nghiên cứu/đánh giá offline).
 
 **Nguồn/minh chứng:**
 - Định dạng chuẩn hóa request: [docs/logs/week2/sv1.md](../logs/week2/sv1.md) mục 1.
-- Từ điển ký tự (69 ký tự + `<PAD>`/`<UNK>`): [docs/logs/week2/sv1.md](../logs/week2/sv1.md) mục 3.
+- Từ điển ký tự (68 mục, đã gồm `<PAD>`/`<UNK>`): [docs/logs/week2/sv1.md](../logs/week2/sv1.md) mục 3.
 
 ### 1.4 Ý nghĩa khoa học và thực tiễn
 
@@ -83,7 +85,7 @@ Mục đích: bản dàn ý này là khung sườn để viết đầy đủ Ch�
 - Quy trình mã hóa: xây từ điển ký tự → Char-level Indexing (ánh xạ ký tự → số nguyên, pad/truncate về độ dài cố định) → Embedding layer.
 
 **Nguồn/minh chứng:**
-- Toàn bộ quy trình + số liệu thật (69 ký tự, MAX_LEN=800, phân bố độ dài): [docs/logs/week2/sv1.md](../logs/week2/sv1.md), [docs/logs/week2/sv2.md](../logs/week2/sv2.md).
+- Toàn bộ quy trình + số liệu thật (68 ký tự, MAX_LEN=216, phân bố độ dài): [docs/logs/week2/sv1.md](../logs/week2/sv1.md), [docs/logs/week2/sv2.md](../logs/week2/sv2.md).
 - Có thể trích dẫn Zhang, X., Zhao, J., & LeCun, Y. (2015). *Character-level Convolutional Networks for Text Classification* làm nền tảng char-CNN (cần kiểm chứng nguồn trước khi trích, theo đúng nguyên tắc "không lấy từ tóm tắt AI chưa kiểm chứng" mà nhóm đã thống nhất).
 
 ### 2.4 Mạng nơ-ron tích chập 1 chiều (1D-CNN) và kiến trúc Autoencoder
@@ -91,7 +93,8 @@ Mục đích: bản dàn ý này là khung sườn để viết đầy đủ Ch�
 **Nội dung:**
 - Nguyên lý Conv1D trên dữ liệu chuỗi (kernel trượt qua trục thời gian/ký tự, chia sẻ trọng số, bất biến vị trí cục bộ).
 - Kiến trúc Autoencoder: Encoder nén chuỗi thành latent vector `z`, Decoder tái tạo lại chuỗi gốc; huấn luyện tối thiểu hóa Reconstruction Loss (MSE); dùng reconstruction error làm điểm bất thường (anomaly score).
-- Mô hình baseline của nhóm: `CNN1DAE` - Embedding(69→16) → Conv1d(16→32→64, kernel=4, stride=2) → ConvTranspose1d ngược lại → MSE giữa reconstruction và one-hot ký tự gốc.
+- Mô hình baseline của nhóm: `CNN1DAE` - Embedding(68→16) → Conv1d(16→32→64, kernel=4, stride=2) → ConvTranspose1d ngược lại → MSE giữa reconstruction và one-hot ký tự gốc.
+  *(Lưu ý khi viết: đây là baseline Tuần 3. Mô hình đề xuất hiện tại đã lớn hơn nhiều — embedding 32, 3 nhánh 256 kênh, kernels (3,9,17), ~879.000 tham số, dùng Cross-Entropy thay MSE. Phải mô tả đúng cấu hình cuối cùng ở Chương 3.)*
 
 **Nguồn/minh chứng:**
 - Kiến trúc + siêu tham số khởi điểm thật (embedding_dim=16, channels=(32,64), kernel=4, lr=1e-3, seed=523): [docs/logs/week3/sv1.md](../logs/week3/sv1.md) mục 2, mã nguồn [src/python/week3/baseline_ae.py](../../src/python/week3/baseline_ae.py).

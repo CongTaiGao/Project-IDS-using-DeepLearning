@@ -26,7 +26,9 @@ Lập trình Standard 1D-CNN-AE đơn tỷ lệ + MSE Loss thuần làm baseline
 <a id="index1"></a>
 ### 1. Dataloader
 
-Tổng số mẫu ban đầu sau tiền xử lý: 534.460 (Normal: 170.363 / Attack: 364.097)
+Tổng số mẫu ban đầu sau tiền xử lý: 349.925 (Normal: 85.091 / Attack: 264.834)
+
+*(Số cập nhật theo bản chuẩn hóa 3 trường đang dùng; bản 14 trường trước đây: 534.460 / 170.363 / 364.097.)*
 
 - Dataloader sẽ lấy đầu vào tập mảng các chuỗi dữ liệu numpy .npz
 

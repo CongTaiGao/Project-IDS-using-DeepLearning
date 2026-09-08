@@ -111,9 +111,9 @@ Kiểm tra độc lập bằng chuỗi Val Loss giả `[1.0, 0.8, 0.81, 0.82, 0.
 
 | Loader | Số mẫu | Benign | Attack |
 | :--- | :---: | :---: | :---: |
-| Train (AE) | 119.248 | 119.248 | 0 |
-| Validation | 80.158 | 25.556 | 54.602 |
-| Test | 80.172 | 25.553 | 54.619 |
+| Train (AE) | 59.563 | 59.563 | 0 |
+| Validation | 52.514 | 12.764 | 39.750 |
+| Test | 52.426 | 12.764 | 39.662 |
 
 | Epoch | Train Loss | Val Loss (Benign) | Checkpoint |
 | :---: | :---: | :---: | :--- |

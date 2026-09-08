@@ -1,4 +1,15 @@
 
+> **⚠ ĐÍNH CHÍNH SỐ LIỆU (cập nhật 08/09/2026).** Log này ban đầu ghi số của bản chuẩn hóa **14 trường** (gộp cả `user_agent`, `referer`, `cookie`, `body`...). Từ Tuần 3, nhóm đã chuyển sang bản **3 trường** `method / URI / protocol` sau khi thực nghiệm cho thấy các header mở rộng gây nhiễu (ROC-AUC ≈ 0,59 → ≈ 0,708 — xem [week3/sv1.md](../week3/sv1.md) mục 3). Toàn bộ số liệu dưới đây **đã được tính lại** trên bản 3 trường đang dùng thật; số của bản 14 trường ghi trong ngoặc để đối chiếu.
+>
+> | Chỉ tiêu | Bản 14 trường (cũ) | **Bản 3 trường (đang dùng)** |
+> | :--- | :---: | :---: |
+> | Số mẫu sau cleaning | 534.460 | **349.925** |
+> | MAX_LEN | 800 | **216** |
+> | Kích thước từ điển | 69 | **68** |
+> | Tỷ lệ Benign / Attack | 31,88% / 68,12% | **24,32% / 75,68%** |
+
+---
+
 ---
 ## *Tuần 2: Xử lý dữ liệu*
 
@@ -27,7 +38,9 @@ Xây dựng pipeline tiền xử lý dữ liệu truy vấn Web/HTTP: làm sạc
 
 <a id="normalize1"></a>
 ### 1.Chuẩn hóa dữ liệu
-***Format chuẩn hóa***: *<HTTP_METHOD> <REQUEST_URI> <HTTP_PROTOCOL> user_agent=<USER_AGENT> referer=<REFERER> host=<HOST> origin=<ORIGIN> cookie=<COOKIE> content_type=<CONTENT_TYPE> accept=<ACCEPT> accept_language=<ACCEPT_LANGUAGE> accept_encoding=<ACCEPT_ENCODING> do_not_track=<DO_NOT_TRACK> connection=<CONNECTION> body=<REQUEST_BODY>*
+***Format chuẩn hóa (bản đang dùng — 3 trường)***: *<HTTP_METHOD> <REQUEST_URI> <HTTP_PROTOCOL>*
+
+*Format ban đầu (bản 14 trường, đã thay thế): <HTTP_METHOD> <REQUEST_URI> <HTTP_PROTOCOL> user_agent=<USER_AGENT> referer=<REFERER> host=<HOST> origin=<ORIGIN> cookie=<COOKIE> content_type=<CONTENT_TYPE> accept=<ACCEPT> accept_language=<ACCEPT_LANGUAGE> accept_encoding=<ACCEPT_ENCODING> do_not_track=<DO_NOT_TRACK> connection=<CONNECTION> body=<REQUEST_BODY>*
 
 ***Trong đó***: 
 
@@ -73,7 +86,7 @@ for column in request_columns[3:]:
 <a id="cleaning2"></a>
 ### 2.Kết quả thống kê làm sạch dữ liệu
 - Trong SR-BH20 (data_capec_multilabel.csv): có tất cả 907.815 dòng bản ghi được lưu vào
-- Các truy vấn có dữ liệu trùng là: 372.758 + 595 (41.06 + 0.07%)
+- Các truy vấn có dữ liệu trùng là: 555.520 + 2.368 (61.19 + 0.26%) — *bản 14 trường trước đây: 372.758 + 595 (41,06 + 0,07%)*
 - Những dữ liệu truy vấn có dữ liệu trùng có thể khiến mô hình khó phân biệt được tấn công thật hay bình thường đặc biệt là nhãn xuất hiện ở cả hai (Beign và Attack)
 - 2 Dữ liệu bị NULL chủ yếu trong tập có 2 bản ghi ở dòng (14412) và (163886) chứa khoảng trống rỗng xuống dòng
 
@@ -151,9 +164,13 @@ Bảng từ điển được dùng trong việc ánh xạ các ký tự đầu v
 | Nhóm ký tự | Số lượng | Danh sách Index | Mô tả |
 | :--- | :---: | :---: | :--- |
 | **Reserved Tokens** | 2 | `0`, `1` | Token dự phòng: `<PAD>` (0) và `<UNK>` (1) |
-| **Chữ cái thường (a-z)** | 26 | `40` – `65` | Các ký tự chữ cái tiếng Anh từ `a` đến `z` |
-| **Chữ số (0-9)** | 10 | `18` – `27` | Các ký tự số từ `0` đến `9` |
-| **Ký tự đặc biệt & Dấu câu** | 34 | `2`–`17`, `28`–`39`, `66`–`71` | Khoảng trắng, ký tự mã hóa URL, toán tử, ký tự đặc biệt (`ñ`, ``) |
+| **Chữ cái thường (a-z)** | 26 | `38` – `63` | Các ký tự chữ cái tiếng Anh từ `a` đến `z` |
+| **Chữ số (0-9)** | 10 | `17` – `26` | Các ký tự số từ `0` đến `9` |
+| **Ký tự đặc biệt & Dấu câu** | 30 | rải rác `2`–`67` | Khoảng trắng, ký tự mã hóa URL, toán tử, ký tự đặc biệt |
+
+**Tổng kích thước từ điển: 68** (bản 14 trường trước đây là 69 — nhiều hơn vì các header mở rộng chứa thêm ký tự lạ).
+
+*Lưu ý: bảng chi tiết bên dưới là của bản 14 trường (index chạy tới 71), giữ lại để đối chiếu; từ điển đang dùng thật có 68 mục, sinh lại tự động từ `notebook.ipynb`.*
 
 - Bảng Chi tiết Bộ từ điển Ký tự
 
