@@ -39,6 +39,8 @@ Project/
 Bắt đầu từ 3/9/2026:
 - [Log Tuần 5 Cao Thông Thái](docs/logs/week5/sv1_02.md)
 
+- [Log Tuần 5 Phạm Thủy Tiên](docs/logs/week5/sv2.md)
+
 
 
 ## Tuần 4
