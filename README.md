@@ -1,4 +1,4 @@
-# Multi-Scale Convolutional Autoencoder with Latent Feature Gating for Web Query Anomaly Detection
+# Multi-Scale Latent-Gated Convolutional Autoencoder for Unsupervised HTTP Request Anomaly Detection
 ## Đề tài: Phát triển IDS phát hiện truy vấn bất thường bằng học sâu
 
 ---
@@ -33,7 +33,13 @@ Project/
 ---
 
 ## Tuần 5
+
 (*Nghĩ lễ quốc khánh 2/9*)
+
+Bắt đầu từ 3/9/2026:
+- [Log Tuần 5 Cao Thông Thái](docs/logs/week5/sv1_02.md)
+
+
 
 ## Tuần 4
 - [Log Tuần 4 Cao Thông Thái](docs/logs/week4/sv1.md)
