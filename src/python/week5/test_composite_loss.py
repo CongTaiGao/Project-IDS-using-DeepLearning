@@ -244,6 +244,48 @@ kiem_tra(not any(mon4.update(g, 1e-5)["canh_bao"] for g in (0.5, 0.6, 0.7, 0.88)
          "Gate dang loc binh thuong (g < nguong) thi khong canh bao")
 
 # ===========================================================================
+print("")
+print("NHOM 4 - Fallback Loss va phat hien mat on dinh (ke hoach Tuan 6)")
+# ===========================================================================
+
+from composite_loss import fallback_loss, is_adaptive_unstable
+
+# --- fallback_loss: dung cong thuc L = L_rec + lambda*L_con, KHONG co L_sparse ---
+model4, ids4, rec4, tar4, zt4, ztp4, gt4 = _du_lieu_thu(seed=5)
+fb = fallback_loss(rec4, tar4, zt4, ztp4, lambda_con=1.0)
+kiem_tra(set(fb) == {"L_rec", "L_con", "L_total"}, "fallback_loss tra ve dung 3 khoa, KHONG co L_sparse")
+kiem_tra(abs(fb["L_total"].item() - (fb["L_rec"] + 1.0 * fb["L_con"]).item()) < 1e-7,
+         "fallback_loss: L_total = L_rec + lambda*L_con dung cong thuc ke hoach")
+fb2 = fallback_loss(rec4, tar4, zt4, ztp4, lambda_con=0.3)
+kiem_tra(abs(fb2["L_total"].item() - (fb["L_rec"] + 0.3 * fb["L_con"]).item()) < 1e-7,
+         "fallback_loss doi lambda thi L_total doi theo dung ti le")
+kiem_tra(torch.equal(fb["L_rec"], fixed_composite_loss(rec4, tar4, zt4, ztp4, gt4, 1.0, 0.0)["L_rec"]),
+         "L_rec cua fallback khop voi L_rec cua fixed_composite_loss")
+fb["L_total"].backward()
+kiem_tra(model4.encoder.conv.weight.grad is not None, "fallback_loss backward() duoc")
+kiem_tra(torch.equal(fallback_loss(rec4, tar4, zt4, ztp4, 1.0, ce)["L_rec"], ce(rec4, tar4)),
+         "fallback_loss nhan reconstruction_loss (Cross-Entropy) nhu cac ham khac")
+
+# --- is_adaptive_unstable: 3 dau hieu ---
+kiem_tra(not is_adaptive_unstable([1.0, 0.9, 0.8, 0.75, 0.7, 0.68])[0], "Loss giam deu -> KHONG bao mat on dinh")
+_on, _ly = is_adaptive_unstable([1.0, 0.9, 0.8, 0.75, 0.7, float("nan")])
+kiem_tra(_on and "NaN" in _ly, "Phat hien NaN")
+_on, _ly = is_adaptive_unstable([1.0, 0.9, 0.8, 0.75, 0.7, float("inf")])
+kiem_tra(_on and "Inf" in _ly, "Phat hien Inf")
+kiem_tra(is_adaptive_unstable([1.0, 1.0, 1.0, 1.0, 1.0, 9.0], blowup_ratio=5.0)[0],
+         "Phat hien loss tang dot bien (9.0 > 5x trung binh 1.0)")
+kiem_tra(not is_adaptive_unstable([1.0, 1.0, 1.0, 1.0, 1.0, 4.0], blowup_ratio=5.0)[0],
+         "Tang nhung chua qua nguong blowup_ratio -> khong bao")
+kiem_tra(not is_adaptive_unstable([1.0, 2.0])[0], "Chuoi qua ngan (< window+1) -> khong ket luan voi")
+
+# Dau hieu 3: lambda cham tran - tinh huong THAT do duoc o Tuan 5 (lambda leo toi 926/1000)
+_on, _ly = is_adaptive_unstable([1.0] * 6, lambda_history=[926.48], lambda_max=1e3)
+kiem_tra(_on and "926" in _ly, "Phat hien lambda cham tran (926/1000) du loss van binh thuong")
+kiem_tra(not is_adaptive_unstable([1.0] * 6, lambda_history=[1.0], lambda_max=1e3)[0], "lambda con xa tran -> khong bao")
+kiem_tra(not is_adaptive_unstable([1.0] * 6, lambda_history=[926.48])[0], "Khong truyen lambda_max thi bo qua dau hieu 3, khong crash")
+kiem_tra(is_adaptive_unstable([1.0] * 6, lambda_history=[0.95], lambda_max=1.0)[0], "Chan lambda_max=1.0 va lambda=0.95 -> van bao cham tran")
+
+# ===========================================================================
 print(f"\n{'='*62}\nKET QUA: {so_test_dat} DAT / {so_test_hong} HONG (tong {so_test_dat + so_test_hong})")
 print(f"Thiet bi: {'cuda' if torch.cuda.is_available() else 'cpu'} | torch {torch.__version__}")
 print("="*62)

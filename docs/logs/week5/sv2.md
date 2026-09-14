@@ -204,6 +204,8 @@ Rẻ hơn dự kiến ban đầu (từng ước lượng ~3×) vì `autograd.gra
 <a id="tuan11_6"></a>
 ### 6. Thử nghiệm trước (chưa chính thức) cho Tuần 11: Adaptive vs Fixed
 
+> **Đính chính (14/9/2026):** Ablation của SV1 ở quy mô đầy đủ (toàn bộ Train, 30 epoch, 3 seed) cho kết quả **ngược** với nhận xét "Adaptive có chặn λ ≤ 1 nhỉnh hơn Fixed" bên dưới: C4 (Adaptive, λ ≤ 1) kém C3 (Fixed λ = 0,1) −0,0038 AUROC, −0,0093 F2 (p ≈ 0,07–0,08). Đề xuất hiện hành là **dùng Fixed λ_con = 0,1**. Chi tiết và giải thích khả dĩ: [log Tuần 6, Mục 6](../week6/sv2.md#dinhchinh6). Số liệu bên dưới giữ nguyên để đối chiếu.
+
 Để có cơ sở sớm cho **Ablation Cấu hình 3 vs 4 (Tuần 11)**, đã chạy so sánh 3 cấu hình trọng số: 15.000 mẫu Train, 3 epoch, 2 seed (523, 42), đánh giá trên 15.000 mẫu Validation bằng đúng hàm chấm điểm (CE top-5%, temperature 2,0) và cách chọn `T*` tối đa F1 của SV1.
 
 | Cấu hình | AUROC | AUPRC | F1 | FPR | λ cuối |

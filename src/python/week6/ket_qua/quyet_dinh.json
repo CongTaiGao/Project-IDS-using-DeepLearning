@@ -1,0 +1,4 @@
+{
+ "phuong_an": "CHUA_KET_LUAN",
+ "dien_giai": "Không cặp nào khác biệt có ý nghĩa thống kê: F2(C1) = 0.90808 ± 0.01268, F2(C2) = 0.90612 (p = 0.758), F2(C2') = 0.90485 (p = 0.638). Chênh lệch nhỏ hơn dao động giữa các seed -> CHƯA đủ căn cứ chốt A/A'/B. Cần chạy lại ở quy mô đầy đủ (toàn tập Train, đủ epoch) trước khi quyết định."
+}

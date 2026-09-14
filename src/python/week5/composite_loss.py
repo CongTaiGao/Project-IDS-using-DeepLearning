@@ -199,6 +199,64 @@ class AdaptiveLambdaCon:
         self.step_count = int(state["step_count"])
 
 
+def is_adaptive_unstable(loss_history, window=5, blowup_ratio=5.0, lambda_history=None, lambda_max=None, ty_le_cham_tran=0.9):
+    """Phát hiện Adaptive Loss mất ổn định -> nên chuyển sang Fallback (kế hoạch Tuần 6).
+
+    Trả về `(bat_on, ly_do)`: `bat_on` là bool, `ly_do` là chuỗi mô tả (rỗng nếu ổn).
+    Trả về cả lý do chứ không chỉ True/False vì kế hoạch yêu cầu ghi lại quyết định
+    chuyển Fallback bằng văn bản - có sẵn câu chữ để dán vào log.
+
+    Ba dấu hiệu được kiểm tra, theo thứ tự nghiêm trọng giảm dần:
+
+    1. `L_total` thành NaN hoặc Inf -> hỏng hẳn, phải dừng ngay.
+    2. `L_total` tăng đột biến: lớn hơn `blowup_ratio` lần trung bình `window` bước
+       liền trước -> dấu hiệu nổ gradient.
+    3. `lambda_con` bị ép sát trần `lambda_max` (mặc định: vượt 90% trần). Đây là
+       dấu hiệu ÂM THẦM và nguy hiểm nhất: loss vẫn hữu hạn, vẫn giảm, nhìn biểu đồ
+       không thấy gì bất thường, nhưng lambda đã chạm trần nghĩa là tỉ số GradNorm
+       thô đang đòi một giá trị lớn hơn nhiều so với mức hợp lý.
+
+    Vì sao có dấu hiệu 3: đo trên dữ liệu thật ở Tuần 5, chạy Adaptive KHÔNG chặn biên
+    cho `lambda_con` leo tới ~926 trong khi giá trị cố định SV1 dùng là 0,1. Loss không
+    hề NaN, không hề nổ - nhưng AUROC tụt từ 0,9175 xuống 0,8898. Nếu chỉ canh NaN và
+    blowup thì bỏ lọt hoàn toàn trường hợp này.
+    """
+    n = len(loss_history)
+    if n:
+        gan_nhat = float(loss_history[-1])
+        if gan_nhat != gan_nhat or gan_nhat in (float("inf"), float("-inf")):
+            return True, f"L_total = {gan_nhat} (NaN/Inf) ở bước {n}"
+        if n >= window + 1:
+            nen = sum(float(v) for v in loss_history[-window - 1:-1]) / window
+            if nen > 0 and gan_nhat > nen * blowup_ratio:
+                return True, (f"L_total tăng đột biến ở bước {n}: {gan_nhat:.6g} > "
+                              f"{blowup_ratio}× trung bình {window} bước trước ({nen:.6g})")
+    if lambda_history and lambda_max:
+        lam = float(lambda_history[-1])
+        if lam >= lambda_max * ty_le_cham_tran:
+            return True, (f"lambda_con = {lam:.4g} đã chạm {lam / lambda_max:.0%} trần "
+                          f"lambda_max = {lambda_max:.4g} - tỉ số GradNorm thô đang đòi giá trị quá lớn")
+    return False, ""
+
+
+def fallback_loss(reconstruction, target, z_tilde, z_tilde_prime, lambda_con=1.0, reconstruction_loss=None):
+    """Fallback Loss cố định theo đúng kế hoạch Tuần 6: `L = L_rec + lambda * L_con`.
+
+    Dùng khi Adaptive Loss mất ổn định (xem `is_adaptive_unstable`) và cần giữ tiến độ.
+
+    Khác `fixed_composite_loss` ở đúng một điểm: **không có** thành phần `L_sparse`.
+    Đây là chủ ý, viết theo nguyên văn công thức trong kế hoạch - bỏ bớt một thành phần
+    để giảm số thứ có thể hỏng khi đang phải chữa cháy. Đổi lại, Gate mất động lực đóng
+    nên PHẢI theo dõi `g` trung bình bằng `GateActivationMonitor`; nếu `g` trôi về ~1
+    thì quay lại `fixed_composite_loss` (có `L_sparse`) thay vì ở lại Fallback.
+
+    Trả về dict 3 khóa: L_rec, L_con, L_total.
+    """
+    L_rec = reconstruction_loss(reconstruction, target) if reconstruction_loss is not None else F.mse_loss(reconstruction, target)
+    L_con = F.mse_loss(z_tilde, z_tilde_prime)
+    return {"L_rec": L_rec, "L_con": L_con, "L_total": L_rec + lambda_con * L_con}
+
+
 class GateActivationMonitor:
     """Sanity check BẮT BUỘC theo kế hoạch: theo dõi g trung bình.
 
