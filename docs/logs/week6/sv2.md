@@ -158,17 +158,41 @@ Ngày 14/9 SV1 đẩy lên `src/notebook.ipynb` (46 → 72 cell), **chỉ sửa 
 
 Máy in ra `Quyết định Pilot: A': giữ Highway Gate`. Nhưng ba số cách nhau **chưa tới 0,0011**, trong khi độ lệch chuẩn giữa seed của C1 ở Ablation là 0,0025 → cùng mức nhiễu. **Không nên coi đây là bằng chứng A' tốt hơn.**
 
-**c) Ablation của SV1** (toàn bộ Train, 30 epoch, 3 seed, Validation đầy đủ). SV2 kiểm định lại từ bảng mean ± std:
+**c) Ablation của SV1** (toàn bộ Train, 30 epoch, 3 seed 217872 / 553058 / 986923, Validation đầy đủ 52.514 mẫu).
+
+> **Cập nhật 14/9:** SV1 gửi giá trị từng seed ([ablation_results_v0.1.csv](../../../src/python/week6/ket_qua/ablation_results_v0.1.csv)). Bản đầu của mục này dùng **Welch t-test tính từ mean ± std**; nay thay bằng **paired t-test ghép theo seed** (cả 4 cấu hình dùng cùng 3 seed nên ghép cặp được). Đã đối chiếu: trung bình từ CSV khớp bảng notebook đến 6 chữ số; Precision/FPR tính lại từ TN/FP/FN/TP khớp. Toàn bộ số dưới đây sinh từ `ve_bieu_do.py` → [kiem_dinh_ablation.json](../../../src/python/week6/ket_qua/kiem_dinh_ablation.json).
 
 ![Ablation SV1](images/sv2_week6_ablation_sv1.png)
 
-| Bước thêm vào | ΔF1 | ΔF2 | ΔAUROC | ΔAUPRC | Kết luận |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| C1 → C2: **+ Gate** | +0,0021 (p=0,49) | +0,0038 (p=0,30) | +0,0012 (p=0,63) | +0,0001 (p=0,88) | Không có ý nghĩa |
-| C2 → C3: **+ L_con** | **+0,0182 (p=0,003)** | **+0,0218 (p=0,007)** | **+0,0168 (p=0,002)** | **+0,0055 (p=0,0002)** | **Có ý nghĩa ở cả 4 chỉ số** |
-| C3 → C4: **+ Adaptive** | −0,0047 (p=0,12) | −0,0093 (p=0,08) | −0,0038 (p=0,07) | −0,0009 (p=0,07) | Chưa có ý nghĩa, nghiêng về **kém hơn** |
+*Cột = trung bình 3 seed, mỗi đường nối = một seed. "k/3 seed" = số seed thay đổi cùng hướng với trung bình.*
 
-*Welch t-test tính từ mean ± std (n = 3). Có 12 phép kiểm định nên nếu hiệu chỉnh Bonferroni (ngưỡng 0,05/12 ≈ 0,004) thì ΔF2 của L_con (p = 0,007) không còn qua, nhưng ΔF1, ΔAUROC, ΔAUPRC vẫn qua.*
+| Bước thêm vào | Chỉ số | Δ | Cùng hướng | **p (paired)** | p (Welch, bản cũ) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| C1 → C2: **+ Gate** | F1 | +0,0021 | 3/3 | 0,189 | 0,490 |
+| | F2 | +0,0038 | 3/3 | 0,161 | 0,300 |
+| | AUROC | +0,0012 | 3/3 | 0,054 | 0,631 |
+| | AUPRC | +0,0001 | 2/3 | 0,700 | 0,877 |
+| C2 → C3: **+ L_con** | F1 | **+0,0182** | 3/3 | **0,0001** | 0,003 |
+| | F2 | **+0,0218** | 3/3 | **0,008** | 0,007 |
+| | AUROC | **+0,0168** | 3/3 | **0,001** | 0,002 |
+| | AUPRC | **+0,0056** | 3/3 | **0,0001** | 0,0002 |
+| | Recall | **+0,0243** | 3/3 | **0,020** | 0,012 |
+| | FPR | −0,0366 | 3/3 giảm | 0,108 | 0,018 |
+| C3 → C4: **+ Adaptive** | F1 | −0,0047 | 3/3 giảm | 0,177 | 0,122 |
+| | F2 | −0,0093 | 2/3 giảm | 0,202 | 0,083 |
+| | AUROC | −0,0038 | 3/3 giảm | 0,140 | 0,069 |
+| | AUPRC | −0,0009 | 3/3 giảm | 0,172 | 0,074 |
+
+*21 phép kiểm định (3 bước × 7 chỉ số, xem JSON). Ngưỡng Bonferroni 0,05/21 ≈ 0,0024: ΔF1, ΔAUROC, ΔAUPRC của L_con vẫn qua; ΔF2 (p = 0,008) không qua.*
+
+**Đọc kết quả:**
+
+- **L_con — chắc chắn:** cả 3 seed đều tăng ở mọi chỉ số xếp hạng, mức tăng rất đều giữa các seed (ΔAUPRC: +0,0055 / +0,0057 / +0,0055).
+- **Gate — sửa lại cách nói:** bản Welch ghi ΔAUROC "p = 0,63". Ghép cặp cho **p = 0,054**, cả 3 seed đều tăng — nhưng mức tăng chỉ +0,0012. Kết luận chính xác: *Gate có thể mang lại cải thiện rất nhỏ và nhất quán, chưa đạt ý nghĩa thống kê, và quá nhỏ để có ý nghĩa thực tế.* Không nên viết "Gate hoàn toàn không có tác dụng".
+- **Adaptive — bằng chứng yếu hơn bản cũ:** Welch cho p ≈ 0,07–0,08; ghép cặp cho **p = 0,14–0,20**. AUROC/AUPRC/F1 giảm ở cả 3 seed, nhưng với n = 3 thì "3/3 cùng hướng" vẫn xảy ra ngẫu nhiên với xác suất 2 × (1/2)³ = 25%. Kết luận chính xác: *Adaptive không tốt hơn Fixed; nghiêng về kém hơn nhưng không có ý nghĩa.*
+- **Một đánh đổi đáng chú ý của C4:** T\* trung bình của C4 là 0,109 so với 0,075 của C3; C4 có FPR thấp nhất (0,160 so với 0,171) nhưng Recall thấp hơn (0,956 so với 0,969). Chênh lệch FPR không có ý nghĩa (p = 0,42).
+
+**Lưu ý về kiểm định với 3 seed:** paired t-test **không phải lúc nào cũng cho p nhỏ hơn** Welch — khi chênh lệch giữa các seed dao động (ví dụ ΔFPR của L_con: −0,048 / −0,011 / −0,051) thì p ghép cặp lại lớn hơn. **Wilcoxon không dùng được với n = 3**: p hai phía nhỏ nhất có thể đạt là 0,25; cần **≥ 6 seed** mới có thể có p < 0,05. (Tin nhắn trước của SV2 gợi ý "paired t-test / Wilcoxon" — phần Wilcoxon là chưa đúng với số seed hiện tại.)
 
 Nói gọn: **cải thiện của mô hình đến từ `L_con`, không phải từ Gate.** Kết luận này khớp với Pilot 5 seed của SV2 ở Mục 3 — hai thí nghiệm độc lập, khác quy mô, cùng một câu trả lời về Gate.
 
@@ -184,7 +208,7 @@ Nói gọn: **cải thiện của mô hình đến từ `L_con`, không phải t
 
 Log Tuần 5, Mục 6 có viết: *"Adaptive có chặn λ ≤ 1 lại nhỉnh hơn Fixed ở cả ba chỉ số (+0,0066 AUROC)"*. Kết luận đó đo ở 15.000 mẫu, 3 epoch, **2 seed, p = 0,27** — đã ghi là tín hiệu, chưa đủ bằng chứng.
 
-Ablation của SV1 **đủ dữ liệu, 30 epoch, 3 seed** cho kết quả **ngược lại**: C4 (Adaptive chặn λ ≤ 1) kém C3 (Fixed λ = 0,1) −0,0038 AUROC, −0,0093 F2. Bằng chứng này mạnh hơn → **đề xuất ở Tuần 5 "giữ Adaptive, bắt buộc chặn λ" không đứng vững. Đề xuất đúng hiện nay: dùng Fixed λ_con = 0,1.** Adaptive tốn thêm ×1,33 thời gian/bước (đo ở Tuần 5) mà không mang lại lợi ích.
+Ablation của SV1 **đủ dữ liệu, 30 epoch, 3 seed** cho kết quả **ngược hướng**: C4 (Adaptive chặn λ ≤ 1) thấp hơn C3 (Fixed λ = 0,1) −0,0038 AUROC, −0,0093 F2 — chênh lệch này **không có ý nghĩa** (paired p = 0,14 và 0,20). Như vậy không có bằng chứng Adaptive tốt hơn, cũng chưa chứng minh được Adaptive kém hơn → **đề xuất ở Tuần 5 "giữ Adaptive, bắt buộc chặn λ" không đứng vững. Đề xuất đúng hiện nay: dùng Fixed λ_con = 0,1** — lý do là Adaptive tốn thêm ×1,33 thời gian/bước (đo ở Tuần 5) mà không mang lại lợi ích đo được, **không phải** vì đã chứng minh Adaptive kém.
 
 **Giải thích khả dĩ (chưa kiểm chứng trực tiếp):** biểu đồ Gradient Norm của SV1 cho thấy `G_rec` luôn lớn hơn `G_con` từ ~3 lần (epoch 1) đến ~14 lần (epoch 30):
 
@@ -210,9 +234,9 @@ Cũng từ biểu đồ của SV1: global gradient norm **trung bình theo epoch
 | Pilot SV2, 5 seed | 15k mẫu, 3 epoch | tối đa F1 | C2 < C1 (p = 0,76), A' < C1 (p = 0,64) | B |
 | Pilot SV2, 3 seed | 15k mẫu, 3 epoch | tối đa F2 | C2 ≥ C1 (p = 0,28) | A |
 | Pilot SV1, 1 seed | Toàn bộ, 6 epoch | tối đa F2 | C2 < C1, A' > C1 (chênh < 0,0011) | A' |
-| Ablation SV1, 3 seed | Toàn bộ, 30 epoch | tối đa F1 | C2 ≥ C1 (p = 0,30) | A |
+| Ablation SV1, 3 seed | Toàn bộ, 30 epoch | tối đa F1 | C2 ≥ C1 (paired p = 0,16) | A |
 
-Phán quyết nhảy qua lại chính là dấu hiệu **Gate không tạo khác biệt đo được** — mọi chênh lệch nằm trong nhiễu.
+Phán quyết nhảy qua lại chính là dấu hiệu **Gate không tạo khác biệt đo được về F2** — mọi chênh lệch nằm trong nhiễu. (Riêng AUROC ở Ablation, Gate tăng đều cả 3 seed nhưng chỉ +0,0012, paired p = 0,054 — xem Mục 5c.)
 
 **Quyết định: giữ Phương án A (multiplicative gate), với lý do được ghi rõ:**
 

@@ -3,9 +3,9 @@
 Nguồn dữ liệu (không nhập tay số của SV2):
     - Hình 1: chạy thật `week5/test_composite_loss.py`, lấy phần Nhóm 4.
     - Hình 3, 4: đọc `ket_qua/pilot_check.json` (do `pilot_check.py` sinh ra).
-    - Hình 5, 6: đọc thẳng output đã lưu trong `src/notebook.ipynb` của SV1
-      (bảng Ablation ở cell có `ablation_summary`, ảnh Gradient Norm ở cell `plot_w6`).
-      Nếu SV1 chạy lại notebook, hình sẽ cập nhật theo.
+    - Hình 5: đọc `ket_qua/ablation_results_v0.1.csv` (giá trị từng seed do SV1 xuất),
+      kiểm định paired t-test, ghi bảng ra `ket_qua/kiem_dinh_ablation.json`.
+    - Hình 6: trích ảnh Gradient Norm đã lưu trong `src/notebook.ipynb` của SV1 (cell `plot_w6`).
 
     python src/python/week6/ve_bieu_do.py
 
@@ -15,7 +15,6 @@ Không cần GPU, không cần dataset. Ảnh ghi vào `docs/logs/week6/images/`
 import base64
 import json
 import os
-import re
 import subprocess
 import sys
 
@@ -142,46 +141,65 @@ def _doc_notebook():
     return json.load(open(NOTEBOOK, encoding="utf-8"))["cells"]
 
 
-def _bang_ablation(cells):
-    """Parse bảng mean/std đã in trong notebook SV1 (cell hiển thị `ablation_summary`)."""
-    for c in cells:
-        if "ablation_summary = " in "".join(c["source"]):
-            txt = "".join("".join(o.get("text", o.get("data", {}).get("text/plain", ""))) for o in c.get("outputs", []))
-            khoi = [k for k in txt.split("\n\n") if "C1 Baseline" in k]
-            bang = {}
-            for k in khoi:
-                dong = k.strip().split("\n")
-                ten_cot = [t for t in dong[0].replace("\\", "").split()]
-                for d in dong[3:]:
-                    m = re.match(r"(C\d [^\d]+?)\s{2,}([\d.\s]+)$", d.strip())
-                    if not m:
-                        continue
-                    so = [float(x) for x in m.group(2).split()]
-                    bang.setdefault(m.group(1).strip(), {}).update(
-                        {ten: (so[2 * j], so[2 * j + 1]) for j, ten in enumerate(ten_cot)})
-            return bang
-    raise RuntimeError("Không tìm thấy bảng Ablation trong notebook")
+ABLATION_CSV = os.path.join(KET_QUA, "ablation_results_v0.1.csv")
+THU_TU = ["C1 Baseline", "C2 + Gate", "C3 + L_con", "C4 + Adaptive"]
+CHI_SO = ["Precision", "Recall", "F1", "F2", "AUROC", "AUPRC", "FPR"]
 
 
-def hinh5_ablation(cells):
-    B = _bang_ablation(cells)
-    thu_tu = ["C1 Baseline", "C2 + Gate", "C3 + L_con", "C4 + Adaptive"]
+def kiem_dinh_ablation():
+    """Paired t-test giữa hai cấu hình liền nhau, ghép theo seed (SV1 dùng cùng bộ seed cho cả 4 cấu hình).
+
+    Đọc giá trị từng seed do SV1 xuất (`ablation_results_v0.1.csv`), ghi bảng kết quả ra
+    `ket_qua/kiem_dinh_ablation.json` để log/báo cáo trích số từ một nguồn duy nhất.
+    Welch t-test giữ lại để đối chiếu với con số đã ghi trước khi có dữ liệu từng seed.
+    """
+    import pandas as pd
+    df = pd.read_csv(ABLATION_CSV)
+    assert set(df["Tập"]) == {"Validation"} and len(df) == 12
+    bang = df.pivot(index="Seed", columns="Cấu hình", values=CHI_SO)
+    assert not bang.isna().any().any(), "thiếu cặp (seed, cấu hình)"
+    ket_qua = []
+    for truoc, sau in zip(THU_TU[:-1], THU_TU[1:]):
+        for m in CHI_SO:
+            x, y = bang[m][sau], bang[m][truoc]
+            d = x - y
+            ket_qua.append({"buoc": f"{truoc} -> {sau}", "chi_so": m, "delta": float(d.mean()),
+                            "delta_tung_seed": {str(k): float(v) for k, v in d.items()},
+                            "so_seed_tang": int((d > 0).sum()), "so_seed_giam": int((d < 0).sum()),
+                            "p_paired": float(stats.ttest_rel(x, y).pvalue),
+                            "p_welch": float(stats.ttest_ind(x, y, equal_var=False).pvalue)})
+    json.dump({"nguon": os.path.basename(ABLATION_CSV), "n_seed": int(bang.shape[0]),
+               "seeds": [int(v) for v in bang.index], "so_phep_kiem_dinh": len(ket_qua),
+               "nguong_bonferroni": 0.05 / len(ket_qua), "ket_qua": ket_qua},
+              open(os.path.join(KET_QUA, "kiem_dinh_ablation.json"), "w", encoding="utf-8"),
+              indent=1, ensure_ascii=False)
+    return bang, ket_qua
+
+
+def hinh5_ablation():
+    bang, kq = kiem_dinh_ablation()
+    tra = {(r["buoc"].split(" -> ")[1], r["chi_so"]): r for r in kq}
     mau = [XAM, XANH, LUC, CAM]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
     for ax, chi_so in zip(axes, ("F2", "AUROC")):
-        tb = [B[c][chi_so][0] for c in thu_tu]; sd = [B[c][chi_so][1] for c in thu_tu]
-        ax.bar(range(4), tb, yerr=sd, color=mau, capsize=5, width=.6)
+        v = bang[chi_so][THU_TU]
+        tb = v.mean().values
+        ax.bar(range(4), tb, color=mau, width=.6, alpha=.55)
+        for seed, dong in v.iterrows():  # mỗi đường = một seed, để thấy từng cặp tăng/giảm
+            ax.plot(range(4), dong.values, "-o", color="#222", lw=.8, ms=3.5, alpha=.7)
         for i in range(1, 4):
-            (m1, s1), (m0, s0) = B[thu_tu[i]][chi_so], B[thu_tu[i - 1]][chi_so]
-            p = stats.ttest_ind_from_stats(m1, s1, 3, m0, s0, 3, equal_var=False).pvalue
-            dam = p < .05
-            ax.text(i, m1 + s1 + .0016, f"{m1 - m0:+.4f}\np = {p:.3f}", ha="center", fontsize=8.5,
+            r = tra[(THU_TU[i], chi_so)]
+            dam = r["p_paired"] < .05
+            huong = r["so_seed_tang"] if r["delta"] > 0 else r["so_seed_giam"]
+            ax.text(i, v.iloc[:, i].max() + .0018,
+                    f"{r['delta']:+.4f}\n{huong}/3 seed\np = {r['p_paired']:.3f}", ha="center", fontsize=8.3,
                     color=DO if dam else "#333", weight="bold" if dam else "normal")
-        ax.set_xticks(range(4)); ax.set_xticklabels([c.replace(" + ", "\n+ ") for c in thu_tu], fontsize=9)
-        ax.set_ylim(min(tb) - .012, max(tb) + .014); ax.set_ylabel(f"{chi_so} (mean ± std, 3 seed)")
+        ax.set_xticks(range(4)); ax.set_xticklabels([c.replace(" + ", "\n+ ") for c in THU_TU], fontsize=9)
+        ax.set_ylim(v.values.min() - .01, v.values.max() + .017)
+        ax.set_ylabel(f"{chi_so} (cột = trung bình, đường = từng seed)")
         ax.set_title(f"{chi_so}: chênh lệch so với cấu hình liền trước", fontsize=9.8)
-    fig.suptitle("Ablation của SV1 (đủ dữ liệu, 30 epoch, 3 seed) — chữ đỏ: có ý nghĩa thống kê (Welch, p < 0,05)",
-                 fontsize=10)
+    fig.suptitle("Ablation của SV1 (đủ dữ liệu, 30 epoch, 3 seed, tập Validation) — "
+                 "chữ đỏ: paired t-test p < 0,05", fontsize=10)
     plt.tight_layout(); plt.savefig(os.path.join(ANH, "sv2_week6_ablation_sv1.png")); plt.close()
 
 
@@ -198,5 +216,5 @@ def hinh6_trich_gradnorm(cells):
 if __name__ == "__main__":
     R = json.load(open(os.path.join(KET_QUA, "pilot_check.json"), encoding="utf-8"))
     cells = _doc_notebook()
-    hinh1_unittest(); hinh2_so_do(); hinh3_pilot(R); hinh4_gate(R); hinh5_ablation(cells); hinh6_trich_gradnorm(cells)
+    hinh1_unittest(); hinh2_so_do(); hinh3_pilot(R); hinh4_gate(R); hinh5_ablation(); hinh6_trich_gradnorm(cells)
     print("Đã ghi:", sorted(os.listdir(ANH)))
