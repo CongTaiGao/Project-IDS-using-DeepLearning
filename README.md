@@ -32,6 +32,12 @@ Project/
 
 ---
 
+## Tuần 6
+
+- [Log Tuần 6 Cao Thông Thái](docs/logs/week6/sv1.md)
+
+- [Log Tuần 6 Phạm Thủy Tiên](docs/logs/week6/sv2.md)
+
 ## Tuần 5
 
 (*Nghĩ lễ quốc khánh 2/9*)
