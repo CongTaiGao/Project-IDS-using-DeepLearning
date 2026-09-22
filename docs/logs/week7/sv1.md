@@ -125,7 +125,7 @@ Trong 5 loại tấn công, MSLG-CAE và LSTM-AE cho kết quả ổn định nh
 
 ![t-sne](images/sv1_tsne.png)
 
-<i>Hình 2.1: Bảng metrics ablation study theo ngưỡng T* F2</i>
+<i>Hình 2.1: Bảng metricsBiểu đồ t-SNE phân bố không gian đặc trưng giữa 2 nhãn benign/attack</i>
 
 </div>
 
