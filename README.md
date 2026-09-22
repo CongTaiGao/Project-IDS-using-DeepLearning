@@ -32,6 +32,12 @@ Project/
 
 ---
 
+## Tuần 7
+
+- [Log Tuần 7 Cao Thông Thái](docs/logs/week7/sv1.md)
+
+- [Log Tuần 7 Phạm Thủy Tiên](docs/logs/week7/sv2.md)
+
 ## Tuần 6
 
 - [Log Tuần 6 Cao Thông Thái](docs/logs/week6/sv1.md)

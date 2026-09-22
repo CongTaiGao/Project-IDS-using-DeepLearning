@@ -46,7 +46,6 @@ Validation
 
 </div>
 
-
 Ngưỡng hiện tại mặc định đặc là 1, trong thời gian sau sẽ điều chỉnh theo các ngưỡng khác nhau và quan sát
 
 Tuy nhiên khi điều chỉnh động lực cần thay đổi nhiều động lực khác nhau
