@@ -1,0 +1,129 @@
+{
+ "thiet_lap": {
+  "train_n": 15000,
+  "val_n": 15000,
+  "so_chieu": 58,
+  "ghi_chu": "đặc trưng rút gọn: không n-gram/PCA/Quantile"
+ },
+ "isolation_forest": [
+  {
+   "seed": 7,
+   "AUROC": 0.8207963834530592,
+   "F2_max": 0.9394019801323404,
+   "T_sao": -0.14620532716812518,
+   "FPR_tai_dinh": 0.9945504087193461,
+   "so_nguong_gan_dinh": 268,
+   "ty_le_nguong_gan_dinh": 0.01873601789709172,
+   "FPR_thap_nhat_trong_vung": 0.9376021798365123,
+   "FPR_cao_nhat_trong_vung": 1.0,
+   "do_trai_FPR": 0.062397820163487716,
+   "T_thap_nhat_trong_vung": -0.15062188348067795,
+   "T_cao_nhat_trong_vung": -0.1403467222178441,
+   "giay": 13.283162200000106
+  },
+  {
+   "seed": 42,
+   "AUROC": 0.8117576615337255,
+   "F2_max": 0.9399800763739,
+   "T_sao": -0.14371665193162553,
+   "FPR_tai_dinh": 0.9773841961852862,
+   "so_nguong_gan_dinh": 166,
+   "ty_le_nguong_gan_dinh": 0.011605145413870246,
+   "FPR_thap_nhat_trong_vung": 0.9594005449591281,
+   "FPR_cao_nhat_trong_vung": 1.0,
+   "do_trai_FPR": 0.040599455040871923,
+   "T_thap_nhat_trong_vung": -0.14980318462356584,
+   "T_cao_nhat_trong_vung": -0.14187410910006765,
+   "giay": 13.01844600000004
+  },
+  {
+   "seed": 99,
+   "AUROC": 0.8159112313046071,
+   "F2_max": 0.9400630914826498,
+   "T_sao": -0.14351619556386236,
+   "FPR_tai_dinh": 0.9771117166212534,
+   "so_nguong_gan_dinh": 403,
+   "ty_le_nguong_gan_dinh": 0.02817393736017897,
+   "FPR_thap_nhat_trong_vung": 0.9024523160762943,
+   "FPR_cao_nhat_trong_vung": 1.0,
+   "do_trai_FPR": 0.09754768392370572,
+   "T_thap_nhat_trong_vung": -0.14982782111864318,
+   "T_cao_nhat_trong_vung": -0.13832303699364262,
+   "giay": 13.19614260000003
+  },
+  {
+   "seed": 523,
+   "AUROC": 0.8154411138714464,
+   "F2_max": 0.9401354671624942,
+   "T_sao": -0.14343399187574712,
+   "FPR_tai_dinh": 0.9782016348773842,
+   "so_nguong_gan_dinh": 210,
+   "ty_le_nguong_gan_dinh": 0.014681208053691275,
+   "FPR_thap_nhat_trong_vung": 0.9408719346049046,
+   "FPR_cao_nhat_trong_vung": 1.0,
+   "do_trai_FPR": 0.05912806539509541,
+   "T_thap_nhat_trong_vung": -0.1492783903797349,
+   "T_cao_nhat_trong_vung": -0.140030722797705,
+   "giay": 13.245061999999962
+  },
+  {
+   "seed": 2024,
+   "AUROC": 0.8127929155313351,
+   "F2_max": 0.940214232334136,
+   "T_sao": -0.1434331081941722,
+   "FPR_tai_dinh": 0.9732970027247957,
+   "so_nguong_gan_dinh": 265,
+   "ty_le_nguong_gan_dinh": 0.01852628635346756,
+   "FPR_thap_nhat_trong_vung": 0.9302452316076294,
+   "FPR_cao_nhat_trong_vung": 0.9989100817438692,
+   "do_trai_FPR": 0.0686648501362398,
+   "T_thap_nhat_trong_vung": -0.14854522539457848,
+   "T_cao_nhat_trong_vung": -0.14061850226630812,
+   "giay": 13.092904999999973
+  }
+ ],
+ "mslg_cae_doi_chieu": [
+  {
+   "file": "C2_seed2024.npz",
+   "AUROC": 0.9153629413363283,
+   "F2_max": 0.939923929111233,
+   "T_sao": 0.17260706424713135,
+   "FPR_tai_dinh": 0.9724795640326975,
+   "so_nguong_gan_dinh": 610,
+   "ty_le_nguong_gan_dinh": 0.04084092126405999,
+   "FPR_thap_nhat_trong_vung": 0.8411444141689374,
+   "FPR_cao_nhat_trong_vung": 1.0,
+   "do_trai_FPR": 0.15885558583106263,
+   "T_thap_nhat_trong_vung": 0.04870343208312988,
+   "T_cao_nhat_trong_vung": 0.3502274751663208
+  },
+  {
+   "file": "C2_seed7.npz",
+   "AUROC": 0.9109624324512821,
+   "F2_max": 0.9403042332454883,
+   "T_sao": 0.26081618666648865,
+   "FPR_tai_dinh": 0.9152588555858311,
+   "so_nguong_gan_dinh": 762,
+   "ty_le_nguong_gan_dinh": 0.05103475989551939,
+   "FPR_thap_nhat_trong_vung": 0.8108991825613079,
+   "FPR_cao_nhat_trong_vung": 0.9795640326975477,
+   "do_trai_FPR": 0.16866485013623977,
+   "T_thap_nhat_trong_vung": 0.1411476731300354,
+   "T_cao_nhat_trong_vung": 0.35553932189941406
+  },
+  {
+   "file": "C2_seed99.npz",
+   "AUROC": 0.9088022322641776,
+   "F2_max": 0.940439133781839,
+   "T_sao": 0.3285990059375763,
+   "FPR_tai_dinh": 0.8705722070844687,
+   "so_nguong_gan_dinh": 891,
+   "ty_le_nguong_gan_dinh": 0.05966251506629169,
+   "FPR_thap_nhat_trong_vung": 0.7689373297002725,
+   "FPR_cao_nhat_trong_vung": 0.9820163487738419,
+   "do_trai_FPR": 0.2130790190735694,
+   "T_thap_nhat_trong_vung": 0.1477414071559906,
+   "T_cao_nhat_trong_vung": 0.3951808512210846
+  }
+ ]
+}

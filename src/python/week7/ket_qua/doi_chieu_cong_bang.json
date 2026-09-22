@@ -1,0 +1,32 @@
+{
+ "MSLG-CAE": {
+  "tong_tham_so": 879079,
+  "tham_so_encoder": 452549,
+  "giay_moi_buoc_cpu": 0.6526129000000083,
+  "giai_doan": "Fixed base (tối đa 50 epoch, patience 5) + Adaptive fine-tune 12 epoch",
+  "epoch_toi_da": 62,
+  "cham_diem": {
+   "score_fraction": 0.06,
+   "score_temperature": 1.25,
+   "score_error_power": 1.25,
+   "score_length_power": 0.3,
+   "latent_weight": 0.3,
+   "latent_components": 8
+  },
+  "boi_so_tham_so_so_voi_LSTM": 4.97,
+  "boi_so_thoi_gian_so_voi_LSTM": 0.29
+ },
+ "LSTM-AE": {
+  "tong_tham_so": 176836,
+  "tham_so_encoder": 85120,
+  "giay_moi_buoc_cpu": 2.2506372000000283,
+  "giai_doan": "một giai đoạn (tối đa 50 epoch, patience 6)",
+  "epoch_toi_da": 50,
+  "cham_diem": {
+   "score_fraction": 0.2,
+   "score_temperature": 1.0,
+   "score_error_power": 1.0,
+   "score_length_power": 0.3
+  }
+ }
+}
