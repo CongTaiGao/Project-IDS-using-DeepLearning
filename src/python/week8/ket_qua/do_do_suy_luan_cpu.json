@@ -1,0 +1,69 @@
+{
+ "thiet_bi": "CPU (8 luồng)",
+ "loai_thiet_bi": "cpu",
+ "torch": "2.13.0+cpu",
+ "max_len": 216,
+ "so_lan_do": 30,
+ "mo_hinh": {
+  "MSLG-CAE": {
+   "tham_so": 879079,
+   "dung_luong_trong_so_MB": 3.359119415283203,
+   "theo_batch": [
+    {
+     "batch": 1,
+     "ms_moi_batch": 30.319200000121782,
+     "ms_moi_request": 30.319200000121782,
+     "request_moi_giay": 32.98240059091214,
+     "ms_p90_moi_batch": 65.09963999983485
+    },
+    {
+     "batch": 32,
+     "ms_moi_batch": 359.530199999881,
+     "ms_moi_request": 11.235318749996281,
+     "request_moi_giay": 89.0050404667274,
+     "ms_p90_moi_batch": 471.4178699999593
+    }
+   ]
+  },
+  "CNN-AE": {
+   "tham_so": 896841,
+   "dung_luong_trong_so_MB": 3.425143241882324,
+   "theo_batch": [
+    {
+     "batch": 1,
+     "ms_moi_batch": 36.87955000009424,
+     "ms_moi_request": 36.87955000009424,
+     "request_moi_giay": 27.115298315663956,
+     "ms_p90_moi_batch": 64.36877000005555
+    },
+    {
+     "batch": 32,
+     "ms_moi_batch": 307.8304999999091,
+     "ms_moi_request": 9.619703124997159,
+     "request_moi_giay": 103.95331196879273,
+     "ms_p90_moi_batch": 466.6418199999043
+    }
+   ]
+  },
+  "LSTM-AE": {
+   "tham_so": 176836,
+   "dung_luong_trong_so_MB": 0.6789321899414062,
+   "theo_batch": [
+    {
+     "batch": 1,
+     "ms_moi_batch": 157.72355000012794,
+     "ms_moi_request": 157.72355000012794,
+     "request_moi_giay": 6.340207280391475,
+     "ms_p90_moi_batch": 354.51378999964624
+    },
+    {
+     "batch": 32,
+     "ms_moi_batch": 677.4517999999716,
+     "ms_moi_request": 21.170368749999113,
+     "request_moi_giay": 47.23583286663544,
+     "ms_p90_moi_batch": 912.7229799999895
+    }
+   ]
+  }
+ }
+}
