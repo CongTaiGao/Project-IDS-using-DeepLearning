@@ -16,6 +16,11 @@ Cách đo: bỏ qua các lần chạy khởi động (warmup), lấy **trung v�
 một lần giật do hệ điều hành không kéo lệch kết quả, và gọi `torch.cuda.synchronize()`
 trước khi bấm giờ vì lệnh CUDA chạy bất đồng bộ (không synchronize sẽ đo ra số nhanh giả).
 
+QUAN TRỌNG — phải chạy khi máy RẢNH. Lần đo đầu tiên (28/9) chạy song song với một thí
+nghiệm huấn luyện đang chiếm hết CPU, cho ra 30,3 ms/request ở batch 1; đo lại lúc máy
+rảnh chỉ còn 3,05 ms — sai lệch 10 lần, và quan trọng hơn là **thứ hạng giữa các mô hình
+cũng đổi**. Độ trễ ở batch nhỏ chỉ vài mili giây nên rất nhạy với tải nền.
+
     python src/python/week8/do_do_suy_luan.py               # mặc định: CPU hoặc GPU nếu có
     python src/python/week8/do_do_suy_luan.py --batch 1 64 256
 
@@ -36,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src", "python", "week7"))
 
-from doi_chieu_cong_bang import nap_tu_notebook
+import doi_chieu_cong_bang as nap_nb
 
 KET_QUA = os.path.join(HERE, "ket_qua")
 MAX_LEN, VOCAB = 216, 68
@@ -109,6 +114,9 @@ if __name__ == "__main__":
     bo_phan_tich = argparse.ArgumentParser()
     bo_phan_tich.add_argument("--batch", type=int, nargs="+", default=[1, 32, 256])
     bo_phan_tich.add_argument("--cpu", action="store_true", help="ép chạy trên CPU")
+    bo_phan_tich.add_argument("--notebook", default=None,
+                              help="đường dẫn notebook.ipynb (dùng khi chạy ngoài cấu trúc repo, "
+                                   "ví dụ trên Colab trỏ vào bản trên Google Drive)")
     tham_so = bo_phan_tich.parse_args()
 
     thiet_bi = torch.device("cpu" if tham_so.cpu or not torch.cuda.is_available() else "cuda")
@@ -118,7 +126,13 @@ if __name__ == "__main__":
           flush=True)
     os.makedirs(KET_QUA, exist_ok=True)
 
-    G = nap_tu_notebook("class MS1DCNNAE", "class LSTMAE")
+    if tham_so.notebook:
+        nap_nb.NOTEBOOK = os.path.abspath(tham_so.notebook)
+    if not os.path.exists(nap_nb.NOTEBOOK):
+        raise SystemExit(f"Không thấy notebook ở {nap_nb.NOTEBOOK}. "
+                         f"Dùng --notebook <đường dẫn> để chỉ đúng chỗ.")
+    print(f"Nạp lớp mô hình từ: {nap_nb.NOTEBOOK}", flush=True)
+    G = nap_nb.nap_tu_notebook("class MS1DCNNAE", "class LSTMAE")
     ket_qua = {"thiet_bi": ten_thiet_bi, "loai_thiet_bi": thiet_bi.type,
                "torch": torch.__version__, "max_len": MAX_LEN,
                "so_lan_do": SO_LAN_DO, "mo_hinh": {}}

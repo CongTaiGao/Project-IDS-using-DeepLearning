@@ -63,15 +63,23 @@ Ba điểm kỹ thuật đã xử lý trong script, vì thiếu một trong ba l
 2. **Lấy trung vị** thay vì trung bình — một lần giật của hệ điều hành không kéo lệch kết quả.
 3. **`torch.cuda.synchronize()` trước khi bấm giờ** — lệnh CUDA chạy bất đồng bộ; thiếu bước này sẽ đo ra số nhanh giả vì chỉ đo thời gian *gửi lệnh*.
 
+> **Đính chính trong ngày 28/9:** bản đo đầu tiên chạy **song song với một thí nghiệm huấn luyện đang chiếm hết CPU**, cho ra 30,3 ms/request cho MSLG-CAE và 157,7 ms cho LSTM-AE (tỉ lệ ×5,20). Đo lại khi máy rảnh thì con số nhỏ hơn khoảng 10 lần **và thứ hạng giữa các mô hình cũng đổi**. Bảng dưới đây là bản đo lại; script đã được bổ sung cảnh báo phải chạy khi máy rảnh. Bài học: độ trễ ở batch nhỏ chỉ vài mili giây nên cực kỳ nhạy với tải nền — luôn kiểm tra máy có đang chạy gì khác không trước khi đo.
+
 ![Độ trễ suy luận](images/sv2_week8_do_tre.png)
 
-| Mô hình | batch 1 (từng request) | batch 32 | Tham số | Dung lượng trọng số |
-| :--- | ---: | ---: | ---: | ---: |
-| **MSLG-CAE** | **30,3 ms** | 11,2 ms | 879.079 | 3,36 MB |
-| CNN-AE | 36,9 ms (×1,22) | 9,6 ms | 896.841 | 3,43 MB |
-| LSTM-AE | **157,7 ms (×5,20)** | 21,2 ms (×1,88) | 176.836 | 0,68 MB |
+| Mô hình | batch 1 (từng request) | batch 32 | batch 256 | Tham số | Trọng số |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **MSLG-CAE** | **3,05 ms** | 2,88 ms | 3,01 ms | 879.079 | 3,36 MB |
+| CNN-AE | 8,06 ms (×2,64) | 3,96 ms | 3,04 ms | 896.841 | 3,43 MB |
+| LSTM-AE | 7,65 ms (×2,51) | **1,53 ms** | **1,44 ms** | 176.836 | 0,68 MB |
 
-**Đọc kết quả:** ở chế độ xử lý **từng request một** — đúng tình huống của một IDS đặt trực tuyến — LSTM-AE chậm gấp **5,2 lần** MSLG-CAE, dù số tham số nhỏ hơn 5 lần. Lý do: LSTM phải chạy tuần tự qua 216 bước thời gian, còn tích chập xử lý cả chuỗi song song. Khi gom batch 32 thì khoảng cách thu lại còn ×1,88 — **nên trong báo cáo phải nói rõ đang so ở chế độ nào**, không được nói chung chung "nhanh hơn 5 lần".
+**Đọc kết quả — và kết luận này ngược với bản đo sai trước đó:**
+
+1. **Ở batch 1** (IDS xử lý từng request tới): MSLG-CAE nhanh nhất, **3,05 ms**; LSTM-AE chậm hơn 2,5 lần vì phải chạy tuần tự qua 216 bước thời gian.
+2. **Từ batch 32 trở lên thì đảo chiều: LSTM-AE nhanh hơn MSLG-CAE khoảng 2 lần** (1,53 ms so với 2,88 ms). Lý do: chi phí tuần tự của LSTM được chia đều cho cả batch, trong khi MSLG-CAE có khối lượng tính toán lớn hơn hẳn (5 lần tham số, ba nhánh tích chập) nên không giảm được theo batch.
+3. MSLG-CAE gần như **không đổi theo batch** (3,05 → 2,88 → 3,01 ms), tức nó đã bão hoà năng lực tính toán của CPU ngay từ batch nhỏ.
+
+**Hệ quả cho báo cáo:** lập luận "mô hình đề xuất nhanh hơn" **chỉ đúng ở chế độ xử lý từng request**. Nếu hệ thống gom lô thì LSTM-AE lại nhanh hơn. Phải nói rõ chế độ, không được nói chung chung.
 
 **Còn thiếu:** số trên GPU và VRAM đỉnh — script đã hỗ trợ sẵn, cần chạy trên Colab T4.
 
@@ -217,7 +225,7 @@ Ba baseline cổ điển chạy trên CPU (sklearn không dùng GPU) nên là ng
 
 *(Đo trên đặc trưng rút gọn 63 chiều; bản đầy đủ của IF có 946 chiều sau PCA nên tốn hơn, nhưng Tuần 7 đo được 31–42 giây cho 15.000 mẫu, vẫn ở mức phút. Lần đo đầu ở cỡ 2.000–16.000 mẫu cho số mũ âm — dấu hiệu nhiễu khởi động — nên đã đo lại ở cỡ lớn hơn và lặp 2 lần lấy giá trị nhỏ nhất.)*
 
-→ Phần lớn 8–9 giờ là của **ba mô hình học sâu**, đặc biệt LSTM-AE (Mục 2: chậm hơn MSLG-CAE 5,2 lần mỗi request, và tính tuần tự đó cũng làm nó chậm khi huấn luyện).
+→ Phần lớn 8–9 giờ là của **ba mô hình học sâu**. Riêng LSTM-AE tốn thêm vì tính tuần tự: đo ở Tuần 7 cho thấy một bước huấn luyện của nó chậm hơn MSLG-CAE khoảng 3,3 lần (1.916 ms so với 586 ms, CPU batch 64).
 
 **Đề xuất, xếp theo mức hiệu quả:**
 

@@ -105,7 +105,7 @@ Nếu LSTM-AE thắng vì được ưu ái (to hơn, huấn luyện lâu hơn) t
 | :--- | ---: | ---: |
 | Tổng tham số | **879.079** | **176.836** (ít hơn **4,97 lần**) |
 | Tham số phần Encoder | 452.549 | 85.120 |
-| Thời gian 1 bước huấn luyện (CPU, batch 64) | 653 ms | **2.251 ms** (chậm hơn **3,45 lần**) |
+| Thời gian 1 bước huấn luyện (CPU, batch 64) | 586 ms | **1.916 ms** (chậm hơn **3,27 lần**) |
 | Giai đoạn huấn luyện | Fixed base ≤ 50 epoch + **Adaptive fine-tune 12 epoch** | một giai đoạn ≤ 50 epoch |
 | Chấm điểm | top 6% CE, nhiệt độ 1,25, mũ lỗi 1,25, mũ độ dài 0,30, **+ điểm phần dư latent (PCA 8 chiều, trọng số 0,3)** | top 20% CE, nhiệt độ 1,0, mũ độ dài 0,30 |
 
@@ -113,7 +113,7 @@ Nếu LSTM-AE thắng vì được ưu ái (to hơn, huấn luyện lâu hơn) t
 
 **Kết luận:** LSTM-AE **không** được ưu ái. Ngược lại, MSLG-CAE có nhiều tham số hơn 5 lần, được huấn luyện thêm một giai đoạn fine-tune, và có hệ thống chấm điểm phức tạp hơn hẳn (thêm thành phần latent). Dù vậy LSTM-AE vẫn ngang bằng. Đây là điểm **phải nêu trung thực** trong báo cáo.
 
-Điểm có lợi cho MSLG-CAE: **nhanh hơn 3,45 lần mỗi bước** vì tích chập chạy song song còn LSTM phải chạy tuần tự qua 216 bước thời gian. Với IDS đặt trực tuyến thì đây là lập luận thực tế đáng giá, nhưng cần đo lại độ trễ suy luận trên GPU (Tuần 13 theo kế hoạch) chứ không dùng con số CPU này.
+Điểm có lợi cho MSLG-CAE: **nhanh hơn 3,27 lần mỗi bước** vì tích chập chạy song song còn LSTM phải chạy tuần tự qua 216 bước thời gian. Với IDS đặt trực tuyến thì đây là lập luận thực tế đáng giá, nhưng cần đo lại độ trễ suy luận trên GPU (Tuần 13 theo kế hoạch) chứ không dùng con số CPU này.
 
 ---
 
@@ -271,3 +271,8 @@ Ngoài ra cần nói rõ rằng baseline Isolation Forest **không phải baseli
 - Đo **độ trễ suy luận** của hai mô hình trên GPU (kế hoạch Tuần 13) để lập luận "nhanh hơn" có số liệu đúng môi trường triển khai.
 - Đề nghị SV1 chạy lại LOF với `n_neighbors` lớn hơn, và bổ sung tập Test cho bảng Ablation.
 - Theo kế hoạch Tuần 8: tinh chỉnh ngưỡng và phân tích lỗi (FP/FN) — sẽ bám vào bảng theo loại tấn công ở Mục 4.
+
+
+---
+
+> **Đính chính 28/9/2026:** hai con số thời gian trong Mục 3 ban đầu đo khi máy đang chạy một thí nghiệm khác nên bị chậm đi; bảng trên đã cập nhật theo lần đo lại lúc máy rảnh (586 ms so với 1.916 ms, tỉ lệ 3,27 lần thay vì 3,45 lần — kết luận không đổi). Phép đo **độ trễ suy luận** ở Tuần 8 thì bị ảnh hưởng nặng hơn nhiều và có đổi kết luận: xem [log Tuần 8, Mục 2](../week8/sv2.md#dotre2).

@@ -11,17 +11,24 @@
    "theo_batch": [
     {
      "batch": 1,
-     "ms_moi_batch": 30.319200000121782,
-     "ms_moi_request": 30.319200000121782,
-     "request_moi_giay": 32.98240059091214,
-     "ms_p90_moi_batch": 65.09963999983485
+     "ms_moi_batch": 3.0471999998553656,
+     "ms_moi_request": 3.0471999998553656,
+     "request_moi_giay": 328.17012340754286,
+     "ms_p90_moi_batch": 4.8624600010953145
     },
     {
      "batch": 32,
-     "ms_moi_batch": 359.530199999881,
-     "ms_moi_request": 11.235318749996281,
-     "request_moi_giay": 89.0050404667274,
-     "ms_p90_moi_batch": 471.4178699999593
+     "ms_moi_batch": 92.08790000047884,
+     "ms_moi_request": 2.8777468750149637,
+     "request_moi_giay": 347.4940790248622,
+     "ms_p90_moi_batch": 108.2696900004521
+    },
+    {
+     "batch": 256,
+     "ms_moi_batch": 771.6745500001707,
+     "ms_moi_request": 3.014353710938167,
+     "request_moi_giay": 331.7460709309946,
+     "ms_p90_moi_batch": 1012.3102199999267
     }
    ]
   },
@@ -31,17 +38,24 @@
    "theo_batch": [
     {
      "batch": 1,
-     "ms_moi_batch": 36.87955000009424,
-     "ms_moi_request": 36.87955000009424,
-     "request_moi_giay": 27.115298315663956,
-     "ms_p90_moi_batch": 64.36877000005555
+     "ms_moi_batch": 8.057900000494556,
+     "ms_moi_request": 8.057900000494556,
+     "request_moi_giay": 124.10181311987301,
+     "ms_p90_moi_batch": 9.845280000081404
     },
     {
      "batch": 32,
-     "ms_moi_batch": 307.8304999999091,
-     "ms_moi_request": 9.619703124997159,
-     "request_moi_giay": 103.95331196879273,
-     "ms_p90_moi_batch": 466.6418199999043
+     "ms_moi_batch": 126.73044999974081,
+     "ms_moi_request": 3.9603265624919004,
+     "request_moi_giay": 252.50442967783547,
+     "ms_p90_moi_batch": 146.3007700014714
+    },
+    {
+     "batch": 256,
+     "ms_moi_batch": 778.5690000000614,
+     "ms_moi_request": 3.0412851562502397,
+     "request_moi_giay": 328.8083650902872,
+     "ms_p90_moi_batch": 862.55591999834
     }
    ]
   },
@@ -51,17 +65,24 @@
    "theo_batch": [
     {
      "batch": 1,
-     "ms_moi_batch": 157.72355000012794,
-     "ms_moi_request": 157.72355000012794,
-     "request_moi_giay": 6.340207280391475,
-     "ms_p90_moi_batch": 354.51378999964624
+     "ms_moi_batch": 7.6522999988810625,
+     "ms_moi_request": 7.6522999988810625,
+     "request_moi_giay": 130.6796649564474,
+     "ms_p90_moi_batch": 9.46720999891113
     },
     {
      "batch": 32,
-     "ms_moi_batch": 677.4517999999716,
-     "ms_moi_request": 21.170368749999113,
-     "request_moi_giay": 47.23583286663544,
-     "ms_p90_moi_batch": 912.7229799999895
+     "ms_moi_batch": 49.00034999991476,
+     "ms_moi_request": 1.5312609374973363,
+     "request_moi_giay": 653.0565598012191,
+     "ms_p90_moi_batch": 57.54144000020461
+    },
+    {
+     "batch": 256,
+     "ms_moi_batch": 368.46329999934824,
+     "ms_moi_request": 1.439309765622454,
+     "request_moi_giay": 694.7774717331491,
+     "ms_p90_moi_batch": 392.8379100001621
     }
    ]
   }
