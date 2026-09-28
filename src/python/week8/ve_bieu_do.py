@@ -118,6 +118,39 @@ def hinh3_cnn_ae():
     plt.tight_layout(); plt.savefig(os.path.join(ANH, "sv2_week8_cnn_ae.png")); plt.close()
 
 
+def hinh4_gpu():
+    d = _doc("do_do_suy_luan_cuda.json")
+    if not d:
+        return print("Bỏ qua Hình 4: chưa có do_do_suy_luan_cuda.json")
+    ten_mh = list(d["mo_hinh"])
+    batches = [r["batch"] for r in d["mo_hinh"][ten_mh[0]]["theo_batch"]]
+    lay = lambda t, b, k: next(r[k] for r in d["mo_hinh"][t]["theo_batch"] if r["batch"] == b)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.4))
+    x = np.arange(len(batches))
+    rong = .8 / len(ten_mh)
+    for k, t in enumerate(ten_mh):
+        vi_tri = x + (k - (len(ten_mh) - 1) / 2) * rong
+        ms = [lay(t, b, "ms_moi_request") for b in batches]
+        ax1.bar(vi_tri, ms, width=rong * .9, color=MAU[t], label=t)
+        for xi, v in zip(vi_tri, ms):
+            ax1.text(xi, v, "{:.3f}".format(v), ha="center", va="bottom", fontsize=7.4, rotation=90)
+        vram = [lay(t, b, "vram_dinh_MB") for b in batches]
+        ax2.bar(vi_tri, vram, width=rong * .9, color=MAU[t], label=t)
+        for xi, v in zip(vi_tri, vram):
+            ax2.text(xi, v, "{:.0f}".format(v), ha="center", va="bottom", fontsize=7.6)
+    ax1.set_yscale("log"); ax1.set_xticks(x)
+    ax1.set_xticklabels(["batch {}".format(b) for b in batches])
+    ax1.set_ylabel("ms / request (thang log)")
+    ax1.set_title("Độ trễ suy luận — càng thấp càng tốt", fontsize=9.8)
+    ax1.legend(fontsize=8.4)
+    ax2.set_xticks(x); ax2.set_xticklabels(["batch {}".format(b) for b in batches])
+    ax2.set_ylabel("VRAM đỉnh (MB)"); ax2.set_ylim(0, 790)
+    ax2.set_title("VRAM đỉnh khi suy luận — càng thấp càng tốt", fontsize=9.8)
+    ax2.legend(fontsize=8.4)
+    fig.suptitle("Đo trên {} ({})".format(d["thiet_bi"], d["torch"]), fontsize=10)
+    plt.tight_layout(); plt.savefig(os.path.join(ANH, "sv2_week8_gpu.png")); plt.close()
+
+
 if __name__ == "__main__":
-    hinh1_do_tre(); hinh2_chinh_sach_nguong(); hinh3_cnn_ae()
+    hinh1_do_tre(); hinh2_chinh_sach_nguong(); hinh3_cnn_ae(); hinh4_gpu()
     print("Đã ghi:", sorted(os.listdir(ANH)))

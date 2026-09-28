@@ -1,0 +1,25 @@
+Output nguyên văn khi chạy do_do_suy_luan.py trên Google Colab (Tesla T4), 28/9/2026.
+Lệnh: python do_do_suy_luan.py --batch 1 32 256 --notebook /content/notebook.ipynb
+
+Thiết bị: Tesla T4 | torch 2.11.0+cu128 | batch [1, 32, 256]
+
+Nạp lớp mô hình từ: /content/notebook.ipynb
+  MSLG-CAE   batch    1 |    1.766 ms/request |     566.4 request/s | VRAM đỉnh 13 MB
+  MSLG-CAE   batch   32 |    0.151 ms/request |    6642.8 request/s | VRAM đỉnh 34 MB
+  MSLG-CAE   batch  256 |    0.084 ms/request |   11950.2 request/s | VRAM đỉnh 186 MB
+
+  CNN-AE     batch    1 |    0.768 ms/request |    1301.7 request/s | VRAM đỉnh 13 MB
+  CNN-AE     batch   32 |    0.092 ms/request |   10902.7 request/s | VRAM đỉnh 34 MB
+  CNN-AE     batch  256 |    0.081 ms/request |   12342.3 request/s | VRAM đỉnh 181 MB
+
+  LSTM-AE    batch    1 |    1.368 ms/request |     731.0 request/s | VRAM đỉnh 21 MB
+  LSTM-AE    batch   32 |    0.058 ms/request |   17207.5 request/s | VRAM đỉnh 99 MB
+  LSTM-AE    batch  256 |    0.051 ms/request |   19438.6 request/s | VRAM đỉnh 669 MB
+
+SO SÁNH (batch 1 — tình huống xử lý từng request):
+  MSLG-CAE      1.766 ms/request (1.00× so với MSLG-CAE) |   879.079 tham số | 3.36 MB
+  CNN-AE        0.768 ms/request (0.44× so với MSLG-CAE) |   896.841 tham số | 3.43 MB
+  LSTM-AE       1.368 ms/request (0.77× so với MSLG-CAE) |   176.836 tham số | 0.68 MB
+
+Đã ghi: /content/ket_qua/do_do_suy_luan_cuda.json
+DONE

@@ -1,0 +1,90 @@
+{
+ "thiet_bi": "Tesla T4",
+ "loai_thiet_bi": "cuda",
+ "torch": "2.11.0+cu128",
+ "max_len": 216,
+ "nguon": "chạy trên Google Colab, output lưu ở do_do_suy_luan_t4_output.txt",
+ "mo_hinh": {
+  "MSLG-CAE": {
+   "theo_batch": [
+    {
+     "batch": 1,
+     "ms_moi_request": 1.766,
+     "ms_moi_batch": 1.766,
+     "request_moi_giay": 566.4,
+     "vram_dinh_MB": 13.0
+    },
+    {
+     "batch": 32,
+     "ms_moi_request": 0.151,
+     "ms_moi_batch": 4.832,
+     "request_moi_giay": 6642.8,
+     "vram_dinh_MB": 34.0
+    },
+    {
+     "batch": 256,
+     "ms_moi_request": 0.084,
+     "ms_moi_batch": 21.504,
+     "request_moi_giay": 11950.2,
+     "vram_dinh_MB": 186.0
+    }
+   ],
+   "tham_so": 879079,
+   "dung_luong_trong_so_MB": 3.36
+  },
+  "CNN-AE": {
+   "theo_batch": [
+    {
+     "batch": 1,
+     "ms_moi_request": 0.768,
+     "ms_moi_batch": 0.768,
+     "request_moi_giay": 1301.7,
+     "vram_dinh_MB": 13.0
+    },
+    {
+     "batch": 32,
+     "ms_moi_request": 0.092,
+     "ms_moi_batch": 2.944,
+     "request_moi_giay": 10902.7,
+     "vram_dinh_MB": 34.0
+    },
+    {
+     "batch": 256,
+     "ms_moi_request": 0.081,
+     "ms_moi_batch": 20.736,
+     "request_moi_giay": 12342.3,
+     "vram_dinh_MB": 181.0
+    }
+   ],
+   "tham_so": 896841,
+   "dung_luong_trong_so_MB": 3.43
+  },
+  "LSTM-AE": {
+   "theo_batch": [
+    {
+     "batch": 1,
+     "ms_moi_request": 1.368,
+     "ms_moi_batch": 1.368,
+     "request_moi_giay": 731.0,
+     "vram_dinh_MB": 21.0
+    },
+    {
+     "batch": 32,
+     "ms_moi_request": 0.058,
+     "ms_moi_batch": 1.856,
+     "request_moi_giay": 17207.5,
+     "vram_dinh_MB": 99.0
+    },
+    {
+     "batch": 256,
+     "ms_moi_request": 0.051,
+     "ms_moi_batch": 13.056,
+     "request_moi_giay": 19438.6,
+     "vram_dinh_MB": 669.0
+    }
+   ],
+   "tham_so": 176836,
+   "dung_luong_trong_so_MB": 0.68
+  }
+ }
+}

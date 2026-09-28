@@ -81,7 +81,27 @@ Ba điểm kỹ thuật đã xử lý trong script, vì thiếu một trong ba l
 
 **Hệ quả cho báo cáo:** lập luận "mô hình đề xuất nhanh hơn" **chỉ đúng ở chế độ xử lý từng request**. Nếu hệ thống gom lô thì LSTM-AE lại nhanh hơn. Phải nói rõ chế độ, không được nói chung chung.
 
-**Còn thiếu:** số trên GPU và VRAM đỉnh — script đã hỗ trợ sẵn, cần chạy trên Colab T4.
+### Kết quả trên GPU T4 — và kết luận đổi lần nữa
+
+Chạy lại đúng script đó trên Colab (Tesla T4, torch 2.11 + CUDA 12.8). Output nguyên văn lưu ở [do_do_suy_luan_t4_output.txt](../../../src/python/week8/ket_qua/do_do_suy_luan_t4_output.txt), số trong bảng do [doc_ket_qua_gpu.py](../../../src/python/week8/doc_ket_qua_gpu.py) đọc lại từ file đó.
+
+![Độ trễ và VRAM trên T4](images/sv2_week8_gpu.png)
+
+| Mô hình | batch 1 | batch 32 | batch 256 | VRAM batch 256 | Thông lượng cao nhất |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| MSLG-CAE | 1,766 ms | 0,151 ms | 0,084 ms | **186 MB** | 11.950 req/s |
+| CNN-AE | **0,768 ms** | 0,092 ms | 0,081 ms | **181 MB** | 12.342 req/s |
+| LSTM-AE | 1,368 ms | **0,058 ms** | **0,051 ms** | 669 MB | **19.439 req/s** |
+
+**Trên GPU, MSLG-CAE là mô hình CHẬM NHẤT trong ba mô hình, ở mọi cỡ batch.** Ngược hẳn với kết quả CPU. Lý do: trên CPU, chuỗi 216 bước tuần tự của LSTM là gánh nặng; trên GPU, mỗi bước LSTM rất nhỏ (hidden 128) nên chi phí tuần tự bị che lấp, trong khi MSLG-CAE có ba nhánh tích chập với 768 kênh nên khối lượng tính toán lớn hơn hẳn.
+
+**Ba điều rút ra:**
+
+1. **Lập luận "mô hình đề xuất nhanh hơn" không đứng vững trên GPU.** Phải bỏ khỏi báo cáo, hoặc nói rõ là chỉ đúng khi triển khai trên CPU và xử lý từng request.
+2. **Độ trễ không còn là tiêu chí phân biệt:** cả ba đều dưới 2 ms mỗi request ở batch 1, tức trên 500 request/giây. Với một IDS thì cả ba đều thừa nhanh.
+3. **Lợi thế thật của MSLG-CAE là bộ nhớ:** ở batch 256 nó dùng **186 MB VRAM so với 669 MB của LSTM-AE — ít hơn 3,6 lần**, dù nhiều tham số hơn 5 lần. Lý do: LSTM phải giữ trạng thái ẩn của cả 216 bước thời gian cho lan truyền, còn tích chập thì không. Đây mới là luận cứ triển khai nên dùng: **chạy được nhiều luồng song song hơn trên cùng một GPU**.
+
+*Ghi chú: số CPU ở bảng trên đo trên máy cá nhân 8 luồng, số GPU đo trên Colab T4 — hai môi trường khác nhau nên chỉ so trong cùng một bảng, không so chéo.*
 
 ---
 
@@ -273,7 +293,7 @@ SV1 lưu ý đúng rằng Precision trung bình giảm nhẹ 0,0028. Cách viế
 <a id="tuantoi7"></a>
 ### 7. Việc tuần tới
 
-- Chạy [do_do_suy_luan.py](../../../src/python/week8/do_do_suy_luan.py) trên Colab T4 để có số GPU và **VRAM đỉnh** — phần còn thiếu của nhiệm vụ Tuần 8.
+- *(Đã làm 28/9)* Chạy [do_do_suy_luan.py](../../../src/python/week8/do_do_suy_luan.py) trên Colab T4 — có số GPU và VRAM đỉnh, xem Mục 2.
 - Xin SV1 **điểm thô 5 split** để dựng bảng ngưỡng theo ràng buộc FPR ở quy mô đầy đủ.
 - Đề nghị SV1 thêm bước "chấm điểm sau giai đoạn nền" để tách được đóng góp của fine-tune.
 - Đo phân bố khoảng cách tới láng giềng gần nhất giữa Test và Train, để nói đúng về độ khó của bộ dữ liệu (xuất phát từ chuyện LOF k = 1).
