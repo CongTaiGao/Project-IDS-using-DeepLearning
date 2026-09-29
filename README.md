@@ -30,6 +30,13 @@ Project/
 
 ---
 
+## Tuần 8
+
+- [Log Tuần 8 Cao Thông Thái](docs/logs/week8/sv1.md)
+
+- [Log Tuần 8 Phạm Thủy Tiên](docs/logs/week8/sv2.md)
+
+
 ## Tuần 7
 
 - [Log Tuần 7 Cao Thông Thái](docs/logs/week7/sv1.md)
