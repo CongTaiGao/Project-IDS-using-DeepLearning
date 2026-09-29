@@ -11,18 +11,18 @@ Thực hiện SV1: Cao Thông Thái
 
 ## DANH MỤC
 
-### 1. [Kết quả baseline trên 5 shared split](#index1)
+### 1. [Kết quả baseline trên 5 shared split (Bổ sung CNN-AE)](#index1)
 
-### 2. [Kết quả theo nhãn tấn công](#index2)
+### 2. [Kết quả theo nhãn tấn công (Bổ sung CNN-AE)](#index2) 
 
-### 3. [Ablation study: Gate, Latent Consistency Loss và Multi-Scale](#index3)
+### 3. [Ablation study: Gate, Latent Consistency Loss và Multi-Scale (Bổ sung 2 cấu hình CNN-AE)](#index3)
 
 
 
 ---
 
 <a id="index1"></a>
-### 1. Kết quả baseline trên 5 shared split
+### 1. Kết quả baseline trên 5 shared split (Bổ sung CNN-AE)
 
 Ngưỡng $T^*$ chỉ được chọn trên Validation Set rồi áp dụng nguyên trạng sang Test Set. Hai lần đánh giá sử dụng cùng dữ liệu và mô hình, nhưng khác giá trị $\beta$ trong tiêu chí $F_\beta$ dùng để chọn ngưỡng: $\beta=1{,}0$ cân bằng Precision và Recall, còn $\beta=2{,}0$ ưu tiên Recall hơn.
 
@@ -67,7 +67,7 @@ Với $\beta=2{,}0$, MSLG-CAE đạt Recall khoảng 0,991 và Precision khoản
 So với $\beta=1{,}0$, cách chọn $T^*$ với $\beta=2{,}0$ làm giảm False Negative nhưng tăng False Positive ở cả ba mô hình học sâu. MSLG-CAE và LSTM-AE vẫn giữ số False Negative thấp với mức False Positive gần nhau. CNN-AE giảm mạnh False Negative nhưng số False Positive tăng lên khoảng 7.863 mẫu, cao hơn rõ rệt so với MSLG-CAE và LSTM-AE. Điều này giải thích vì sao Recall của CNN-AE cao nhưng Precision giảm mạnh ở bảng metrics.
 
 <a id="index2"></a>
-### 2. Kết quả theo nhãn tấn công
+### 2. Kết quả theo nhãn tấn công (Bổ sung CNN-AE)
 
 Đối chiếu hai tệp `attack_results.csv` cho thấy MSLG-CAE, CNN-AE, LSTM-AE, One-Class SVM và LOF hiện có Recall và F1 theo từng nhãn trùng nhau giữa $\beta=1{,}0$ và $\beta=2{,}0$. Vì vậy, hai bản xuất hiện tại chưa đủ để kết luận việc thay đổi $\beta$ đã làm các mô hình này thay đổi ở cấp nhãn; tệp kết quả $F_2$ cần được đồng bộ với đúng lần chạy và ngưỡng trước khi dùng cho kết luận. Isolation Forest là mô hình duy nhất thay đổi rõ giữa hai tệp: Protocol Manipulation tăng Recall khoảng 0,066 và F1 khoảng 0,023, nhưng Path Traversal giảm Recall khoảng 0,051 và F1 khoảng 0,036. Các nhãn còn lại thay đổi nhỏ và không cùng chiều, cho thấy ảnh hưởng của $T^*$ phụ thuộc vào loại tấn công.
 
@@ -100,7 +100,7 @@ Khi đối chiếu riêng hai mô hình, dấu hiệu rõ nhất nằm ở khả
 CNN-AE đặc biệt dễ biểu hiện kiểu phát hiện gần hết nhưng lẫn nhiều Benign ở các nhãn hiếm. HTTP Request Smuggling có Recall 1,000 nhưng Precision chỉ khoảng 0,041; Scanning for Vulnerable Software có Recall 0,987 nhưng Precision khoảng 0,101; HTTP Verb Tampering có Recall 1,000 nhưng Precision khoảng 0,181. Với MSLG-CAE, Precision tương ứng tăng lên khoảng 0,081, 0,188 và 0,311 trong khi Recall gần như được giữ nguyên. Quan sát này phù hợp với giả thuyết rằng Latent Gate và $L_{con}$ giúp ổn định biểu diễn latent, qua đó giảm nhiễu và báo động giả. Tuy nhiên, đây là bằng chứng kết hợp của toàn bộ MSLG-CAE, không phải bằng chứng nhân quả riêng cho Gate hoặc $L_{con}$ vì mô hình còn có nhánh Multi-Scale. Dictionary-based Password Attack dù F1 tăng từ 0,014 lên 0,025 vẫn còn rất thấp, nên chưa thể xem là đã xử lý tốt nhóm này.
 
 <a id="index3"></a>
-### 3. Ablation study: Gate, Latent Consistency Loss và Multi-Scale
+### 3. Ablation study: Gate, Latent Consistency Loss và Multi-Scale (Bổ sung 2 cấu hình CNN-AE)
 
 <div align="center">
 
