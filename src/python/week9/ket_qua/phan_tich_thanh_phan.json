@@ -1,0 +1,691 @@
+{
+ "nguon": "kết quả v0.2 do SV1 chạy trên GPU local",
+ "ket_qua": {
+  "sv1_results_test_F1_v0.2.1": {
+   "ablation": [
+    {
+     "buoc": "Multi-Scale ở mức nền",
+     "cau_hinh_sau": "C1 Baseline",
+     "cau_hinh_truoc": "CNN-AE",
+     "them_giay_moi_seed": 16.109020292334492,
+     "them_tham_so": -22592,
+     "Precision": {
+      "delta": -0.0013817321223746533,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.8643818611645311
+     },
+     "Recall": {
+      "delta": -0.003928149725488865,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.5483374854501761
+     },
+     "F1": {
+      "delta": -0.002645569556492311,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.3851206874387134
+     },
+     "F2": {
+      "delta": -0.003412931066171243,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.4215506490405706
+     },
+     "AUROC": {
+      "delta": -0.0021543394551861716,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.39312237850598225
+     },
+     "AUPRC": {
+      "delta": -0.000964132204818576,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.24499704154757762
+     },
+     "FPR": {
+      "delta": 0.0035777708137469852,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.900059699281198
+     }
+    },
+    {
+     "buoc": "Multi-Scale ở mức đầy đủ",
+     "cau_hinh_sau": "C3 + L_con",
+     "cau_hinh_truoc": "CNN-AE + Gate + L_con",
+     "them_giay_moi_seed": 30.578492580999125,
+     "them_tham_so": -22592,
+     "Precision": {
+      "delta": 0.0008664346568678279,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.8440507295757078
+     },
+     "Recall": {
+      "delta": 0.0036087795113174024,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.36402158374914795
+     },
+     "F1": {
+      "delta": 0.002194084919543019,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.5206039507077691
+     },
+     "F2": {
+      "delta": 0.0030320747174831983,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.3927792048559749
+     },
+     "AUROC": {
+      "delta": 0.0005280437798372469,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.7372118274310178
+     },
+     "AUPRC": {
+      "delta": -5.741831533453053e-05,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.8899431638412636
+     },
+     "FPR": {
+      "delta": -0.00216755458059123,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.8812159029663031
+     }
+    },
+    {
+     "buoc": "Gate (trên nền đa tỉ lệ)",
+     "cau_hinh_sau": "C2 + Gate",
+     "cau_hinh_truoc": "C1 Baseline",
+     "them_giay_moi_seed": 1.822200052334665,
+     "them_tham_so": 4830,
+     "Precision": {
+      "delta": 0.00033828107783799116,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.9517175239232902
+     },
+     "Recall": {
+      "delta": 0.00567430702187266,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.3159651844780401
+     },
+     "F1": {
+      "delta": 0.002947866067956384,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.12787137915411362
+     },
+     "F2": {
+      "delta": 0.004569431079763338,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.21689410653459398
+     },
+     "AUROC": {
+      "delta": 0.001964959555567044,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.051938106896923845
+     },
+     "AUPRC": {
+      "delta": 0.0004662661609466194,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.022811033809476085
+     },
+     "FPR": {
+      "delta": 0.000443956962289808,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.9819922427807284
+     }
+    },
+    {
+     "buoc": "L_con (trên nền đa tỉ lệ)",
+     "cau_hinh_sau": "C3 + L_con",
+     "cau_hinh_truoc": "C2 + Gate",
+     "them_giay_moi_seed": 167.43416276766828,
+     "them_tham_so": 0,
+     "Precision": {
+      "delta": 0.016942276406653356,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.03693640269076314
+     },
+     "Recall": {
+      "delta": 0.02562920227293693,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.010548838730667249
+     },
+     "F1": {
+      "delta": 0.021252012224200995,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.0015352517324506605
+     },
+     "F2": {
+      "delta": 0.023869997840880064,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.004324611545640286
+     },
+     "AUROC": {
+      "delta": 0.017640309040872586,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.0013569811529760356
+     },
+     "AUPRC": {
+      "delta": 0.005923445747925212,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.004231787901738107
+     },
+     "FPR": {
+      "delta": -0.05267418781991017,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.047992364246097714
+     }
+    },
+    {
+     "buoc": "Gate + L_con (nền một tỉ lệ)",
+     "cau_hinh_sau": "CNN-AE + Gate + L_con",
+     "cau_hinh_truoc": "CNN-AE",
+     "them_giay_moi_seed": 154.78689053133832,
+     "them_tham_so": 4830,
+     "Precision": {
+      "delta": 0.015032390705248866,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.16957325008742372
+     },
+     "Recall": {
+      "delta": 0.023766580058003323,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.00410823289806959
+     },
+     "F1": {
+      "delta": 0.01936022381612205,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.04637162020878512
+     },
+     "F2": {
+      "delta": 0.02199442313698896,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.01405544459595551
+     },
+     "AUROC": {
+      "delta": 0.01692288536141621,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.03879487973606431
+     },
+     "AUPRC": {
+      "delta": 0.005482998019387786,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.02981298032647181
+     },
+     "FPR": {
+      "delta": -0.04648490546328215,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.1901660117572328
+     }
+    },
+    {
+     "buoc": "Adaptive",
+     "cau_hinh_sau": "C4 + Adaptive",
+     "cau_hinh_truoc": "C3 + L_con",
+     "them_giay_moi_seed": 0.6484927760029677,
+     "them_tham_so": 0,
+     "Precision": {
+      "delta": 0.001458910541375591,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.7836107028435747
+     },
+     "Recall": {
+      "delta": -0.018198580033146228,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 7.647525585961725e-05
+     },
+     "F1": {
+      "delta": -0.008206138994122111,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.07984863944906725
+     },
+     "F2": {
+      "delta": -0.014161337226962778,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.005952715861394462
+     },
+     "AUROC": {
+      "delta": -0.005680197781487502,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.06389355018141325
+     },
+     "AUPRC": {
+      "delta": -0.0013674304166218694,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.074406901194804
+     },
+     "FPR": {
+      "delta": -0.007991225321215933,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.6574248134697929
+     }
+    }
+   ],
+   "giai_doan": {
+    "them_giay_moi_seed": 212.94794444140007,
+    "Precision": {
+     "delta": 0.012293616028059251,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.0026150521130403896
+    },
+    "Recall": {
+     "delta": 0.007527492748630427,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.009114252586361877
+    },
+    "F1": {
+     "delta": 0.009966825660802403,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.0003962894472735929
+    },
+    "F2": {
+     "delta": 0.008517119122055439,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.0017285349731539876
+    },
+    "AUROC": {
+     "delta": 0.005644907123124154,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.00042345789312450916
+    },
+    "AUPRC": {
+     "delta": 0.0018531068534081597,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.00016609449778804395
+    },
+    "FPR": {
+     "delta": -0.039893450329050464,
+     "n_seed": 5,
+     "so_seed_tang": 0,
+     "p_paired": 0.003036239097221858
+    }
+   }
+  },
+  "sv1_results_test_F2_v0.3.2": {
+   "ablation": [
+    {
+     "buoc": "Multi-Scale ở mức nền",
+     "cau_hinh_sau": "C1 Baseline",
+     "cau_hinh_truoc": "CNN-AE",
+     "them_giay_moi_seed": 14.60431006932896,
+     "them_tham_so": -22592,
+     "Precision": {
+      "delta": -0.004844839908022425,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.7389889622533489
+     },
+     "Recall": {
+      "delta": 0.0009951906901315422,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.790725544348761
+     },
+     "F1": {
+      "delta": -0.002447421749607807,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.721387112039849
+     },
+     "F2": {
+      "delta": -0.0005345730956831293,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.7474755899015564
+     },
+     "AUROC": {
+      "delta": -0.0021543394551861716,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.39312237850598225
+     },
+     "AUPRC": {
+      "delta": -0.000964132204818576,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.24499704154757762
+     },
+     "FPR": {
+      "delta": 0.022093387652773428,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.7202357089374325
+     }
+    },
+    {
+     "buoc": "Multi-Scale ở mức đầy đủ",
+     "cau_hinh_sau": "C3 + L_con",
+     "cau_hinh_truoc": "CNN-AE + Gate + L_con",
+     "them_giay_moi_seed": 31.95536026166394,
+     "them_tham_so": -22592,
+     "Precision": {
+      "delta": 0.0031753297669917155,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.6676852863403611
+     },
+     "Recall": {
+      "delta": 0.0017533967752602815,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.1562976536647932
+     },
+     "F1": {
+      "delta": 0.002518610460707745,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.5646549822487398
+     },
+     "F2": {
+      "delta": 0.0020736860538701127,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.39159015390416246
+     },
+     "AUROC": {
+      "delta": 0.0005280437798372469,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.7372118274310178
+     },
+     "AUPRC": {
+      "delta": -5.741831533453053e-05,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.8899431638412636
+     },
+     "FPR": {
+      "delta": -0.011072808941815532,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.6766338381737296
+     }
+    },
+    {
+     "buoc": "Gate (trên nền đa tỉ lệ)",
+     "cau_hinh_sau": "C2 + Gate",
+     "cau_hinh_truoc": "C1 Baseline",
+     "them_giay_moi_seed": 5.64082644599938,
+     "them_tham_so": 4830,
+     "Precision": {
+      "delta": 0.012669488238685892,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.41010771106797733
+     },
+     "Recall": {
+      "delta": -0.0012727327993626858,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.7717452306633027
+     },
+     "F1": {
+      "delta": 0.006804570294996999,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.34548287115666104
+     },
+     "F2": {
+      "delta": 0.002276235483387586,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.24866439132817694
+     },
+     "AUROC": {
+      "delta": 0.001964959555567044,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.051938106896923845
+     },
+     "AUPRC": {
+      "delta": 0.0004662661609466194,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.022811033809476085
+     },
+     "FPR": {
+      "delta": -0.055024548208503075,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.405279374091819
+     }
+    },
+    {
+     "buoc": "L_con (trên nền đa tỉ lệ)",
+     "cau_hinh_sau": "C3 + L_con",
+     "cau_hinh_truoc": "C2 + Gate",
+     "them_giay_moi_seed": 164.72483175633892,
+     "them_tham_so": 0,
+     "Precision": {
+      "delta": 0.05767596358686614,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.0006218610348078261
+     },
+     "Recall": {
+      "delta": 0.0017029686594024855,
+      "n_seed": 3,
+      "so_seed_tang": 2,
+      "p_paired": 0.42828814449706276
+     },
+     "F1": {
+      "delta": 0.03250668503161099,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 6.105969450219939e-05
+     },
+     "F2": {
+      "delta": 0.014787675962932659,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.0038696066548205214
+     },
+     "AUROC": {
+      "delta": 0.017640309040872586,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.0013569811529760356
+     },
+     "AUPRC": {
+      "delta": 0.005923445747925212,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.004231787901738107
+     },
+     "FPR": {
+      "delta": -0.22082941606601902,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.0012703582595632473
+     }
+    },
+    {
+     "buoc": "Gate + L_con (nền một tỉ lệ)",
+     "cau_hinh_sau": "CNN-AE + Gate + L_con",
+     "cau_hinh_truoc": "CNN-AE",
+     "them_giay_moi_seed": 153.01460801000331,
+     "them_tham_so": 4830,
+     "Precision": {
+      "delta": 0.0623252821505379,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.03726738717778958
+     },
+     "Recall": {
+      "delta": -0.00032797022508893975,
+      "n_seed": 3,
+      "so_seed_tang": 1,
+      "p_paired": 0.8013972967245194
+     },
+     "F1": {
+      "delta": 0.034345223116292435,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.0432405841589729
+     },
+     "F2": {
+      "delta": 0.014455652296767004,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.06151704400763704
+     },
+     "AUROC": {
+      "delta": 0.01692288536141621,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.03879487973606431
+     },
+     "AUPRC": {
+      "delta": 0.005482998019387786,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.02981298032647181
+     },
+     "FPR": {
+      "delta": -0.24268776767993316,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.038779325876060346
+     }
+    },
+    {
+     "buoc": "Adaptive",
+     "cau_hinh_sau": "C4 + Adaptive",
+     "cau_hinh_truoc": "C3 + L_con",
+     "them_giay_moi_seed": -0.6765255093401947,
+     "them_tham_so": 0,
+     "Precision": {
+      "delta": -0.02261494823144361,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.05794197944200259
+     },
+     "Recall": {
+      "delta": -0.006222302861817575,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.006187080442654757
+     },
+     "F1": {
+      "delta": -0.015066744618293715,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.04345157087549544
+     },
+     "F2": {
+      "delta": -0.009930663536169079,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.024875003145425928
+     },
+     "AUROC": {
+      "delta": -0.005680197781487502,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.06389355018141325
+     },
+     "AUPRC": {
+      "delta": -0.0013674304166218694,
+      "n_seed": 3,
+      "so_seed_tang": 0,
+      "p_paired": 0.074406901194804
+     },
+     "FPR": {
+      "delta": 0.08150527525331662,
+      "n_seed": 3,
+      "so_seed_tang": 3,
+      "p_paired": 0.060419851648486234
+     }
+    }
+   ],
+   "giai_doan": {
+    "them_giay_moi_seed": 215.76968065119968,
+    "Precision": {
+     "delta": 0.0195345562995336,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.00431849666480543
+    },
+    "Recall": {
+     "delta": 0.0029663462887702828,
+     "n_seed": 5,
+     "so_seed_tang": 4,
+     "p_paired": 0.033202696796980895
+    },
+    "F1": {
+     "delta": 0.011797258476301664,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.0018332387898696966
+    },
+    "F2": {
+     "delta": 0.006640675728916201,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.0007615534610835115
+    },
+    "AUROC": {
+     "delta": 0.005644907123124154,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.00042345789312450916
+    },
+    "AUPRC": {
+     "delta": 0.0018531068534081597,
+     "n_seed": 5,
+     "so_seed_tang": 5,
+     "p_paired": 0.00016609449778804395
+    },
+    "FPR": {
+     "delta": -0.06919460984017552,
+     "n_seed": 5,
+     "so_seed_tang": 0,
+     "p_paired": 0.004851927574357885
+    }
+   }
+  }
+ }
+}
