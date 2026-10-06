@@ -35,8 +35,8 @@ Thực hiện SV1: Cao Thông Thái
 </div>
 
 Khi áp dụng ràng buộc FPR, $T^*$ được điều chỉnh để ưu tiên ít False Positive,
-có thể thấy rõ Precision nằm khoảng 0.96~0.97, ở ngưỡng này do SV2 đề xuất, cả 2
-metrics chính Precision, Recall đều nằm ở khoảng 0.96~0.97 nhưng sẽ ưu tine Benign trước (thấy rõ ở CNN-AE).
+có thể thấy rõ Precision nằm khoảng 0.96 \~ 0.97, ở ngưỡng này do SV2 đề xuất, cả 2
+metrics chính Precision, Recall đều nằm ở khoảng 0.96 \~ 0.97 nhưng sẽ ưu tine Benign trước (thấy rõ ở CNN-AE).
 
 Kết quả huấn luyện 3 mô hình học sâu này đã lưu thành file checkpoint .pth để tái sử dụng [[Link checkpoint](https://github.com/CongTaiGao/Project-IDS-using-DeepLearning/tree/main/models/week9/sv1_01)]
 
