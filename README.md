@@ -22,13 +22,20 @@ Project/
 │
 ├── docs/        #Chứa các tài liệu, log báo cáo dự án
 │
-├── src/         #Chứa mã nguồn
+├── models/      #Chứa các checkpoint huấn luyện của mô hình  
 │
+├── src/         #Chứa mã nguồn
 │
 └── README.md   
 ```
 
 ---
+
+## Tuần 9
+
+- [Log Tuần 9 Cao Thông Thái](docs/logs/week9/sv1.md)
+
+- [Log Tuần 9 Phạm Thủy Tiên](docs/logs/week9/sv2.md)
 
 ## Tuần 8
 
