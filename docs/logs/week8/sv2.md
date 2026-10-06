@@ -177,7 +177,7 @@ Thí nghiệm ([chan_doan_cnn_ae.py](../../../src/python/week8/chan_doan_cnn_ae.
 
 Có một chi tiết trông như nên sửa: `score_length_power = −0,8` (mũ âm, cộng điểm cho request ngắn) ở quy mô rút gọn cho AUROC thấp hơn so với đặt 0.
 
-> **Đính chính 4/10/2026 — kết luận này SAI khi đo ở quy mô đầy đủ.** Xem [log Tuần 9, Mục 8](../week9/sv2.md#mudodai8): quét lại mũ độ dài trên điểm thô 5 split thì **−0,8 là giá trị tốt nhất**, đặt về 0 làm giảm 0,0021 AUROC (0/5 split tốt hơn, p = 0,025). Thay đổi trong notebook đã được hoàn lại.
+> **Đính chính 4/10/2026 — kết luận này SAI khi đo ở quy mô đầy đủ.** Xem [log Tuần 9, Mục 7](../week9/sv2.md#mudodai8): quét lại mũ độ dài trên điểm thô 5 split thì **−0,8 là giá trị tốt nhất**, đặt về 0 làm giảm 0,0021 AUROC (0/5 split tốt hơn, p = 0,025). Thay đổi trong notebook đã được hoàn lại.
 
 ### 4.3. Giả thuyết thứ hai (thiếu denoising) — **cũng sai**
 
@@ -217,7 +217,7 @@ Kết hợp với Mục 4.3: trong bước +0,0153, denoising **không phải** 
 
 ~~**Chỉ một thay đổi**: `cnn_cfg["score_length_power"]` từ −0,8 về 0, vì ở quy mô rút gọn giá trị 0 cho AUROC cao hơn ở 3/3 seed (+0,0059, p = 0,011).~~
 
-> **Đính chính 4/10/2026:** thay đổi này **đã được hoàn lại**. Đo lại ở quy mô đầy đủ (5 split, điểm thô thật) thì −0,8 mới là giá trị tốt nhất; đặt về 0 làm giảm 0,0021 AUROC với p = 0,025. Kết quả rút gọn 15.000 mẫu / 3 epoch **không tổng quát hoá được** sang quy mô đầy đủ. Chi tiết ở [log Tuần 9, Mục 8](../week9/sv2.md#mudodai8).
+> **Đính chính 4/10/2026:** thay đổi này **đã được hoàn lại**. Đo lại ở quy mô đầy đủ (5 split, điểm thô thật) thì −0,8 mới là giá trị tốt nhất; đặt về 0 làm giảm 0,0021 AUROC với p = 0,025. Kết quả rút gọn 15.000 mẫu / 3 epoch **không tổng quát hoá được** sang quy mô đầy đủ. Chi tiết ở [log Tuần 9, Mục 7](../week9/sv2.md#mudodai8).
 
 **Không** bật denoising cho CNN-AE và **không** đổi `score_fraction`: thí nghiệm không ủng hộ, và đổi cách huấn luyện của baseline mà không có bằng chứng thì làm hỏng tính so sánh.
 

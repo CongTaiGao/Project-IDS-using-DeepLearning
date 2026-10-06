@@ -32,8 +32,8 @@ Thực hiện SV2: Phạm Thủy Tiên
 ### 4. [RQ1 tại điểm vận hành cố định](#rq14)
 ### 5. [Rà soát code Tuần 9 của SV1](#rasoat5)
 ### 6. [Đính chính kết luận Tuần 8](#dinhchinh6)
-### 8. [Đính chính: mũ độ dài của CNN-AE](#mudodai8)
-### 7. [Việc tuần tới](#tuantoi7)
+### 7. [Đính chính: mũ độ dài của CNN-AE](#mudodai8)
+### 8. [Việc tuần tới](#tuantoi7)
 
 ---
 
@@ -166,7 +166,7 @@ Bài học: khi không đo trực tiếp được thì phải ghi rõ là suy lu
 ---
 
 <a id="mudodai8"></a>
-### 8. Đính chính: mũ độ dài của CNN-AE — SV1 đúng, SV2 sai
+### 7. Đính chính: mũ độ dài của CNN-AE — SV1 đúng, SV2 sai
 
 Tuần 8 SV2 đo ở quy mô rút gọn (15.000 mẫu, 3 epoch, 3 seed) và kết luận `score_length_power = −0,8` làm hại, nên đã sửa thành 0 trên nhánh chính. SV1 phản hồi rằng chạy bên mình thì −0,8 lại tốt hơn.
 
@@ -201,7 +201,7 @@ Script có bước tự kiểm tra: áp lại đúng mũ cũ phải cho ra đún
 ---
 
 <a id="tuantoi7"></a>
-### 7. Việc tuần tới
+### 8. Việc tuần tới
 
 - Chạy lại toàn bộ phân tích khi SV1 có **bản chính thức** — chỉ cần trỏ script vào thư mục kết quả mới.
 - Theo kế hoạch Tuần 10: hoàn thiện bảng RQ1 kèm p-value (phần lớn đã làm sớm ở log này) và chạy baseline cổ điển.
