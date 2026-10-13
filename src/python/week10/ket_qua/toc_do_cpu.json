@@ -1,0 +1,28 @@
+{
+ "may": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+ "nguon_dien": "chạy pin (54%)",
+ "so_luong_torch": 4,
+ "batch": 256,
+ "so_batch_moi_epoch": 233,
+ "mo_hinh": {
+  "MSLG-CAE": {
+   "giay_moi_batch": 3.88517319999994,
+   "phut_moi_epoch": 15.0874225933331,
+   "so_epoch_thuc_chay": 42.0,
+   "gio_moi_split": 10.56119581533317
+  },
+  "CNN-AE": {
+   "giay_moi_batch": 2.368404250000026,
+   "phut_moi_epoch": 9.197303170833434,
+   "so_epoch_thuc_chay": 15.4,
+   "gio_moi_split": 2.3606411471805813
+  },
+  "LSTM-AE": {
+   "giay_moi_batch": 8.655436599999973,
+   "phut_moi_epoch": 33.61194546333323,
+   "so_epoch_thuc_chay": 30.0,
+   "gio_moi_split": 16.805972731666614
+  }
+ },
+ "tong_gio_moi_split": 29.727809694180365
+}

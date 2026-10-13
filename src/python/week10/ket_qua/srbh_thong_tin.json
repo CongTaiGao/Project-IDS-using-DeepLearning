@@ -1,0 +1,166 @@
+{
+ "nguon": "src\\notebook.ipynb @ 2e50be7",
+ "gio_in_trong_notebook": [
+  "09/10/2026 20:25:24",
+  "09/10/2026 23:08:21"
+ ],
+ "gpu": [
+  "NVIDIA GeForce RTX 4060 ...    On",
+  "NVIDIA GeForce RTX 4060 Laptop GPU"
+ ],
+ "nap_checkpoint": 0,
+ "huan_luyen_moi": 15,
+ "so_epoch": {
+  "MSLG-CAE": {
+   "so_epoch": [
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "gioi_han": 30
+  },
+  "MSLG-CAE FT": {
+   "so_epoch": [
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "gioi_han": 12
+  },
+  "CNN-AE": {
+   "so_epoch": [
+    19,
+    12,
+    18,
+    12,
+    16
+   ],
+   "gioi_han": 30
+  },
+  "LSTM-AE": {
+   "so_epoch": [
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "gioi_han": 30
+  }
+ },
+ "do_tre": [
+  {
+   "Model": "MSLG-CAE",
+   "Split": 1,
+   "ms_request_b1": 2.406,
+   "ms_request_b256": 0.044,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "CNN-AE",
+   "Split": 1,
+   "ms_request_b1": 1.021,
+   "ms_request_b256": 0.041,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "LSTM-AE",
+   "Split": 1,
+   "ms_request_b1": 1.168,
+   "ms_request_b256": 0.056,
+   "vram_b256_MB": 723.8
+  },
+  {
+   "Model": "MSLG-CAE",
+   "Split": 2,
+   "ms_request_b1": 1.424,
+   "ms_request_b256": 0.041,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "CNN-AE",
+   "Split": 2,
+   "ms_request_b1": 0.946,
+   "ms_request_b256": 0.044,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "LSTM-AE",
+   "Split": 2,
+   "ms_request_b1": 1.165,
+   "ms_request_b256": 0.058,
+   "vram_b256_MB": 723.8
+  },
+  {
+   "Model": "MSLG-CAE",
+   "Split": 3,
+   "ms_request_b1": 1.273,
+   "ms_request_b256": 0.041,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "CNN-AE",
+   "Split": 3,
+   "ms_request_b1": 0.488,
+   "ms_request_b256": 0.041,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "LSTM-AE",
+   "Split": 3,
+   "ms_request_b1": 0.975,
+   "ms_request_b256": 0.057,
+   "vram_b256_MB": 723.8
+  },
+  {
+   "Model": "MSLG-CAE",
+   "Split": 4,
+   "ms_request_b1": 1.386,
+   "ms_request_b256": 0.042,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "CNN-AE",
+   "Split": 4,
+   "ms_request_b1": 1.005,
+   "ms_request_b256": 0.041,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "LSTM-AE",
+   "Split": 4,
+   "ms_request_b1": 0.985,
+   "ms_request_b256": 0.057,
+   "vram_b256_MB": 723.8
+  },
+  {
+   "Model": "MSLG-CAE",
+   "Split": 5,
+   "ms_request_b1": 0.658,
+   "ms_request_b256": 0.042,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "CNN-AE",
+   "Split": 5,
+   "ms_request_b1": 0.943,
+   "ms_request_b256": 0.042,
+   "vram_b256_MB": 263.0
+  },
+  {
+   "Model": "LSTM-AE",
+   "Split": 5,
+   "ms_request_b1": 1.185,
+   "ms_request_b256": 0.056,
+   "vram_b256_MB": 723.8
+  }
+ ],
+ "so_dong": {
+  "five_seed": 30,
+  "ablation": 36
+ }
+}

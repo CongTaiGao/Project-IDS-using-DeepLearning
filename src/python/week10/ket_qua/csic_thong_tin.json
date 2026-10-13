@@ -1,0 +1,60 @@
+{
+ "nguon": "origin/test:src/snapshots/week9/sv1_week9_notebook_cisc2010.ipynb @ 5fd02f9",
+ "gio_in_trong_notebook": [
+  "03/10/2026 18:07:17",
+  "03/10/2026 19:05:48"
+ ],
+ "gpu": [
+  "NVIDIA GeForce RTX 4060 ...    On",
+  "NVIDIA GeForce RTX 4060 Laptop GPU"
+ ],
+ "nap_checkpoint": 0,
+ "huan_luyen_moi": 0,
+ "so_epoch": {
+  "MSLG-CAE": {
+   "so_epoch": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "gioi_han": 50
+  },
+  "MSLG-CAE FT": {
+   "so_epoch": [
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "gioi_han": 12
+  },
+  "CNN-AE": {
+   "so_epoch": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "gioi_han": 50
+  },
+  "LSTM-AE": {
+   "so_epoch": [
+    50,
+    50,
+    50,
+    42,
+    50
+   ],
+   "gioi_han": 50
+  }
+ },
+ "do_tre": [],
+ "so_dong": {
+  "five_seed": 30,
+  "ablation": 36
+ }
+}
