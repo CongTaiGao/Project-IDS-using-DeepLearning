@@ -1,90 +1,107 @@
 # Multi-Scale Latent-Gated Convolutional Autoencoder for Unsupervised HTTP Request Anomaly Detection
-## Đề tài: Phát triển IDS phát hiện truy vấn bất thường bằng học sâu
+
+
+**Developed  by**:
+
+- Cao Thong Thai (https://github.com/CongTaiGao)
+- Pham Thuy Tien (https://github.com/ttien-pham)
+
+**Academic Supervisor**: Dr. Tran Trung Tin (Email: trantrungtin@tdtu.edu.vn)
 
 ---
 
 
-**Thành viên thực hiện**:
+### Research Questions:
 
-- Cao Thông Thái (https://github.com/CongTaiGao)
-- Phạm Thủy Tiên (https://github.com/ttien-pham)
-
-**Giảng viên hướng dẫn**: TS. Trần Trung Tín (Email: trantrungtin@tdtu.edu.vn)
+- **RQ1:** How effectively does MSLG-CAE detect anomalous HTTP requests compared with deep-learning baselines and traditional methods?
+- **RQ2:** How do the Latent Feature Gate, Latent Consistency Loss, and adaptive loss-weighting mechanism contribute to detection performance, as evaluated through ablation studies?
+- **RQ3:** How do latent-space representations and anomaly-score distributions reflect the separation between benign and attack requests?
 
 ---
 
+### Dataset
 
-### Cấu trúc thư mục:
+Dataset Information
+
+- **Name**: SR-BH20 Multi-label Dataset
+
+- **Authors**: Tomás Sureda Riera, Juan Ramón Bermejo Higuera, Javier Bermejo Higuera, José Javier Martínez Herraiz, Juan Antonio Sicilia Montalvo
+
+- **Source**: https://fkie-cad.github.io/COMIDDS/content/datasets/sr_bh_2020/
+
+- **DOI**: 10.7910/DVN/OGOIXX
+
+- **Purpose**: Model training and evaluation
+
+- **Usage**: Academic and research purposes only
+
+- **License**: CC0 1.0
+
+- **Reference**: *A new multi-label dataset for Web attacks CAPEC classification using machine learning techniques, Computers & Security, 2022.*
+
+---
+
+### Repository structure:
 ```bash
 Project/
 │
-├── datasets/    #Chứa các tập dữ liệu
+├── datasets/    #include dataset
 │
-├── docs/        #Chứa các tài liệu, log báo cáo dự án
+├── docs/        #include documents, logs
 │
-├── models/      #Chứa các checkpoint huấn luyện của mô hình  
+├── models/      #include model checkpoints 
 │
-├── src/         #Chứa mã nguồn
+├── src/         #include source code
+│
+├──.gitignore
 │
 └── README.md   
+```
+---
+
+### Installation:
+
+- Python version requirement: 3.12
+
+**Download:** Download the repository from GitHub, or clone it using:
+```bash
+git clone https://github.com/CongTaiGao/Project-IDS-using-DeepLearning
+cd Project-IDS-using-DeepLearning
+```
+
+
+**Create a virtual enviroment**
+    
+- Windows / Powershell
+
+```bash
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+- Linux / zsh Terminal
+
+
+```bash
+python3 -m venv .venv
+./.venv/bin/Activate
+```
+
+
+**Install dependencies**
+
+```bash
+py -m pip install -r src/requirements.txt
 ```
 
 ---
 
-## Tuần 9
+### References
 
-- [Log Tuần 9 Cao Thông Thái](docs/logs/week9/sv1.md)
-
-- [Log Tuần 9 Phạm Thủy Tiên](docs/logs/week9/sv2.md)
-
-## Tuần 8
-
-- [Log Tuần 8 Cao Thông Thái](docs/logs/week8/sv1.md)
-
-- [Log Tuần 8 Phạm Thủy Tiên](docs/logs/week8/sv2.md)
+- [Weekly Progress Log](docs/logs/week10/sv1.md)
 
 
-## Tuần 7
-
-- [Log Tuần 7 Cao Thông Thái](docs/logs/week7/sv1.md)
-
-- [Log Tuần 7 Phạm Thủy Tiên](docs/logs/week7/sv2.md)
-
-## Tuần 6
-
-- [Log Tuần 6 Cao Thông Thái](docs/logs/week6/sv1.md)
-
-- [Log Tuần 6 Phạm Thủy Tiên](docs/logs/week6/sv2.md)
-
-## Tuần 5
-- [Log Tuần 5 Cao Thông Thái](docs/logs/week5/sv1_02.md)
-
-- [Log Tuần 5 Phạm Thủy Tiên](docs/logs/week5/sv2.md)
-
-
-
-## Tuần 4
-- [Log Tuần 4 Cao Thông Thái](docs/logs/week4/sv1.md)
-
-- [Log Tuần 4 Phạm Thủy Tiên](docs/logs/week4/sv2.md)
-
-## Tuần 3
-- [Log Tuần 3 Cao Thông Thái](docs/logs/week3/sv1.md)
-
-- [Log Tuần 3 Phạm Thủy Tiên](docs/logs/week3/sv2.md)
-
-## Tuần 2
-- [Log Tuần 2 Cao Thông Thái](docs/logs/week2/sv1.md)
-
-- [Log Tuần 2 Phạm Thủy Tiên](docs/logs/week2/sv2.md)
-
-## Tuần 1
-
-- [Log Tuần 1](docs/logs/week1/log.md)
-
-
-
-*Nội dung đang cập nhật...*
+*Work in progress...*
 
 
 
