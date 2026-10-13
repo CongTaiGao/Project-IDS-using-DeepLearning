@@ -1,0 +1,19 @@
+% Sinh tự động bởi sv2_bang_ablation.py — không sửa tay
+\begin{table}[htbp]
+\centering
+\caption{Kết quả Ablation trên tập Test của SR-BH 2020 (mean $\pm$ std qua 3 split; $T^*$ chốt trên Validation với FPR $\leq$ 10\%)}
+\label{tab:ablation}
+\small
+\begin{tabular}{lrccccc}
+\hline
+Cấu hình & Tham số & Precision & Recall & F1 & F2 & AUROC \\
+\hline
+CNN-AE & 896.841 & 0,9642 $\pm$ 0,0007 & 0,8948 $\pm$ 0,0168 & 0,9282 $\pm$ 0,0088 & 0,9079 $\pm$ 0,0138 & 0,9608 $\pm$ 0,0050 \\
+CNN-AE + Gate + L\_con & 901.671 & 0,9664 $\pm$ 0,0010 & 0,9386 $\pm$ 0,0034 & 0,9523 $\pm$ 0,0014 & 0,9440 $\pm$ 0,0026 & 0,9777 $\pm$ 0,0010 \\
+C1 Baseline & 874.249 & 0,9644 $\pm$ 0,0007 & 0,8887 $\pm$ 0,0080 & 0,9250 $\pm$ 0,0040 & 0,9029 $\pm$ 0,0065 & 0,9586 $\pm$ 0,0015 \\
+C2 + Gate & 879.079 & 0,9650 $\pm$ 0,0014 & 0,8919 $\pm$ 0,0166 & 0,9269 $\pm$ 0,0083 & 0,9056 $\pm$ 0,0135 & 0,9606 $\pm$ 0,0014 \\
+C3 + L\_con & 879.079 & \textbf{0,9670 $\pm$ 0,0009} & \textbf{0,9420 $\pm$ 0,0127} & \textbf{0,9543 $\pm$ 0,0069} & \textbf{0,9469 $\pm$ 0,0104} & \textbf{0,9782 $\pm$ 0,0015} \\
+C4 + Adaptive & 879.079 & 0,9668 $\pm$ 0,0010 & 0,9293 $\pm$ 0,0078 & 0,9477 $\pm$ 0,0045 & 0,9366 $\pm$ 0,0065 & 0,9726 $\pm$ 0,0027 \\
+\hline
+\end{tabular}
+\end{table}

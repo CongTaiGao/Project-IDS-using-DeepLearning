@@ -1,0 +1,102 @@
+{
+ "tong": 907815,
+ "normal": 525195,
+ "attack": 382620,
+ "ti_le_co_payload_theo_truong": {
+  "request_http_request": {
+   "normal": 0.11987928293300583,
+   "attack": 0.48855522450473055
+  },
+  "request_user_agent": {
+   "normal": 0.002395300793038776,
+   "attack": 0.006053002979457425
+  },
+  "request_referer": {
+   "normal": 0.0013518788259598816,
+   "attack": 0.002258115101144739
+  },
+  "request_cookie": {
+   "normal": 0.0,
+   "attack": 0.0
+  },
+  "request_body": {
+   "normal": 0.0003351136244632946,
+   "attack": 0.017915947937901834
+  },
+  "request_host": {
+   "normal": 0.0,
+   "attack": 0.0
+  },
+  "request_origin": {
+   "normal": 0.0,
+   "attack": 5.48847420417124e-05
+  },
+  "request_content_type": {
+   "normal": 0.0,
+   "attack": 0.002064711724426324
+  },
+  "request_accept": {
+   "normal": 0.0,
+   "attack": 5.48847420417124e-05
+  }
+ },
+ "normal_phan_nhom": {
+  "url_co_payload": 62960,
+  "chi_o_truong_khac": 2144,
+  "khong_thay": 460091
+ },
+ "attack_phan_nhom": {
+  "url_co_payload": 186931,
+  "chi_o_truong_khac": 10867,
+  "khong_thay": 184822
+ },
+ "normal_url_co_payload": {
+  "so_request": 62960,
+  "ti_le_trong_normal": 0.11987928293300583,
+  "ma_tra_ve": {
+   "404": 61714,
+   "200": 794,
+   "301": 359,
+   "400": 62,
+   "403": 31
+  },
+  "ti_le_ma_404": 0.9802096569250318,
+  "user_agent_pho_bien_nhat": "Mozilla/5.0 (X11; Linux x86_64; rv:70.0) Gecko/20100101 Firefox/70.0",
+  "ti_le_user_agent_pho_bien_nhat": 0.9697585768742059,
+  "vi_du": [
+   "//etc/passwd",
+   "/sdk/../../../../../../../etc/vmware/hostd/vmInventory.xml",
+   "../../../../../../../../../../etc/passwd",
+   "../../../../../../../../../../boot.ini",
+   "/sdk/../../../../../../../etc/vmware/hostd/vmInventory.xml"
+  ]
+ },
+ "cung_payload_etc_passwd": {
+  "normal": 27512,
+  "attack": 9865,
+  "nhan_cua_nhom_attack": {
+   "272 - Protocol Manipulation": 2,
+   "88 - OS Command Injection": 1193,
+   "126 - Path Traversal": 6213,
+   "66 - SQL Injection": 1508,
+   "310 - Scanning for Vulnerable Software": 5,
+   "34 - HTTP Response Splitting": 2312
+  },
+  "vi_du_normal": [
+   "//etc/passwd",
+   "../../../../../../../../../../etc/passwd",
+   "/../../../../../../../../../../etc/passwd"
+  ],
+  "vi_du_attack": [
+   "/etc/passwd",
+   "/tiki-listmovies.php?movie=../../../../../../etc/passwd\u00001234",
+   "/uir//etc/passwd"
+  ]
+ },
+ "sau_khu_trung_lap": {
+  "url_duy_nhat_thuan_normal": 84871,
+  "trong_do_co_payload": 42718,
+  "ti_le": 0.5033285810229643,
+  "so_khoa_duy_nhat": 350455
+ }
+}
