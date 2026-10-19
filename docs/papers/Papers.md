@@ -1,0 +1,43 @@
+# Papers – Tài liệu tham khảo
+
+
+[1] R. Fielding, M. Nottingham và J. Reschke, “**[HTTP/1.1](https://doi.org/10.17487/RFC9112)**,” *RFC 9112*, 2022. DOI: [10.17487/RFC9112](https://doi.org/10.17487/RFC9112).
+
+[2] T. Sureda Riera, J.-R. Bermejo Higuera, J. Bermejo Higuera, J.-J. Martínez Herráiz và J.-A. Sicilia Montalvo, “**[A new multi-label dataset for Web attacks CAPEC classification using machine learning techniques](https://doi.org/10.1016/j.cose.2022.102788)**,” *Computers & Security*, tập 120, bài 102788, 2022. DOI: [10.1016/j.cose.2022.102788](https://doi.org/10.1016/j.cose.2022.102788). **Dữ liệu SR-BH2020:** [10.7910/DVN/OGOIXX](https://doi.org/10.7910/DVN/OGOIXX).
+
+[3] G. E. Hinton và R. R. Salakhutdinov, “**[Reducing the dimensionality of data with neural networks](https://doi.org/10.1126/science.1127647)**,” *Science*, tập 313, số 5786, tr. 504–507, 2006. DOI: [10.1126/science.1127647](https://doi.org/10.1126/science.1127647).
+
+[4] S. Park, M. Kim và S. Lee, “**[Anomaly Detection for HTTP Using Convolutional Autoencoders](https://doi.org/10.1109/ACCESS.2018.2881003)**,” *IEEE Access*, tập 6, tr. 70884–70901, 2018. DOI: [10.1109/ACCESS.2018.2881003](https://doi.org/10.1109/ACCESS.2018.2881003).
+
+[5] S.-J. Bu và S.-B. Cho, “**[Deep Character-Level Anomaly Detection Based on a Convolutional Autoencoder for Zero-Day Phishing URL Detection](https://doi.org/10.3390/electronics10121492)**,” *Electronics*, tập 10, số 12, bài 1492, 2021. DOI: [10.3390/electronics10121492](https://doi.org/10.3390/electronics10121492).
+
+[6] D. Gong, L. Liu, V. Le, B. Saha, M. R. Mansour, S. Venkatesh và A. van den Hengel, “**[Memorizing Normality to Detect Anomaly: Memory-Augmented Deep Autoencoder for Unsupervised Anomaly Detection](https://doi.org/10.1109/ICCV.2019.00179)**,” *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, tr. 1705–1714, 2019. DOI: [10.1109/ICCV.2019.00179](https://doi.org/10.1109/ICCV.2019.00179). [Bản arXiv](https://arxiv.org/abs/1904.02639).
+
+[7] C. Szegedy, W. Liu, Y. Jia, P. Sermanet, S. Reed, D. Anguelov, D. Erhan, V. Vanhoucke và A. Rabinovich, “**[Going Deeper with Convolutions](https://doi.org/10.1109/CVPR.2015.7298594)**,” *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, tr. 1–9, 2015. DOI: [10.1109/CVPR.2015.7298594](https://doi.org/10.1109/CVPR.2015.7298594). [Bản arXiv](https://arxiv.org/abs/1409.4842).
+
+[8] R. K. Srivastava, K. Greff và J. Schmidhuber, “**[Highway Networks](https://doi.org/10.48550/arXiv.1505.00387)**,” *arXiv:1505.00387*, 2015. DOI bản arXiv: [10.48550/arXiv.1505.00387](https://doi.org/10.48550/arXiv.1505.00387).
+
+[9] J. Hu, L. Shen và G. Sun, “**[Squeeze-and-Excitation Networks](https://doi.org/10.1109/CVPR.2018.00745)**,” *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, tr. 7132–7141, 2018. DOI: [10.1109/CVPR.2018.00745](https://doi.org/10.1109/CVPR.2018.00745).
+
+[10] P. Vincent, H. Larochelle, Y. Bengio và P.-A. Manzagol, “**[Extracting and Composing Robust Features with Denoising Autoencoders](https://doi.org/10.1145/1390156.1390294)**,” *Proceedings of the 25th International Conference on Machine Learning (ICML)*, tr. 1096–1103, 2008. DOI: [10.1145/1390156.1390294](https://doi.org/10.1145/1390156.1390294).
+
+[11] S. Laine và T. Aila, “**[Temporal Ensembling for Semi-Supervised Learning](https://doi.org/10.48550/arXiv.1610.02242)**,” *International Conference on Learning Representations (ICLR)*, 2017. DOI bản arXiv: [10.48550/arXiv.1610.02242](https://doi.org/10.48550/arXiv.1610.02242).
+
+[12] Z. Chen, V. Badrinarayanan, C.-Y. Lee và A. Rabinovich, “**[GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks](https://proceedings.mlr.press/v80/chen18a.html)**,” *Proceedings of Machine Learning Research*, tập 80, tr. 794–803, 2018. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v80/chen18a.html).
+
+[13] S. Hochreiter và J. Schmidhuber, “**[Long Short-Term Memory](https://doi.org/10.1162/neco.1997.9.8.1735)**,” *Neural Computation*, tập 9, số 8, tr. 1735–1780, 1997. DOI: [10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
+
+[14] F. T. Liu, K. M. Ting và Z.-H. Zhou, “**[Isolation Forest](https://doi.org/10.1109/ICDM.2008.17)**,” *2008 Eighth IEEE International Conference on Data Mining (ICDM)*, tr. 413–422, 2008. DOI: [10.1109/ICDM.2008.17](https://doi.org/10.1109/ICDM.2008.17).
+
+[15] B. Schölkopf, J. C. Platt, J. Shawe-Taylor, A. J. Smola và R. C. Williamson, “**[Estimating the Support of a High-Dimensional Distribution](https://doi.org/10.1162/089976601750264965)**,” *Neural Computation*, tập 13, số 7, tr. 1443–1471, 2001. DOI: [10.1162/089976601750264965](https://doi.org/10.1162/089976601750264965).
+
+[16] M. M. Breunig, H.-P. Kriegel, R. T. Ng và J. Sander, “**[LOF: Identifying Density-Based Local Outliers](https://doi.org/10.1145/342009.335388)**,” *Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data*, tr. 93–104, 2000. DOI: [10.1145/342009.335388](https://doi.org/10.1145/342009.335388).
+
+[17] D. P. Kingma và J. Ba, “**[Adam: A Method for Stochastic Optimization](https://doi.org/10.48550/arXiv.1412.6980)**,” *International Conference on Learning Representations (ICLR)*, 2015. DOI bản arXiv: [10.48550/arXiv.1412.6980](https://doi.org/10.48550/arXiv.1412.6980).
+
+[18] L. van der Maaten và G. Hinton, “**[Visualizing Data using t-SNE](https://www.jmlr.org/papers/v9/vandermaaten08a.html)**,” *Journal of Machine Learning Research*, tập 9, tr. 2579–2605, 2008. [Trang công bố chính thức (JMLR)](https://www.jmlr.org/papers/v9/vandermaaten08a.html).
+
+[19] Nhóm phát triển scikit-learn, “**[average_precision_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html)**,” *Tài liệu scikit-learn*. Truy cập ngày 19/10/2026. [Tài liệu chính thức](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
+
+---
+

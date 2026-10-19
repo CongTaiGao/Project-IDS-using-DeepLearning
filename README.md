@@ -1,4 +1,4 @@
-# Multi-Scale Latent-Gated Convolutional Autoencoder for Unsupervised HTTP Request Anomaly Detection
+# Development of Web Query Anomaly Detection System Using Latent-Consistent Autoencoder
 
 
 **Developed  by**:
@@ -7,15 +7,6 @@
 - Pham Thuy Tien (https://github.com/ttien-pham)
 
 **Academic Supervisor**: Dr. Tran Trung Tin (Email: trantrungtin@tdtu.edu.vn)
-
----
-
-
-### Research Questions:
-
-- **RQ1:** How effectively does MSLG-CAE detect anomalous HTTP requests compared with deep-learning baselines and traditional methods?
-- **RQ2:** How do the Latent Feature Gate, Latent Consistency Loss, and adaptive loss-weighting mechanism contribute to detection performance, as evaluated through ablation studies?
-- **RQ3:** How do latent-space representations and anomaly-score distributions reflect the separation between benign and attack requests?
 
 ---
 
@@ -99,6 +90,7 @@ py -m pip install -r src/requirements.txt
 ### References
 
 - [Weekly Progress Log](docs/logs/week10/sv1.md)
+- [Papers](docs/papers/papers.md)
 
 
 *Work in progress...*
