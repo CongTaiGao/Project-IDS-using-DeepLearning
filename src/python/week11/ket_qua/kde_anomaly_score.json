@@ -1,0 +1,83 @@
+{
+ "nguon": "docs/logs/week10/results/sv1_results/sv1_case02_results",
+ "split": 1,
+ "mo_hinh": {
+  "MSLG-CAE": {
+   "auroc_test": 0.9807318669904952,
+   "ovl_test": 0.14561878454000104,
+   "recall_tai_fpr10": 0.9572305524806279,
+   "fpr_test": 0.10122218740206831,
+   "trung_vi_z": {
+    "benign": 0.01995448439046133,
+    "attack": 53.323002267502474
+   }
+  },
+  "LSTM-AE": {
+   "auroc_test": 0.9849485695166291,
+   "ovl_test": 0.13072212887230436,
+   "recall_tai_fpr10": 0.9716212136459697,
+   "fpr_test": 0.10412096521466625,
+   "trung_vi_z": {
+    "benign": 0.006883093376751751,
+    "attack": 44.23353268674059
+   }
+  },
+  "CNN-AE": {
+   "auroc_test": 0.9653232977835575,
+   "ovl_test": 0.18759833267919204,
+   "recall_tai_fpr10": 0.9119452551071752,
+   "fpr_test": 0.10020369790034472,
+   "trung_vi_z": {
+    "benign": -0.000720399299666856,
+    "attack": 113.82658291555725
+   }
+  },
+  "Isolation_Forest": {
+   "auroc_test": 0.9809040944947844,
+   "ovl_test": 0.14490609710369168,
+   "recall_tai_fpr10": 0.9471168360672235,
+   "fpr_test": 0.09675650266374178,
+   "trung_vi_z": {
+    "benign": 0.016276068024532908,
+    "attack": 20.224648587971174
+   }
+  },
+  "One-Class_SVM": {
+   "auroc_test": 0.965521284957028,
+   "ovl_test": 0.14329635297672344,
+   "recall_tai_fpr10": 0.937531448123176,
+   "fpr_test": 0.10090880601692259,
+   "trung_vi_z": {
+    "benign": -0.0021231386850084893,
+    "attack": 8.528571128358664
+   }
+  },
+  "LOF": {
+   "auroc_test": 0.93924030030685,
+   "ovl_test": 0.20483785111593641,
+   "recall_tai_fpr10": 0.9085991748012479,
+   "fpr_test": 0.09926355374490756,
+   "trung_vi_z": {
+    "benign": 0.0,
+    "attack": 9495823383331.299
+   }
+  }
+ },
+ "mslg_theo_nhom": {
+  "Normal, URL sạch": {
+   "n": 6373,
+   "trung_vi_z": 0.2740929822706542,
+   "ti_le_vuot_nguong": 0.16130550761023066
+  },
+  "Normal, URL có payload": {
+   "n": 6391,
+   "trung_vi_z": -0.139678225615553,
+   "ti_le_vuot_nguong": 0.04130808950086059
+  },
+  "Attack": {
+   "n": 39748,
+   "trung_vi_z": 53.323002267502474,
+   "ti_le_vuot_nguong": 0.9572305524806279
+  }
+ }
+}

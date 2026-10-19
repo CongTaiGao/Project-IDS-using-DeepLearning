@@ -1,0 +1,212 @@
+% Tài liệu đề xuất bổ sung cho phần Nghiên cứu liên quan (Chương 2) — SV2, 17/10/2026.
+% Mỗi mục đã được đối chiếu với một nguồn thư mục: Crossref (có DOI), arXiv (tên và tác giả),
+% hoặc trang ICML. Mục nào nơi đăng chưa đối chiếu được thì có ghi chú "note = {...}" để kiểm lại.
+% Khoá đặt theo cùng kiểu với tailieuthamkhao.bib hiện có (TacGiaNamTuKhoa).
+
+% ===================== Mục 1. Phát hiện bất thường trên truy vấn Web =====================
+
+@inproceedings{Mac2018AutoencoderWeb,
+  author    = {Hieu Mac and Dung Truong and Lam Nguyen and Hoa Nguyen and Hai Anh Tran and Duc Tran},
+  title     = {Detecting Attacks on Web Applications using Autoencoder},
+  booktitle = {Proceedings of the Ninth International Symposium on Information and Communication Technology (SoICT 2018)},
+  pages     = {416--421},
+  year      = {2018},
+  doi       = {10.1145/3287921.3287946}
+}
+
+@inproceedings{Truong2019StackedDenoisingAE,
+  author    = {Dung Truong and Duc Tran and Lam Nguyen and Hieu Mac and Hai Anh Tran and Tung Bui},
+  title     = {Detecting Web Attacks using Stacked Denoising Autoencoder and Ensemble Learning Methods},
+  booktitle = {Proceedings of the Tenth International Symposium on Information and Communication Technology (SoICT 2019)},
+  pages     = {267--272},
+  year      = {2019},
+  doi       = {10.1145/3368926.3369715}
+}
+
+@inproceedings{Vartouni2018StackedAE,
+  author    = {Ali Moradi Vartouni and Saeed Sedighian Kashi and Mohammad Teshnehlab},
+  title     = {An anomaly detection method to detect web attacks using Stacked Auto-Encoder},
+  booktitle = {2018 6th Iranian Joint Congress on Fuzzy and Intelligent Systems (CFIS)},
+  year      = {2018},
+  doi       = {10.1109/CFIS.2018.8336654}
+}
+
+@inproceedings{Liang2017WebAttackDL,
+  author    = {Jingxi Liang and Wen Zhao and Wei Ye},
+  title     = {Anomaly-Based Web Attack Detection: A Deep Learning Approach},
+  booktitle = {Proceedings of the 2017 VI International Conference on Network, Communication and Computing (ICNCC 2017)},
+  year      = {2017},
+  doi       = {10.1145/3171592.3171594},
+  note      = {Crossref ghi tiêu đề rút gọn "Anomaly-Based Web Attack Detection"; kiểm lại phụ đề trên trang ACM}
+}
+
+@article{Babaey2025ZeroDayEnsemble,
+  author    = {Vahid Babaey and Hamid Reza Faragardi},
+  title     = {Detecting Zero-Day Web Attacks with an Ensemble of {LSTM}, {GRU}, and Stacked Autoencoders},
+  journal   = {Computers},
+  volume    = {14},
+  pages     = {205},
+  year      = {2025},
+  doi       = {10.3390/computers14060205}
+}
+
+@misc{Saxe2017eXpose,
+  author        = {Joshua Saxe and Konstantin Berlin},
+  title         = {{eXpose}: A Character-Level Convolutional Neural Network with Embeddings For Detecting Malicious {URLs}, File Paths and Registry Keys},
+  year          = {2017},
+  eprint        = {1702.08568},
+  archivePrefix = {arXiv}
+}
+
+@misc{Gniewkowski2021HTTP2vec,
+  author        = {Mateusz Gniewkowski and Henryk Maciejewski and Tomasz R. Surmacz and Wiktor Walentynowicz},
+  title         = {{HTTP2vec}: Embedding of {HTTP} Requests for Detection of Anomalous Traffic},
+  year          = {2021},
+  eprint        = {2108.01763},
+  archivePrefix = {arXiv}
+}
+
+% --- Các nghiên cứu cùng dùng SR-BH 2020 (học có giám sát) ---
+
+@article{Zhou2025EWebGuard,
+  author    = {Luchen Zhou and Wei-Chuen Yau and Y. S. Gan and Sze-Teng Liong},
+  title     = {{E-WebGuard}: Enhanced neural architectures for precision web attack detection},
+  journal   = {Computers \& Security},
+  year      = {2025},
+  doi       = {10.1016/j.cose.2024.104127}
+}
+
+@misc{Osama2025WAMM,
+  author        = {Heba Osama and Omar Elebiary and Youssef Qassim and Mohamed Amgad and Ahmed Maghawry and Ahmed Saafan and Haitham Ghalwash},
+  title         = {Enhanced Web Payload Classification Using {WAMM}: An {AI}-Based Framework for Dataset Refinement and Model Evaluation},
+  year          = {2025},
+  eprint        = {2512.23610},
+  archivePrefix = {arXiv}
+}
+
+@misc{Zhou2024UncertaintyWeb,
+  author    = {Yonghang Zhou and Hongyi Zhu and Yidong Chai and Yuanchun Jiang and Yezheng Liu},
+  title     = {Towards Trustworthy Web Attack Detection: An Uncertainty-Aware Ensemble Deep Kernel Learning Model},
+  year      = {2024},
+  howpublished = {TechRxiv preprint},
+  doi       = {10.36227/techrxiv.172710259.97965296/v1}
+}
+
+% ============ Mục 2. Biểu diễn đa tỉ lệ và điều tiết không gian ẩn ============
+
+@inproceedings{Szegedy2015Inception,
+  author    = {Christian Szegedy and Wei Liu and Yangqing Jia and Pierre Sermanet and Scott Reed and Dragomir Anguelov and Dumitru Erhan and Vincent Vanhoucke and Andrew Rabinovich},
+  title     = {Going deeper with convolutions},
+  booktitle = {2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2015},
+  doi       = {10.1109/CVPR.2015.7298594}
+}
+
+@inproceedings{Kim2014TextCNN,
+  author    = {Yoon Kim},
+  title     = {Convolutional Neural Networks for Sentence Classification},
+  booktitle = {Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2014},
+  doi       = {10.3115/v1/D14-1181}
+}
+
+@inproceedings{Zhang2015CharCNN,
+  author    = {Xiang Zhang and Junbo Zhao and Yann LeCun},
+  title     = {Character-level Convolutional Networks for Text Classification},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2015},
+  eprint    = {1509.01626},
+  archivePrefix = {arXiv},
+  note      = {Tên và tác giả đối chiếu theo arXiv; nơi đăng NeurIPS 2015 cần kiểm lại}
+}
+
+@inproceedings{Dauphin2017GatedCNN,
+  author    = {Yann N. Dauphin and Angela Fan and Michael Auli and David Grangier},
+  title     = {Language Modeling with Gated Convolutional Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  year      = {2017},
+  eprint    = {1612.08083},
+  archivePrefix = {arXiv},
+  note      = {Tên và tác giả đối chiếu theo arXiv; nơi đăng ICML 2017 cần kiểm lại}
+}
+
+@inproceedings{Park2020MNAD,
+  author    = {Hyunjong Park and Jongyoun Noh and Bumsub Ham},
+  title     = {Learning Memory-Guided Normality for Anomaly Detection},
+  booktitle = {2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2020},
+  doi       = {10.1109/CVPR42600.2020.01438}
+}
+
+% ============ Mục 3. Tính nhất quán và cân bằng hàm mất mát ============
+
+@inproceedings{Rifai2011ContractiveAE,
+  author    = {Salah Rifai and Pascal Vincent and Xavier Muller and Xavier Glorot and Yoshua Bengio},
+  title     = {Contractive Auto-Encoders: Explicit Invariance During Feature Extraction},
+  booktitle = {Proceedings of the 28th International Conference on Machine Learning (ICML-11)},
+  pages     = {833--840},
+  year      = {2011}
+}
+
+@inproceedings{Vincent2008DenoisingAE,
+  author    = {Pascal Vincent and Hugo Larochelle and Yoshua Bengio and Pierre-Antoine Manzagol},
+  title     = {Extracting and composing robust features with denoising autoencoders},
+  booktitle = {Proceedings of the 25th International Conference on Machine Learning (ICML '08)},
+  year      = {2008},
+  doi       = {10.1145/1390156.1390294}
+}
+
+@inproceedings{Sajjadi2016StochasticTransformations,
+  author    = {Mehdi Sajjadi and Mehran Javanmardi and Tolga Tasdizen},
+  title     = {Regularization With Stochastic Transformations and Perturbations for Deep Semi-Supervised Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2016},
+  eprint    = {1606.04586},
+  archivePrefix = {arXiv},
+  note      = {Tên và tác giả đối chiếu theo arXiv; nơi đăng NeurIPS 2016 cần kiểm lại}
+}
+
+@inproceedings{Laine2017TemporalEnsembling,
+  author    = {Samuli Laine and Timo Aila},
+  title     = {Temporal Ensembling for Semi-Supervised Learning},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  eprint    = {1610.02242},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{Tarvainen2017MeanTeacher,
+  author    = {Antti Tarvainen and Harri Valpola},
+  title     = {Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised deep learning results},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017},
+  eprint    = {1703.01780},
+  archivePrefix = {arXiv},
+  note      = {Tên và tác giả đối chiếu theo arXiv; nơi đăng NeurIPS 2017 cần kiểm lại}
+}
+
+@inproceedings{Xie2020UDA,
+  author    = {Qizhe Xie and Zihang Dai and Eduard Hovy and Minh-Thang Luong and Quoc V. Le},
+  title     = {Unsupervised Data Augmentation for Consistency Training},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020},
+  eprint    = {1904.12848},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{Chen2020SimCLR,
+  author    = {Ting Chen and Simon Kornblith and Mohammad Norouzi and Geoffrey Hinton},
+  title     = {A Simple Framework for Contrastive Learning of Visual Representations},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  year      = {2020},
+  eprint    = {2002.05709},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{Kendall2018UncertaintyWeighting,
+  author    = {Alex Kendall and Yarin Gal and Roberto Cipolla},
+  title     = {Multi-task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics},
+  booktitle = {2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2018},
+  doi       = {10.1109/CVPR.2018.00781}
+}
