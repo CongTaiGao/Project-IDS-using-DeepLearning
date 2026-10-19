@@ -36,7 +36,7 @@
 |---|---|---|
 | Mô hình đề xuất trong RQ1 | MSLG-CAE với **loss cố định** (L_rec + L_con + L_sparse, tức cấu hình C3). Đúng mô tả chính thức: *"kết hợp mất mát tái tạo, Latent Consistency Loss và thành phần điều chuẩn gate; Adaptive Gradient Weighting được thử nghiệm"* — Adaptive chỉ nằm trong Ablation | ✅ |
 | RQ1 và RQ2 dùng chung cấu hình | Mô hình trong bảng RQ1 **chính là** cấu hình C3 của bảng Ablation, nên dùng lại kết quả, không chạy hai lần | ✅ (SV1 đề xuất) |
-| Trần số epoch | **50** cho cả ba mô hình học sâu. Lý do: ở kịch bản 2 (trần 30), MSLG-CAE và LSTM-AE đạt đỉnh Val AUROC sát epoch cuối ở 3/5 split | 🟡 |
+| Trần số epoch | **30** cho cả ba mô hình học sâu, cùng trần với Ablation (nên MSLG-CAE trong RQ1 trùng đúng cấu hình C3). Cập nhật 19/10 theo lượt GK_01: ở trần 50, MSLG-CAE bị chọn checkpoint ở epoch 42–50 (loss benign vẫn giảm) trong khi Val AUROC đạt đỉnh quanh epoch 26–33; trần 50 kém trần 30 ở 5/5 split (−0,0090 Val AUROC; Test: Recall 0,929 so với 0,949). LSTM-AE chỉ lợi +0,0010 Val AUROC, CNN-AE không đổi. Chi tiết: `src/python/week12/so_30_50_epoch.py` | ✅ (SV1 đề xuất, số liệu ủng hộ) |
 | Dừng sớm | Chờ **10 epoch** không cải thiện mới dừng, giống nhau cho cả ba mô hình. Lý do: lượt trước, CNN-AE với patience 6 bị dừng ở epoch 12 ở hai seed và đó là hai seed tệ nhất | 🟡 |
 | Chọn checkpoint | Theo loss của chính mô hình trên **mẫu benign** của Validation: MSLG-CAE theo loss tổng, LSTM-AE và CNN-AE theo CE. **Không dùng nhãn tấn công** | ✅ (SV1 đã chuyển) |
 | Fine-tune (huấn luyện hai giai đoạn) | **Không thuộc mô tả chính thức** nên không đưa vào mô hình chính. Nếu còn thời gian, giữ **một dòng bổ sung trong bảng Ablation** ("C3 + fine-tune") để ghi nhận tác dụng | ✅ / 🟡 |
