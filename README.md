@@ -89,7 +89,7 @@ py -m pip install -r src/requirements.txt
 
 ### References
 
-- [Weekly Progress Log](docs/logs/week10/sv1.md)
+- [Weekly Progress Log](docs/logs/)
 - [Papers](docs/papers/papers.md)
 
 
