@@ -1,0 +1,260 @@
+{
+ "nguon": "docs/logs/week11/results/sv1_results/results_w11_GK_01",
+ "cau_hinh": {
+  "C1 · đa tỉ lệ, L_rec": {
+   "tep": "ab_C1_Baseline",
+   "tung_split": [
+    {
+     "split": 1,
+     "auroc_test": 0.9628518468450896,
+     "ovl_test": 0.1980859979252568,
+     "recall_tai_fpr10": 0.8991395793499044,
+     "fpr_test": 0.10106549670949545,
+     "trung_vi_z_benign": -0.0008942398487940771,
+     "trung_vi_z_attack": 69.2688978176977,
+     "khoang_cach_trung_vi": 4.253223118379325,
+     "attack_p5_tru_nguong": -0.611220781418239,
+     "attack_p10_tru_nguong": -0.00953134512288445,
+     "benign_p95_tru_nguong": 0.7252026634273914
+    },
+    {
+     "split": 2,
+     "auroc_test": 0.9455604783146536,
+     "ovl_test": 0.23234736419694924,
+     "recall_tai_fpr10": 0.8591428715314499,
+     "fpr_test": 0.09801002820432467,
+     "trung_vi_z_benign": 0.004201399843631174,
+     "trung_vi_z_attack": 72.0673944379964,
+     "khoang_cach_trung_vi": 4.287189634051086,
+     "attack_p5_tru_nguong": -0.9881391810162847,
+     "attack_p10_tru_nguong": -0.46390570823776955,
+     "benign_p95_tru_nguong": 0.625188297814993
+    },
+    {
+     "split": 3,
+     "auroc_test": 0.9655551764187197,
+     "ovl_test": 0.20241979357042003,
+     "recall_tai_fpr10": 0.8940117652974006,
+     "fpr_test": 0.10004700720777186,
+     "trung_vi_z_benign": -0.0010187107923125124,
+     "trung_vi_z_attack": 84.5824353205243,
+     "khoang_cach_trung_vi": 4.450498255154484,
+     "attack_p5_tru_nguong": -0.5904359580910812,
+     "attack_p10_tru_nguong": -0.06745216130806564,
+     "benign_p95_tru_nguong": 0.7552888261008748
+    }
+   ],
+   "trung_binh": {
+    "auroc_test": 0.957989167192821,
+    "ovl_test": 0.21095105189754204,
+    "recall_tai_fpr10": 0.8840980720595849,
+    "fpr_test": 0.09970751070719734,
+    "trung_vi_z_benign": 0.0007628164008415282,
+    "trung_vi_z_attack": 75.30624252540613,
+    "khoang_cach_trung_vi": 4.330303669194965,
+    "attack_p5_tru_nguong": -0.7299319735085351,
+    "attack_p10_tru_nguong": -0.18029640488957321,
+    "benign_p95_tru_nguong": 0.7018932624477531
+   }
+  },
+  "C2 · + Gate, L_rec (loss thuần)": {
+   "tep": "ab_C2_Gate",
+   "tung_split": [
+    {
+     "split": 1,
+     "auroc_test": 0.9641977279644588,
+     "ovl_test": 0.1914028969828453,
+     "recall_tai_fpr10": 0.9097564657341249,
+     "fpr_test": 0.10521780006267628,
+     "trung_vi_z_benign": -0.006818179490964376,
+     "trung_vi_z_attack": 71.856792822773,
+     "khoang_cach_trung_vi": 4.295290778661596,
+     "attack_p5_tru_nguong": -0.5100585848666658,
+     "attack_p10_tru_nguong": 0.1336421683923219,
+     "benign_p95_tru_nguong": 0.9140505852012777
+    },
+    {
+     "split": 2,
+     "auroc_test": 0.9522715017356866,
+     "ovl_test": 0.22458748268931458,
+     "recall_tai_fpr10": 0.8681321448355743,
+     "fpr_test": 0.09973362582262614,
+     "trung_vi_z_benign": -0.005523037263240667,
+     "trung_vi_z_attack": 100.45814544358183,
+     "khoang_cach_trung_vi": 4.625154192052918,
+     "attack_p5_tru_nguong": -0.8637932660149027,
+     "attack_p10_tru_nguong": -0.33553166921345157,
+     "benign_p95_tru_nguong": 0.7172448367226387
+    },
+    {
+     "split": 3,
+     "auroc_test": 0.9624992952897354,
+     "ovl_test": 0.2075888721366354,
+     "recall_tai_fpr10": 0.8908441852280155,
+     "fpr_test": 0.10224067690379192,
+     "trung_vi_z_benign": -0.0038323133412113035,
+     "trung_vi_z_attack": 78.40578951721108,
+     "khoang_cach_trung_vi": 4.378396265628187,
+     "attack_p5_tru_nguong": -0.6093372454199965,
+     "attack_p10_tru_nguong": -0.1131105223592399,
+     "benign_p95_tru_nguong": 0.8283160471754063
+    }
+   ],
+   "trung_binh": {
+    "auroc_test": 0.9596561749966269,
+    "ovl_test": 0.20785975060293174,
+    "recall_tai_fpr10": 0.8895775985992382,
+    "fpr_test": 0.10239736759636477,
+    "trung_vi_z_benign": -0.005391176698472115,
+    "trung_vi_z_attack": 83.5735759278553,
+    "khoang_cach_trung_vi": 4.4329470787808996,
+    "attack_p5_tru_nguong": -0.6610630321005216,
+    "attack_p10_tru_nguong": -0.10500000772678986,
+    "benign_p95_tru_nguong": 0.8198704896997743
+   }
+  },
+  "C3 · + Gate, L_rec + L_con + L_sparse (loss kết hợp)": {
+   "tep": "ab_C3_L_con",
+   "tung_split": [
+    {
+     "split": 1,
+     "auroc_test": 0.9792204491004075,
+     "ovl_test": 0.14610481184512486,
+     "recall_tai_fpr10": 0.9564254805273221,
+     "fpr_test": 0.10130053274835475,
+     "trung_vi_z_benign": -0.006883193019654513,
+     "trung_vi_z_attack": 60.381741037518765,
+     "khoang_cach_trung_vi": 4.123972022794421,
+     "attack_p5_tru_nguong": 0.06843252969788627,
+     "attack_p10_tru_nguong": 0.4830124937912159,
+     "benign_p95_tru_nguong": 0.6342037421397435
+    },
+    {
+     "split": 2,
+     "auroc_test": 0.9801122664310871,
+     "ovl_test": 0.1520980418521189,
+     "recall_tai_fpr10": 0.9483053834919676,
+     "fpr_test": 0.09918520839862112,
+     "trung_vi_z_benign": 0.0011199526445322913,
+     "trung_vi_z_attack": 57.65146047632298,
+     "khoang_cach_trung_vi": 4.0704931509851265,
+     "attack_p5_tru_nguong": -0.016487974706421937,
+     "attack_p10_tru_nguong": 0.3817047048443667,
+     "benign_p95_tru_nguong": 0.5849142803492291
+    },
+    {
+     "split": 3,
+     "auroc_test": 0.9766510965614724,
+     "ovl_test": 0.1624566917230955,
+     "recall_tai_fpr10": 0.9430086982754287,
+     "fpr_test": 0.10404261986837982,
+     "trung_vi_z_benign": 0.012194986393566705,
+     "trung_vi_z_attack": 54.86706601248575,
+     "khoang_cach_trung_vi": 4.010853823976651,
+     "attack_p5_tru_nguong": -0.06348429331278616,
+     "attack_p10_tru_nguong": 0.3318228431645054,
+     "benign_p95_tru_nguong": 0.6262463261361393
+    }
+   ],
+   "trung_binh": {
+    "auroc_test": 0.9786612706976556,
+    "ovl_test": 0.15355318180677976,
+    "recall_tai_fpr10": 0.949246520764906,
+    "fpr_test": 0.10150945367178522,
+    "trung_vi_z_benign": 0.0021439153394814943,
+    "trung_vi_z_attack": 57.63342250877583,
+    "khoang_cach_trung_vi": 4.068439665918733,
+    "attack_p5_tru_nguong": -0.003846579440440608,
+    "attack_p10_tru_nguong": 0.3988466806000293,
+    "benign_p95_tru_nguong": 0.615121449541704
+   }
+  }
+ },
+ "so_sanh_C2_C3": {
+  "ovl_test": {
+   "C2": 0.20785975060293174,
+   "C3": 0.15355318180677976,
+   "chenh": -0.05430656879615201,
+   "so_split_C3_tot_hon": 3,
+   "p_ttest": 0.02690094318336126
+  },
+  "auroc_test": {
+   "C2": 0.9596561749966269,
+   "C3": 0.9786612706976556,
+   "chenh": 0.019005095701028707,
+   "so_split_C3_tot_hon": 3,
+   "p_ttest": 0.05016613885980203
+  },
+  "recall_tai_fpr10": {
+   "C2": 0.8895775985992382,
+   "C3": 0.949246520764906,
+   "chenh": 0.05966892216566788,
+   "so_split_C3_tot_hon": 3,
+   "p_ttest": 0.028923060942247492
+  },
+  "khoang_cach_trung_vi": {
+   "C2": 4.4329470787808996,
+   "C3": 4.068439665918733,
+   "chenh": -0.36450741286216753,
+   "so_split_C3_tot_hon": 0,
+   "p_ttest": 0.08112543035907065
+  },
+  "attack_p5_tru_nguong": {
+   "C2": -0.6610630321005216,
+   "C3": -0.003846579440440608,
+   "chenh": 0.657216452660081,
+   "so_split_C3_tot_hon": 3,
+   "p_ttest": 0.020473147667093634
+  },
+  "attack_p10_tru_nguong": {
+   "C2": -0.10500000772678986,
+   "C3": 0.3988466806000293,
+   "chenh": 0.5038466883268192,
+   "so_split_C3_tot_hon": 3,
+   "p_ttest": 0.04465990098483824
+  },
+  "benign_p95_tru_nguong": {
+   "C2": 0.8198704896997743,
+   "C3": 0.615121449541704,
+   "chenh": -0.20474904015807027,
+   "so_split_C3_tot_hon": 3,
+   "p_ttest": 0.04067605825238472
+  }
+ },
+ "theo_nhom": {
+  "C2 · + Gate, L_rec (loss thuần)": {
+   "Normal, URL sạch": {
+    "n": 6373,
+    "trung_vi_z": 0.08914632321845445,
+    "ti_le_vuot_nguong": 0.17291699356660914
+   },
+   "Normal, URL có payload": {
+    "n": 6391,
+    "trung_vi_z": -0.08336244240875676,
+    "ti_le_vuot_nguong": 0.037709278673134096
+   },
+   "Attack": {
+    "n": 39748,
+    "trung_vi_z": 71.856792822773,
+    "ti_le_vuot_nguong": 0.9097564657341249
+   }
+  },
+  "C3 · + Gate, L_rec + L_con + L_sparse (loss kết hợp)": {
+   "Normal, URL sạch": {
+    "n": 6373,
+    "trung_vi_z": 0.19694158345304433,
+    "ti_le_vuot_nguong": 0.1650713949474345
+   },
+   "Normal, URL có payload": {
+    "n": 6391,
+    "trung_vi_z": -0.12846731265650949,
+    "ti_le_vuot_nguong": 0.037709278673134096
+   },
+   "Attack": {
+    "n": 39748,
+    "trung_vi_z": 60.381741037518765,
+    "ti_le_vuot_nguong": 0.9564254805273221
+   }
+  }
+ }
+}

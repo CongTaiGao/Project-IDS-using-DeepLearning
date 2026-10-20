@@ -1,0 +1,178 @@
+{
+ "muc_dich": "Bước 1 trước khi dùng Deep SVDD làm đối chứng: tái lập trên MNIST bằng code chính thức, không sửa code",
+ "code": "https://github.com/lukasruff/Deep-SVDD-PyTorch commit 1901612 (19/06/2019), MIT",
+ "paper": "Ruff et al., Deep One-Class Classification, ICML 2018 (PMLR 80), Bảng 1 và mục 4.1",
+ "moi_truong": "torch 2.13.0+cpu, torchvision 0.28.0+cpu, CPU (tác giả: torch 0.4.1, torchvision 0.2.1)",
+ "ngay_chay": "2026-10-20",
+ "lenh_mau": "python main.py mnist mnist_LeNet <log> <data> --device cpu --seed 1 --objective one-class --lr 0.0001 --n_epochs 250 --lr_milestone 150 --batch_size 200 --weight_decay 0.5e-6 --pretrain True --ae_lr 0.0001 --ae_n_epochs 350 --ae_lr_milestone 250 --ae_batch_size 200 --ae_weight_decay 0.5e-3 --normal_class <k>",
+ "luot": [
+  {
+   "thu_muc": "lop0",
+   "cau_hinh": {
+    "normal_class": 0,
+    "seed": 1,
+    "objective": "one-class",
+    "lr": 0.0001,
+    "n_epochs": 250,
+    "lr_milestone": [
+     150
+    ],
+    "batch_size": 200,
+    "weight_decay": 5e-07,
+    "ae_lr": 0.0001,
+    "ae_n_epochs": 350,
+    "ae_lr_milestone": [
+     250
+    ],
+    "ae_batch_size": 200,
+    "ae_weight_decay": 0.0005,
+    "device": "cpu"
+   },
+   "auc_dcae_pretrain": 98.79,
+   "auc_deep_svdd": 97.25,
+   "paper_deep_svdd": "98.0 ± 0.7",
+   "paper_dcae": "97.6 ± 0.7",
+   "trong_khoang_2std": true
+  },
+  {
+   "thu_muc": "lop2",
+   "cau_hinh": {
+    "normal_class": 2,
+    "seed": 1,
+    "objective": "one-class",
+    "lr": 0.0001,
+    "n_epochs": 250,
+    "lr_milestone": [
+     150
+    ],
+    "batch_size": 200,
+    "weight_decay": 5e-07,
+    "ae_lr": 0.0001,
+    "ae_n_epochs": 350,
+    "ae_lr_milestone": [
+     250
+    ],
+    "ae_batch_size": 200,
+    "ae_weight_decay": 0.0005,
+    "device": "cpu"
+   },
+   "auc_dcae_pretrain": 89.65,
+   "auc_deep_svdd": 87.72,
+   "paper_deep_svdd": "91.7 ± 0.8",
+   "paper_dcae": "85.4 ± 2.4",
+   "trong_khoang_2std": false
+  },
+  {
+   "thu_muc": "lop6",
+   "cau_hinh": {
+    "normal_class": 6,
+    "seed": 1,
+    "objective": "one-class",
+    "lr": 0.0001,
+    "n_epochs": 250,
+    "lr_milestone": [
+     150
+    ],
+    "batch_size": 200,
+    "weight_decay": 5e-07,
+    "ae_lr": 0.0001,
+    "ae_n_epochs": 350,
+    "ae_lr_milestone": [
+     250
+    ],
+    "ae_batch_size": 200,
+    "ae_weight_decay": 0.0005,
+    "device": "cpu"
+   },
+   "auc_dcae_pretrain": 96.95,
+   "auc_deep_svdd": 98.6,
+   "paper_deep_svdd": "98.3 ± 0.5",
+   "paper_dcae": "94.6 ± 0.5",
+   "trong_khoang_2std": true
+  },
+  {
+   "thu_muc": "lop2_seed2",
+   "cau_hinh": {
+    "normal_class": 2,
+    "seed": 2,
+    "objective": "one-class",
+    "lr": 0.0001,
+    "n_epochs": 250,
+    "lr_milestone": [
+     150
+    ],
+    "batch_size": 200,
+    "weight_decay": 5e-07,
+    "ae_lr": 0.0001,
+    "ae_n_epochs": 350,
+    "ae_lr_milestone": [
+     250
+    ],
+    "ae_batch_size": 200,
+    "ae_weight_decay": 0.0005,
+    "device": "cpu"
+   },
+   "auc_dcae_pretrain": 89.07,
+   "auc_deep_svdd": 91.85,
+   "paper_deep_svdd": "91.7 ± 0.8",
+   "paper_dcae": "85.4 ± 2.4",
+   "trong_khoang_2std": true
+  },
+  {
+   "thu_muc": "lop2_seed3",
+   "cau_hinh": {
+    "normal_class": 2,
+    "seed": 3,
+    "objective": "one-class",
+    "lr": 0.0001,
+    "n_epochs": 250,
+    "lr_milestone": [
+     150
+    ],
+    "batch_size": 200,
+    "weight_decay": 5e-07,
+    "ae_lr": 0.0001,
+    "ae_n_epochs": 350,
+    "ae_lr_milestone": [
+     250
+    ],
+    "ae_batch_size": 200,
+    "ae_weight_decay": 0.0005,
+    "device": "cpu"
+   },
+   "auc_dcae_pretrain": 92.97,
+   "auc_deep_svdd": 89.78,
+   "paper_deep_svdd": "91.7 ± 0.8",
+   "paper_dcae": "85.4 ± 2.4",
+   "trong_khoang_2std": false
+  },
+  {
+   "thu_muc": "lop2_seed1_aewd_nho",
+   "cau_hinh": {
+    "normal_class": 2,
+    "seed": 1,
+    "objective": "one-class",
+    "lr": 0.0001,
+    "n_epochs": 250,
+    "lr_milestone": [
+     150
+    ],
+    "batch_size": 200,
+    "weight_decay": 5e-07,
+    "ae_lr": 0.0001,
+    "ae_n_epochs": 350,
+    "ae_lr_milestone": [
+     250
+    ],
+    "ae_batch_size": 200,
+    "ae_weight_decay": 5e-07,
+    "device": "cpu"
+   },
+   "auc_dcae_pretrain": 89.6,
+   "auc_deep_svdd": 88.18,
+   "paper_deep_svdd": "91.7 ± 0.8",
+   "paper_dcae": "85.4 ± 2.4",
+   "trong_khoang_2std": false
+  }
+ ]
+}
