@@ -31,6 +31,7 @@ Ghi ra (cạnh file này): ket_qua/phan_tich_fp_fn.json, ket_qua/mau_fp_fn_split
 import json
 import os
 import re
+import sys
 from urllib.parse import unquote_plus
 
 import numpy as np
@@ -59,6 +60,11 @@ def tim_goc():
 
 ROOT = tim_goc()
 DIEM_THO = os.path.join(ROOT, "docs", "logs", "week8", "results", "sv1_results_test_F1_v0.2.1")
+# 21/10: cho phép chỉ định lượt chạy khác qua tham số dòng lệnh; file kết quả khi đó có thêm hậu tố tên lượt.
+HAU_TO = ""
+if len(sys.argv) > 1:
+    DIEM_THO = os.path.abspath(sys.argv[1])
+    HAU_TO = "_" + os.path.basename(os.path.normpath(DIEM_THO))
 MO_HINH = ["MSLG-CAE", "LSTM-AE", "CNN-AE", "Isolation Forest", "One-Class SVM", "LOF"]
 NHAN = ["000 - Normal", "272 - Protocol Manipulation", "242 - Code Injection", "88 - OS Command Injection",
         "126 - Path Traversal", "66 - SQL Injection", "16 - Dictionary-based Password Attack",
@@ -241,14 +247,14 @@ if __name__ == "__main__":
         "loai_tan_cong": ["; ".join(NHAN[j] for j in np.flatnonzero(ym[i, 1:]) + 1) for i in ids],
         "request": [van_ban[i] for i in ids],
     }).sort_values(["ket_qua", "diem"], ascending=[True, False]).to_csv(
-        os.path.join(KET_QUA, "mau_fp_fn_split1.csv"), index=False, encoding="utf-8-sig")
+        os.path.join(KET_QUA, f"mau_fp_fn_split1{HAU_TO}.csv"), index=False, encoding="utf-8-sig")
 
     rng = np.random.default_rng(0)
     ket["vi_du"] = {ten: [unquote_plus(van_ban[i])[:150] for i in rng.choice(np.flatnonzero(k), 5, replace=False)]
                     for ten, k in (("Normal, URL có payload", (y == 0) & co_payload),
                                    ("Normal, URL sạch", (y == 0) & ~co_payload),
                                    ("Attack, URL không có payload", (y == 1) & ~co_payload))}
-    with open(os.path.join(KET_QUA, "phan_tich_fp_fn.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(KET_QUA, f"phan_tich_fp_fn{HAU_TO}.json"), "w", encoding="utf-8") as f:
         json.dump(ket, f, ensure_ascii=False, indent=1)
 
     # ---------------------------------------------------------------- in tóm tắt

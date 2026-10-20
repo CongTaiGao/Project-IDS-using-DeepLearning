@@ -1,0 +1,164 @@
+{
+ "cau_hinh": {
+  "split_seed": 986923,
+  "n_train": 10000,
+  "n_eval": 4000,
+  "epochs": 6,
+  "mo_hinh": [
+   "Deep SVDD",
+   "MemAE"
+  ],
+  "threads": 0
+ },
+ "thiet_bi": "cpu",
+ "torch": "2.13.0+cpu",
+ "n": {
+  "train": 10000,
+  "val": 4000,
+  "test": 4000
+ },
+ "mo_hinh": {
+  "Deep SVDD": {
+   "auroc_val": 0.7140741887588612,
+   "auroc_test": 0.709546971747911,
+   "recall_test_fpr10": 0.39365918097754293,
+   "fpr_test": 0.09773662551440329,
+   "epoch_chon": 6,
+   "so_tham_so": 951008,
+   "thoi_gian_s": 1193.0,
+   "lich_su": [
+    {
+     "Giai đoạn": "Pretrain AE",
+     "Epoch": 1,
+     "Train loss": 3.227213,
+     "Val loss benign": 2.94905,
+     "Seconds": 114.563392
+    },
+    {
+     "Giai đoạn": "Pretrain AE",
+     "Epoch": 2,
+     "Train loss": 2.630473,
+     "Val loss benign": 2.480104,
+     "Seconds": 139.026225
+    },
+    {
+     "Giai đoạn": "Pretrain AE",
+     "Epoch": 3,
+     "Train loss": 2.31287,
+     "Val loss benign": 2.125705,
+     "Seconds": 138.141923
+    },
+    {
+     "Giai đoạn": "Pretrain AE",
+     "Epoch": 4,
+     "Train loss": 1.962501,
+     "Val loss benign": 1.803962,
+     "Seconds": 129.90393
+    },
+    {
+     "Giai đoạn": "Pretrain AE",
+     "Epoch": 5,
+     "Train loss": 1.764795,
+     "Val loss benign": 1.773806,
+     "Seconds": 116.741381
+    },
+    {
+     "Giai đoạn": "Pretrain AE",
+     "Epoch": 6,
+     "Train loss": 1.735036,
+     "Val loss benign": 1.748251,
+     "Seconds": 110.700102
+    },
+    {
+     "Giai đoạn": "Deep SVDD",
+     "Epoch": 1,
+     "Train loss": 7.190317,
+     "Val loss benign": 1.256029,
+     "Seconds": 68.152734
+    },
+    {
+     "Giai đoạn": "Deep SVDD",
+     "Epoch": 2,
+     "Train loss": 0.469061,
+     "Val loss benign": 0.43811,
+     "Seconds": 68.838257
+    },
+    {
+     "Giai đoạn": "Deep SVDD",
+     "Epoch": 3,
+     "Train loss": 0.251921,
+     "Val loss benign": 0.195808,
+     "Seconds": 63.0003
+    },
+    {
+     "Giai đoạn": "Deep SVDD",
+     "Epoch": 4,
+     "Train loss": 0.172461,
+     "Val loss benign": 0.154343,
+     "Seconds": 66.885064
+    },
+    {
+     "Giai đoạn": "Deep SVDD",
+     "Epoch": 5,
+     "Train loss": 0.130448,
+     "Val loss benign": 0.124549,
+     "Seconds": 69.770065
+    },
+    {
+     "Giai đoạn": "Deep SVDD",
+     "Epoch": 6,
+     "Train loss": 0.124366,
+     "Val loss benign": 0.120858,
+     "Seconds": 65.900705
+    }
+   ]
+  },
+  "MemAE": {
+   "auroc_val": 0.6555517302142995,
+   "auroc_test": 0.6669107873835967,
+   "recall_test_fpr10": 0.2797225891677675,
+   "fpr_test": 0.11316872427983539,
+   "epoch_chon": 6,
+   "so_tham_so": 994476,
+   "thoi_gian_s": 1462.3,
+   "lich_su": [
+    {
+     "Epoch": 1,
+     "Train loss": 3.990731,
+     "Val loss benign": 3.960207,
+     "Seconds": 206.770808
+    },
+    {
+     "Epoch": 2,
+     "Train loss": 3.874369,
+     "Val loss benign": 3.705817,
+     "Seconds": 189.115398
+    },
+    {
+     "Epoch": 3,
+     "Train loss": 3.58305,
+     "Val loss benign": 3.502133,
+     "Seconds": 184.12939
+    },
+    {
+     "Epoch": 4,
+     "Train loss": 3.479336,
+     "Val loss benign": 3.457178,
+     "Seconds": 193.93968
+    },
+    {
+     "Epoch": 5,
+     "Train loss": 3.435234,
+     "Val loss benign": 3.390942,
+     "Seconds": 334.86714
+    },
+    {
+     "Epoch": 6,
+     "Train loss": 3.341408,
+     "Val loss benign": 3.275165,
+     "Seconds": 275.20114
+    }
+   ]
+  }
+ }
+}

@@ -15,6 +15,18 @@
 
 Cách chạy: cần checkout nhánh `main` đã có `datasets/processed/` — chép thư mục này vào `src/snapshots/week12/sv2/` của checkout đó, hoặc đặt biến môi trường `IDS_ROOT`.
 
+### Cập nhật 20/10: mô hình đối chứng (SOTA) và chạy lại FP/FN trên lượt GK_01, GK_02
+
+| File | Nội dung |
+| :--- | :--- |
+| `sv2_sota_mo_hinh.py` | Deep SVDD (Ruff 2018) và MemAE (Gong 2019) chuyển sang chuỗi ký tự, khung CNN-AE của nhóm. Hàm `chay_sota(...)` trả điểm thô cùng định dạng các mô hình khác để chèn vào vòng lặp 5 split của notebook. Bộ nhớ MemAE chép nguyên văn code chính thức (MIT). Mọi điểm khác paper ghi trong `KHAC_VOI_PAPER` |
+| `sv2_sota_chay_thu.py` | Chạy thử hai mô hình trên SR-BH với tiền xử lý đọc thẳng từ `src/notebook.ipynb` (quy mô rút gọn, chỉ để kiểm tra code) |
+| `ket_qua/sota_chay_thu.json` | Kết quả lượt chạy thử |
+| `ket_qua/phan_tich_fp_fn_results_w11_GK_02.json`, `ket_qua/mau_fp_fn_split1_results_w11_GK_02.csv` | Phân tích FP/FN trên lượt **GK_02** (bảng RQ1 chính thức, trần 30): `python src/snapshots/week12/sv2/sv2_phan_tich_fp_fn.py docs/logs/week11/results/sv1_results/results_w11_GK_02` |
+| `ket_qua/phan_tich_fp_fn_results_w11_GK_01.json`, `ket_qua/mau_fp_fn_split1_results_w11_GK_01.csv` | Cùng phân tích trên lượt GK_01 (MSLG-CAE trần 50), để đối chiếu |
+
+Chi tiết và số liệu: `docs/logs/week12/sv2.md` mục 5 và 6 (nhánh `main`).
+
 ---
 
 ## Phát hiện chính: lớp "Normal" của SR-BH 2020 chứa rất nhiều payload tấn công
