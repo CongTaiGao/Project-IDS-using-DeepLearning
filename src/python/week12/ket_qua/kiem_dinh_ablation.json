@@ -1,0 +1,130 @@
+{
+ "nguon": "docs/logs/week11/results/sv1_results/results_w11_GK_01",
+ "cap": {
+  "CNN-AE: thêm Gate và hai mất mát": {
+   "truoc": "CNN-AE",
+   "sau": "CNN-AE + Gate + L_con + L_sparse",
+   "n": 3,
+   "Precision": {
+    "chenh": 0.0023916527271126884,
+    "so_split_tang": 3,
+    "p_ttest": 0.08943627232181187
+   },
+   "Recall": {
+    "chenh": 0.05682245774487501,
+    "so_split_tang": 3,
+    "p_ttest": 0.005997437568300209
+   },
+   "F1": {
+    "chenh": 0.03141034040399382,
+    "so_split_tang": 3,
+    "p_ttest": 0.003813070330930657
+   },
+   "AUROC": {
+    "chenh": 0.019645391980756582,
+    "so_split_tang": 3,
+    "p_ttest": 0.010284482260039638
+   }
+  },
+  "MS-CAE: thêm Gate (H1)": {
+   "truoc": "MS-CAE",
+   "sau": "MSLG-CAE",
+   "n": 3,
+   "Precision": {
+    "chenh": -0.0006656682292181341,
+    "so_split_tang": 0,
+    "p_ttest": 0.08527552783999175
+   },
+   "Recall": {
+    "chenh": 0.005412506782206727,
+    "so_split_tang": 2,
+    "p_ttest": 0.34840377200295014
+   },
+   "F1": {
+    "chenh": 0.002639295901205263,
+    "so_split_tang": 2,
+    "p_ttest": 0.39042880288832266
+   },
+   "AUROC": {
+    "chenh": 0.0016670078038060199,
+    "so_split_tang": 2,
+    "p_ttest": 0.6148074653884386
+   }
+  },
+  "Có Gate: thêm L_con và L_sparse (H2)": {
+   "truoc": "MSLG-CAE",
+   "sau": "MSLG-CAE + L_con + L_sparse",
+   "n": 3,
+   "Precision": {
+    "chenh": 0.002444090496014869,
+    "so_split_tang": 3,
+    "p_ttest": 0.05271920514376743
+   },
+   "Recall": {
+    "chenh": 0.0597443542430505,
+    "so_split_tang": 3,
+    "p_ttest": 0.02876928432019744
+   },
+   "F1": {
+    "chenh": 0.03260585824609737,
+    "so_split_tang": 3,
+    "p_ttest": 0.030120563161807407
+   },
+   "AUROC": {
+    "chenh": 0.01900509570102878,
+    "so_split_tang": 3,
+    "p_ttest": 0.05016613885980211
+   }
+  },
+  "Đầy đủ: thêm trọng số thích nghi": {
+   "truoc": "MSLG-CAE + L_con + L_sparse",
+   "sau": "MSLG_CAE + L_con + Adaptive",
+   "n": 3,
+   "Precision": {
+    "chenh": -0.0005176494810952651,
+    "so_split_tang": 1,
+    "p_ttest": 0.2543735344150094
+   },
+   "Recall": {
+    "chenh": -0.03243813796879206,
+    "so_split_tang": 0,
+    "p_ttest": 0.005705563616082793
+   },
+   "F1": {
+    "chenh": -0.017044838527541867,
+    "so_split_tang": 0,
+    "p_ttest": 0.005719183586795722
+   },
+   "AUROC": {
+    "chenh": -0.013464916368743918,
+    "so_split_tang": 0,
+    "p_ttest": 0.0012865730407537505
+   }
+  },
+  "Đầy đủ: tinh chỉnh và đổi điểm": {
+   "truoc": "MSLG-CAE + L_con + L_sparse",
+   "sau": "MSLG-CAE + fine-tune",
+   "n": 3,
+   "Precision": {
+    "chenh": 0.0005026959072776579,
+    "so_split_tang": 3,
+    "p_ttest": 0.19715013882767135
+   },
+   "Recall": {
+    "chenh": 0.019263483006210908,
+    "so_split_tang": 3,
+    "p_ttest": 0.07500965909669907
+   },
+   "F1": {
+    "chenh": 0.0099680020516546,
+    "so_split_tang": 3,
+    "p_ttest": 0.07266603686057559
+   },
+   "AUROC": {
+    "chenh": 0.004812640008125868,
+    "so_split_tang": 3,
+    "p_ttest": 0.03546030769749853
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "muc_dich": "Bước 1 trước khi dùng NeuTraL AD làm đối chứng: tái lập trên dữ liệu của paper bằng code chính thức",
+ "code": "https://github.com/boschresearch/NeuTraL-AD nhánh NTL_light commit 6aa0510 (AGPL-3.0); dữ liệu chuỗi thời gian khôi phục từ commit f91ace9 của cùng repo (commit 'light version' đã xoá thư mục DATA)",
+ "paper": "Qiu et al., Neural Transformation Learning for Deep Anomaly Detection Beyond Images, ICML 2021 (PMLR 139), Bảng 1 (AUC trung bình one-vs-rest)",
+ "moi_truong": "torch 2.13.0+cpu, CPU; chạy qua lớp bọc gán np.int = int (NumPy >= 1.24 bỏ alias này; NumPy ghi rõ thay bằng int không đổi hành vi); không sửa mã nguồn",
+ "cau_hinh": "config_files/config_<bộ>.yml nguyên bản, chỉ đổi device: cuda -> cpu; num_repeat = 1 như file cấu hình (seed 41)",
+ "ngay_chay": "2026-10-22",
+ "bo_du_lieu": {
+  "RS": {
+   "auc_tung_lop": [
+    71.41,
+    81.43,
+    99.43,
+    99.41
+   ],
+   "auc_trung_binh": 87.92,
+   "paper": "86.5 ± 0.6",
+   "trong_khoang_2std": false,
+   "lech_so_voi_paper": 1.42
+  },
+  "NATOPS": {
+   "auc_tung_lop": [
+    93.27,
+    86.22,
+    91.02,
+    100.0,
+    99.98,
+    99.98
+   ],
+   "auc_trung_binh": 95.08,
+   "paper": "94.5 ± 0.8",
+   "trong_khoang_2std": true,
+   "lech_so_voi_paper": 0.58
+  }
+ },
+ "ghi_chu": "Epilepsy không chạy hết: chuỗi dài 206, khoảng 7 giờ trên CPU cho 4 lớp × 100 epoch"
+}

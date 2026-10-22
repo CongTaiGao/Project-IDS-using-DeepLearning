@@ -31,9 +31,10 @@ Hai lượt chạy của SV1 dùng trong log:
 ### 3. [RQ3: mật độ anomaly score, loss thuần với loss kết hợp](#kde)
 ### 4. [Recall ở nhiều mức báo động giả](#nhieufpr)
 ### 5. [Phân tích mẫu đoán sai trên lượt GK_02](#fpfn)
-### 6. [So sánh SOTA: khảo sát, tái lập Deep SVDD, code Deep SVDD và MemAE](#sota)
-### 7. [Đính chính](#dinhchinh)
-### 8. [Việc tuần tới](#tuantoi)
+### 6. [So sánh với các phương pháp đối chứng: Deep SVDD, MemAE, NeuTraL AD](#sota)
+### 7. [Bổ sung báo cáo giữa kỳ](#baocao)
+### 8. [Đính chính](#dinhchinh)
+### 9. [Việc tuần tới](#tuantoi)
 
 ---
 
@@ -47,7 +48,8 @@ Hai lượt chạy của SV1 dùng trong log:
 | RQ3 (kế hoạch) | Loss kết hợp làm hai lớp **chồng lấn ít hơn**: OVL 0,208 → 0,154 (3/3 split, p = 0,027). Lợi ích nằm ở các mẫu sát ngưỡng |
 | Nhiều mức FPR | Thứ hạng đổi theo mức FPR: ở FPR 1% MSLG-CAE vượt Isolation Forest rõ (0,774 so với 0,736), ở 5% thì thua |
 | Mẫu đoán sai | MSLG-CAE vẫn tốt nhất ở Path Traversal; vấn đề nhãn Normal-có-payload vẫn nguyên |
-| SOTA | Không bài phát hiện tấn công Web nào công bố code; chọn **Deep SVDD** và **MemAE** (có code chính thức). Tái lập Deep SVDD trên MNIST đạt ở 2/3 lớp. Code chuyển sang chuỗi ký tự đã chạy được trên SR-BH (nhánh `test`) |
+| Đối chứng | Không bài phát hiện tấn công Web nào công bố code; chọn **Deep SVDD**, **MemAE** và **NeuTraL AD** (có code chính thức). Tái lập: Deep SVDD đạt ở 2/3 lớp MNIST; NeuTraL AD đạt (NATOPS 95,08 so với 94,5; Racket Sports 87,92 so với 86,5). Code cho chuỗi ký tự cả ba đã chạy được trên SR-BH (nhánh `test`) |
+| Báo cáo giữa kỳ | Bổ sung 4.4 (kiểm định, mức báo nhầm, loại tấn công, nhãn lớp thường, chi phí) và 4.5 (RQ3) vào bản `Baocao_SV2_bo_sung.docx` |
 
 ---
 
@@ -194,7 +196,9 @@ MSLG-CAE mỗi split trung bình **1.279 ± 32 FP** và **2.053 ± 361 FN** trê
 - MSLG-CAE và LSTM-AE **bù nhau**: mỗi split, LSTM-AE bắt được 1.362 trong 2.053 mẫu MSLG-CAE bỏ sót; ngược lại MSLG-CAE bắt được 980 mẫu LSTM-AE bỏ sót. Kết hợp hai mô hình là hướng có cơ sở cho Chương 5.
 
 <a id="sota"></a>
-### 6. So sánh SOTA: khảo sát, tái lập Deep SVDD, code Deep SVDD và MemAE
+### 6. So sánh với các phương pháp đối chứng: Deep SVDD, MemAE, NeuTraL AD
+
+*Ghi chú tên gọi:* Deep SVDD (2018), MemAE (2019) và NeuTraL AD (2021) không phải SOTA của năm 2026. Trong báo cáo gọi là *các phương pháp phát hiện bất thường một lớp tiêu biểu, có mã nguồn chính thức và đã kiểm tra tái lập*. Thiết lập của đề tài là học một lớp (chỉ từ mẫu thường), không gọi là "không giám sát" theo nghĩa đầy đủ.
 
 #### 6.1. Khảo sát: không tái lập được SOTA riêng của mảng tấn công Web
 
@@ -272,8 +276,54 @@ Train 10.000 mẫu benign, Validation và Test mỗi tập 4.000 mẫu (phân t�
 
 ---
 
+#### 6.4. NeuTraL AD (ICML 2021): phương pháp gần đây hơn
+
+Nhóm quyết định thêm NeuTraL AD (Qiu và cộng sự, ICML 2021) để bảng đối chứng không chỉ gồm các phương pháp 2018–2019. Lý do chọn: có code chính thức (`boschresearch/NeuTraL-AD`, AGPL-3.0), có sẵn mạng cho **dữ liệu chuỗi** (`SeqNets.py`), và paper có thí nghiệm trên KDDCUP (an ninh mạng).
+
+**Bước 1: tái lập bằng code gốc trên dữ liệu chuỗi thời gian của paper.** Dữ liệu NATOPS và Racket Sports không còn ở nhánh mặc định (commit "light version" đã xoá thư mục `DATA`) nên được khôi phục từ commit `f91ace9` của cùng repo. Không sửa mã nguồn: cấu hình giữ nguyên, chỉ đổi `device` sang `cpu`; chạy qua lớp bọc gán `np.int = int` vì NumPy mới đã bỏ alias này. Kết quả: [tai_lap_neutral_ad.json](../../../src/python/week12/ket_qua/tai_lap_neutral_ad.json)
+
+| Bộ dữ liệu (one-vs-rest) | AUC từng lớp | Trung bình | Paper (Bảng 1) | Nhận xét |
+|---|---|:---:|:---:|---|
+| NATOPS (6 lớp) | 93,27 · 86,22 · 91,02 · 100,0 · 99,98 · 99,98 | **95,08** | 94,5 ± 0,8 | ✅ trong khoảng ±2·std |
+| Racket Sports (4 lớp) | 71,41 · 81,43 · 99,43 · 99,41 | **87,92** | 86,5 ± 0,6 | Cao hơn paper 1,4 điểm, ngoài ±2·std về phía tốt hơn |
+
+Mỗi bộ chạy 1 lần (seed 41, đúng `num_repeat: 1` trong file cấu hình của tác giả), paper báo độ lệch qua nhiều lần chạy. Epilepsy không chạy hết vì chuỗi dài 206 cần khoảng 7 giờ trên CPU. **Kết luận: tái lập đạt**; cả hai bộ cho kết quả bằng hoặc cao hơn paper.
+
+**Bước 2: chuyển sang chuỗi ký tự** — `src/snapshots/week12/sv2/sv2_neutral_ad.py` (nhánh `test`), gọi qua `chay_sota("NeuTraL AD", ...)`.
+- Mạng (`SeqEncoder`, `SeqTransformNet`, `SeqNeutralAD`) và hàm mất mát `DCL` **chép nguyên văn** (đối chiếu: 122 + 23 + 24 dòng trùng khớp). Để riêng một file vì giấy phép AGPL-3.0, không trộn với phần MemAE (MIT).
+- **Đầu vào: one-hot** của chuỗi 216 ký tự, tức một chuỗi nhiều kênh (số kênh = cỡ bộ ký tự). NeuTraL AD biến đổi trực tiếp đầu vào; nếu dùng embedding học được thì mạng có thể tìm lời giải suy biến.
+- **Siêu tham số:** lấy nguyên cấu hình paper dùng cho Epilepsy, bộ có độ dài chuỗi gần nhất (206 so với 216): 8 lớp encoder, latent 128, 11 phép biến đổi `residual`, nhiệt độ 0,2, lr 1e-3, l2 1e-5. Không dò siêu tham số trên dữ liệu của đề tài.
+- Huấn luyện theo quy trình chốt (trần 30 epoch, patience 10, checkpoint theo DCL trung bình trên benign Validation). Điểm bất thường = DCL của từng mẫu, đúng code gốc.
+- Code gốc tạo 12 encoder nhưng chỉ dùng `enc[0]`; số tham số thực dùng khoảng 5,5 triệu (tổng tạo ra khoảng 57,8 triệu). Trên GPU vẫn vừa bộ nhớ.
+
+**Chạy thử trên SR-BH** (CPU, chỉ kiểm tra code): Train 3.000, Validation và Test mỗi tập 2.000, 4 epoch → loss benign Validation 1,000 → 0,861; AUROC Test 0,642, Recall 0,329. Một lượt khác (vô tình để trần 30, dừng ở epoch 10) cho loss benign 0,613 và vẫn giảm đều. Mô hình học thật; AUROC thấp vì quá ít bước, chưa phải số liệu. Kết quả: `ket_qua/sota_chay_thu_NeuTraLAD.json` (nhánh `test`).
+
+**Chi phí cần lưu ý cho lượt GPU:** mỗi mẫu tạo 12 view qua encoder 8 lớp (tối đa 1.024 kênh), nặng hơn rõ so với các mô hình khác; trên CPU mỗi epoch 3.000 mẫu mất khoảng 6 phút.
+
+---
+
+<a id="baocao"></a>
+### 7. Bổ sung báo cáo giữa kỳ
+
+SV1 đẩy báo cáo giữa kỳ (`docs/report/Baocao.docx`, commit `12e44ed`). Chương 4 đã có RQ1 (lượt GK_02) và cắt bỏ thành phần, nhưng thiếu các thí nghiệm theo kế hoạch của SV2. Script [bo_sung_bao_cao_giua_ky.py](../../../src/python/week12/bo_sung_bao_cao_giua_ky.py) đọc báo cáo của SV1 và ghi ra **file mới** `docs/report/Baocao_SV2_bo_sung.docx` (không ghi đè file của SV1); mọi con số đọc từ file kết quả, định dạng nhân bản từ chính các đoạn, bảng, hình có sẵn.
+
+| Thêm vào | Nội dung | Nguồn số liệu |
+|---|---|---|
+| 4.4.1 Kiểm định ghép cặp (Bảng 4.10–4.11) | RQ1: MSLG-CAE với 5 đối chứng; cắt bỏ: 5 cặp của Bảng 4.9 và kết luận H1/H2 | `bang_rq1.json`, [kiem_dinh_ablation.py](../../../src/python/week12/kiem_dinh_ablation.py) |
+| 4.4.2 Mức báo nhầm chặt hơn (Bảng 4.12) | Recall ở FPR ≤ 0,01 / 0,05 / 0,10 | `recall_nhieu_muc_fpr_results_w11_GK_02.json` |
+| 4.4.3 Bỏ sót theo loại tấn công (Bảng 4.13) | Recall theo 11 nhãn CAPEC, Path Traversal mã hoá, độ dài FN, bù nhau với LSTM-AE | nhánh `test`: `phan_tich_fp_fn_results_w11_GK_02.json` |
+| 4.4.4 Nhãn của lớp thường (Bảng 4.14) | Normal có payload, tỷ lệ bị báo theo nhóm, AUROC theo cách tính nhãn | nhánh `test`: `kiem_tra_nhan_csv_goc.json` |
+| 4.4.5 Chi phí (Bảng 4.15) | Số tham số, thời gian huấn luyện, độ trễ, VRAM | GK_02 `five_seed_results.csv` |
+| 4.5 Phân bố điểm bất thường (Hình 4.5–4.6, Bảng 4.16–4.17) | RQ3: KDE ba cấu hình, OVL, phân vị đuôi | `kde_loss_thuan_va_ket_hop.json` |
+| 5.1, 5.2 | Một đoạn RQ3; hai đoạn giới hạn (nhãn lớp thường, mức báo nhầm chặt hơn) | như trên |
+| Mục lục, danh mục hình/bảng, chữ viết tắt | Các mục mới; thêm KDE, OVL | — |
+
+**Kiểm định cho cắt bỏ** (Test, 3 split, paired t-test): thêm Gate Recall +0,0054 (2/3), p = 0,348; thêm L_con + L_sparse Recall +0,0597 (3/3), p = 0,029; trọng số thích nghi Recall −0,0324 (0/3), p = 0,006; tinh chỉnh Recall +0,0193 (3/3), p = 0,075, AUROC p = 0,035. Kết luận: **H1 không được ủng hộ**; tổ hợp mất mát có tác dụng có ý nghĩa.
+
+**Sửa tối thiểu 4 câu của SV1** nói "chưa kèm kiểm định" (mục 4.1.4, 4.2.1, 4.3.2 và 5.1) để trỏ sang mục 4.4.1. Báo cáo từ 59 lên 66 trang. Chưa đưa Deep SVDD, MemAE, NeuTraL AD vào báo cáo vì chưa có số chạy đủ 5 split.
+
 <a id="dinhchinh"></a>
-### 7. Đính chính
+### 8. Đính chính
 
 1. **Trần epoch.** Tuần 11 SV2 đề xuất trần 50 epoch vì đọc "Val AUROC đạt đỉnh sát epoch 30" thành "trần 30 đang cắt mô hình". Số liệu GK_01 cho thấy ngược lại (mục 2). Log tuần 11 đã ghi đính chính; báo cáo tuần 11 đã sửa câu này trước khi nộp.
 2. **Cặp so sánh cho RQ3.** Tuần 11 dự định so C1 với C3; tuần này dùng C2 với C3 vì hai cấu hình chỉ khác nhau ở hàm mất mát (C1 với C3 lẫn thêm tác dụng của Gate).
@@ -281,9 +331,10 @@ Train 10.000 mẫu benign, Validation và Test mỗi tập 4.000 mẫu (phân t�
 ---
 
 <a id="tuantoi"></a>
-### 8. Việc tuần tới
+### 9. Việc tuần tới
 
-- Thống nhất với SV1 việc thêm Deep SVDD và MemAE vào notebook, chạy trên GPU đủ 5 split cùng quy trình; nếu kịp, chạy Ablation đủ 5 split.
+- Thống nhất với SV1 việc thêm Deep SVDD, MemAE và NeuTraL AD vào notebook, chạy trên GPU đủ 5 split cùng quy trình; nếu kịp, chạy Ablation đủ 5 split.
+- SV1 xem và gộp phần bổ sung trong `Baocao_SV2_bo_sung.docx` vào báo cáo giữa kỳ.
 - Khi có kết quả: thêm hai mô hình đối chứng vào bảng RQ1 (ba mức FPR, kiểm định), cập nhật Ablation và KDE.
 - Theo kế hoạch (dòng Tuần 14): viết `demo.py` nạp checkpoint và chấm một request nhập từ bàn phím.
 - Viết paper trên Overleaf theo cấu trúc mẫu (12–15 trang); tự đọc và xác thực từng tài liệu tham khảo trước khi viết câu khẳng định (mail mới nhất của GVHD).
