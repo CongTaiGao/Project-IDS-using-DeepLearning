@@ -318,7 +318,9 @@ SV1 đẩy báo cáo giữa kỳ (`docs/report/Baocao.docx`, commit `12e44ed`). 
 | 5.1, 5.2 | Một đoạn RQ3; hai đoạn giới hạn (nhãn lớp thường, mức báo nhầm chặt hơn) | như trên |
 | Mục lục, danh mục hình/bảng, chữ viết tắt | Các mục mới; thêm KDE, OVL | — |
 
-**Kiểm định cho cắt bỏ** (Test, 3 split, paired t-test): thêm Gate Recall +0,0054 (2/3), p = 0,348; thêm L_con + L_sparse Recall +0,0597 (3/3), p = 0,029; trọng số thích nghi Recall −0,0324 (0/3), p = 0,006; tinh chỉnh Recall +0,0193 (3/3), p = 0,075, AUROC p = 0,035. Kết luận: **H1 không được ủng hộ**; tổ hợp mất mát có tác dụng có ý nghĩa.
+**Kiểm định cho cắt bỏ** (Test, 3 split, paired t-test): thêm Gate Recall +0,0054 (2/3), p = 0,348; thêm L_con + L_sparse Recall +0,0597 (3/3), p = 0,029; trọng số thích nghi Recall −0,0324 (0/3), p = 0,006; tinh chỉnh Recall +0,0193 (3/3), p = 0,075, AUROC p = 0,035. Kết luận: **H1 không được ủng hộ**; tổ hợp mất mát tăng Recall ở 3/3 split (p = 0,029), nhưng **sau hiệu chỉnh Holm cho 5 cặp thì p = 0,086**, chưa đạt ý nghĩa với 3 split; cùng tổ hợp trên CNN-AE một nhánh vẫn có ý nghĩa sau hiệu chỉnh (p = 0,029). RQ1 sau hiệu chỉnh Holm: so với One-Class SVM, Recall và F1 không còn ý nghĩa (p = 0,081), AUROC vẫn có (p < 0,001); AUROC kém LSTM-AE vẫn có ý nghĩa (p = 0,006). Số liệu: [hieu_chinh_holm.py](../../../src/python/week12/hieu_chinh_holm.py).
+
+**Bổ sung hiệu chỉnh Holm** (22/10, [them_holm_bao_cao.py](../../../src/python/week12/them_holm_bao_cao.py)): thêm câu hiệu chỉnh vào 3 đoạn của 4.4.1 và sửa 3 câu trước đó viết "có ý nghĩa" ở 4.2.1, 5.1.
 
 **Sửa tối thiểu 4 câu của SV1** nói "chưa kèm kiểm định" (mục 4.1.4, 4.2.1, 4.3.2 và 5.1) để trỏ sang mục 4.4.1. Báo cáo từ 59 lên 66 trang. Chưa đưa Deep SVDD, MemAE, NeuTraL AD vào báo cáo vì chưa có số chạy đủ 5 split.
 

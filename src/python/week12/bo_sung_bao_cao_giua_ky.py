@@ -15,6 +15,7 @@ Thêm:
   5.1: một đoạn cho RQ3; 5.2: một đoạn về nhãn lớp thường và các mức báo nhầm chặt hơn.
   Mục lục, danh mục hình, danh mục bảng, danh mục chữ viết tắt (KDE, OVL).
 Sửa tối thiểu 4 câu nói "chưa kèm kiểm định" để trỏ sang mục 4.4.1 (in danh sách khi chạy).
+Hiệu chỉnh Holm cho mục 4.4.1 và các câu liên quan: them_holm_bao_cao.py.
 Cỡ chữ theo yêu cầu: đoạn văn 13, caption bảng/hình 13, mục lục và danh mục 13, ô trong bảng số liệu 12.
 Số trang trong mục lục là trường PAGEREF; file đặt updateFields để Word cập nhật khi mở.
 
@@ -504,6 +505,11 @@ for vt, nghia in (("KDE", "Kernel Density Estimation"), ("OVL", "Overlapping Coe
     tcs = moi.findall(qn("w:tc"))
     dat_chu(tcs[0].find(qn("w:p")), vt)
     dat_chu(tcs[1].find(qn("w:p")), nghia)
+
+# ------------------------------------------------------------------ hiệu chỉnh Holm (them_holm_bao_cao.py, dùng chung với file đã có)
+sys.path.insert(0, HERE)
+from them_holm_bao_cao import ap_dung as ap_dung_holm  # noqa: E402
+ap_dung_holm(d)
 
 # ------------------------------------------------------------------ cỡ chữ: caption 13, mục lục/danh mục 13, ô bảng số liệu 12
 from docx.shared import Pt
