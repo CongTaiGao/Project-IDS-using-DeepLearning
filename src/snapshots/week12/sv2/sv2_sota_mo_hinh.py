@@ -369,7 +369,7 @@ def chay_memae(train_loader, val_loader, test_loader, vocab_size, device, cfg=ME
 
 
 def chay_sota(ten, train_loader, val_loader, test_loader, vocab_size, device, seed, max_len=216):
-    """Điểm vào cho notebook. ten: "Deep SVDD" hoặc "MemAE"."""
+    """Điểm vào cho notebook. ten: "Deep SVDD", "MemAE" hoặc "NeuTraL AD"."""
     torch.manual_seed(int(seed))
     np.random.seed(int(seed) % 2**32)
     start = time.perf_counter()
@@ -377,6 +377,11 @@ def chay_sota(ten, train_loader, val_loader, test_loader, vocab_size, device, se
         result = chay_deep_svdd(train_loader, val_loader, test_loader, vocab_size, device, max_len=max_len)
     elif ten == "MemAE":
         result = chay_memae(train_loader, val_loader, test_loader, vocab_size, device)
+    elif ten == "NeuTraL AD":
+        # để riêng ở sv2_neutral_ad.py vì phần chép từ code gốc thuộc giấy phép AGPL-3.0
+        from sv2_neutral_ad import chay_neutral_ad
+        result = chay_neutral_ad(train_loader, val_loader, test_loader, vocab_size, device, max_len=max_len,
+                                 huan_luyen=huan_luyen, diem_tung_mau=diem_tung_mau)
     else:
         raise ValueError(ten)
     result["train_time"] = time.perf_counter() - start

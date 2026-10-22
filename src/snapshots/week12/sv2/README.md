@@ -19,7 +19,9 @@ Cách chạy: cần checkout nhánh `main` đã có `datasets/processed/` — ch
 
 | File | Nội dung |
 | :--- | :--- |
-| `sv2_sota_mo_hinh.py` | Deep SVDD (Ruff 2018) và MemAE (Gong 2019) chuyển sang chuỗi ký tự, khung CNN-AE của nhóm. Hàm `chay_sota(...)` trả điểm thô cùng định dạng các mô hình khác để chèn vào vòng lặp 5 split của notebook. Bộ nhớ MemAE chép nguyên văn code chính thức (MIT). Mọi điểm khác paper ghi trong `KHAC_VOI_PAPER` |
+| `sv2_sota_mo_hinh.py` | Deep SVDD (Ruff 2018), MemAE (Gong 2019); NeuTraL AD gọi từ file riêng. chuyển sang chuỗi ký tự, khung CNN-AE của nhóm. Hàm `chay_sota(...)` trả điểm thô cùng định dạng các mô hình khác để chèn vào vòng lặp 5 split của notebook. Bộ nhớ MemAE chép nguyên văn code chính thức (MIT). Mọi điểm khác paper ghi trong `KHAC_VOI_PAPER` |
+| `sv2_neutral_ad.py` | NeuTraL AD (Qiu 2021, ICML) cho chuỗi ký tự: mạng và loss DCL chép nguyên văn code chính thức (**AGPL-3.0**, để file riêng), đầu vào one-hot, cấu hình Epilepsy của paper. Gọi qua `chay_sota("NeuTraL AD", ...)` |
+| `ket_qua/sota_chay_thu_NeuTraLAD.json` | Chạy thử NeuTraL AD trên CPU (3.000 mẫu, 4 epoch), chỉ kiểm tra code |
 | `sv2_sota_chay_thu.py` | Chạy thử hai mô hình trên SR-BH với tiền xử lý đọc thẳng từ `src/notebook.ipynb` (quy mô rút gọn, chỉ để kiểm tra code) |
 | `ket_qua/sota_chay_thu.json` | Kết quả lượt chạy thử |
 | `ket_qua/phan_tich_fp_fn_results_w11_GK_02.json`, `ket_qua/mau_fp_fn_split1_results_w11_GK_02.csv` | Phân tích FP/FN trên lượt **GK_02** (bảng RQ1 chính thức, trần 30): `python src/snapshots/week12/sv2/sv2_phan_tich_fp_fn.py docs/logs/week11/results/sv1_results/results_w11_GK_02` |

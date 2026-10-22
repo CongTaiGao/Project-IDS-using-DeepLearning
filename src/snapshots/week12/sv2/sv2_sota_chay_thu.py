@@ -94,6 +94,8 @@ if __name__ == "__main__":
     sota.DEEP_SVDD_CFG.update(ae_max_epochs=args.epochs, max_epochs=args.epochs,
                               ae_lr_milestone=max(1, round(0.7 * args.epochs)), lr_milestone=max(1, round(0.6 * args.epochs)))
     sota.MEMAE_CFG.update(max_epochs=args.epochs)
+    import sv2_neutral_ad
+    sv2_neutral_ad.NEUTRAL_CFG.update(max_epochs=args.epochs)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     ket = {"cau_hinh": vars(args), "thiet_bi": str(device), "torch": torch.__version__,
@@ -113,5 +115,6 @@ if __name__ == "__main__":
               f"{rec:.4f} (FPR {fpr:.3f}) | {k['so_tham_so']:,} tham số | {k['thoi_gian_s']:.0f} s")
 
     os.makedirs(os.path.join(HERE, "ket_qua"), exist_ok=True)
-    with open(os.path.join(HERE, "ket_qua", "sota_chay_thu.json"), "w", encoding="utf-8") as f:
+    hau_to = "" if args.mo_hinh == ["Deep SVDD", "MemAE"] else "_" + "_".join(m.replace(" ", "") for m in args.mo_hinh)
+    with open(os.path.join(HERE, "ket_qua", f"sota_chay_thu{hau_to}.json"), "w", encoding="utf-8") as f:
         json.dump(ket, f, ensure_ascii=False, indent=1)

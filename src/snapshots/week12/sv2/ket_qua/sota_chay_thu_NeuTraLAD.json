@@ -1,0 +1,56 @@
+{
+ "cau_hinh": {
+  "split_seed": 986923,
+  "n_train": 3000,
+  "n_eval": 2000,
+  "epochs": 4,
+  "mo_hinh": [
+   "NeuTraL AD"
+  ],
+  "threads": 8
+ },
+ "thiet_bi": "cpu",
+ "torch": "2.13.0+cpu",
+ "n": {
+  "train": 3000,
+  "val": 2000,
+  "test": 2000
+ },
+ "mo_hinh": {
+  "NeuTraL AD": {
+   "auroc_val": 0.6486000347918739,
+   "auroc_test": 0.6422709036645629,
+   "recall_test_fpr10": 0.3289299867899604,
+   "fpr_test": 0.11316872427983539,
+   "epoch_chon": 4,
+   "so_tham_so": 5540556,
+   "thoi_gian_s": 1507.2,
+   "lich_su": [
+    {
+     "Epoch": 1,
+     "Train loss": 1.004622,
+     "Val loss benign": 1.0,
+     "Seconds": 337.186366
+    },
+    {
+     "Epoch": 2,
+     "Train loss": 0.99971,
+     "Val loss benign": 0.985489,
+     "Seconds": 351.727624
+    },
+    {
+     "Epoch": 3,
+     "Train loss": 0.950227,
+     "Val loss benign": 0.92666,
+     "Seconds": 350.687694
+    },
+    {
+     "Epoch": 4,
+     "Train loss": 0.900232,
+     "Val loss benign": 0.861168,
+     "Seconds": 336.9161
+    }
+   ]
+  }
+ }
+}
