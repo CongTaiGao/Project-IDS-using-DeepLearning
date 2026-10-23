@@ -322,6 +322,14 @@ SV1 đẩy báo cáo giữa kỳ (`docs/report/Baocao.docx`, commit `12e44ed`). 
 
 **Bổ sung hiệu chỉnh Holm** (22/10, [them_holm_bao_cao.py](../../../src/python/week12/them_holm_bao_cao.py)): thêm câu hiệu chỉnh vào 3 đoạn của 4.4.1 và sửa 3 câu trước đó viết "có ý nghĩa" ở 4.2.1, 5.1.
 
+**Bổ sung lần 2** (23/10, [them_doi_chung_huong_phat_trien.py](../../../src/python/week12/them_doi_chung_huong_phat_trien.py)):
+- Tóm tắt, Abstract: thay câu "các thí nghiệm … được thiết kế để …" bằng 1 câu kết quả chính (mỗi phần vẫn vừa 1 trang).
+- 2.5: một đoạn mô tả Deep SVDD [24], MemAE [6], NeuTraL AD [25]; mục mới 3.6.4: lý do chọn, kết quả tái lập, cách chuyển sang chuỗi ký tự.
+- Mục mới 4.2.3: chỗ chờ kết quả GPU (đoạn tô vàng, phải thay trước khi nộp).
+- 4.4.5: "nhanh hơn" chỉ đúng khi chấm theo lô 256; ở lô 1 (cell 76 của notebook) MSLG-CAE chậm nhất (1,76 ms so với 1,03 ms của LSTM-AE), số đó chưa có nguồn lưu trong GK_02 nên chưa đưa vào báo cáo.
+- Mục mới 5.3 Hướng phát triển; TLTK [24], [25] (đối chiếu trang PMLR); viết tắt SVDD, MemAE, NeuTraL AD. Báo cáo 72 trang.
+- Phát hiện: mục 3.6.3 mô tả phép đo của cell 76, còn Bảng 4.15 lấy từ cell 72 → ghi chú cho SV1 (Temp).
+
 **Sửa tối thiểu 4 câu của SV1** nói "chưa kèm kiểm định" (mục 4.1.4, 4.2.1, 4.3.2 và 5.1) để trỏ sang mục 4.4.1. Báo cáo từ 59 lên 66 trang. Chưa đưa Deep SVDD, MemAE, NeuTraL AD vào báo cáo vì chưa có số chạy đủ 5 split.
 
 <a id="dinhchinh"></a>

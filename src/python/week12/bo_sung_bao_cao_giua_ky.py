@@ -16,6 +16,7 @@ Thêm:
   Mục lục, danh mục hình, danh mục bảng, danh mục chữ viết tắt (KDE, OVL).
 Sửa tối thiểu 4 câu nói "chưa kèm kiểm định" để trỏ sang mục 4.4.1 (in danh sách khi chạy).
 Hiệu chỉnh Holm cho mục 4.4.1 và các câu liên quan: them_holm_bao_cao.py.
+Bổ sung lần 2 (Tóm tắt/Abstract, 2.5, 3.6.4, 4.2.3, 4.4.5, 5.3, TLTK, viết tắt): them_doi_chung_huong_phat_trien.py.
 Cỡ chữ theo yêu cầu: đoạn văn 13, caption bảng/hình 13, mục lục và danh mục 13, ô trong bảng số liệu 12.
 Số trang trong mục lục là trường PAGEREF; file đặt updateFields để Word cập nhật khi mở.
 
@@ -510,6 +511,8 @@ for vt, nghia in (("KDE", "Kernel Density Estimation"), ("OVL", "Overlapping Coe
 sys.path.insert(0, HERE)
 from them_holm_bao_cao import ap_dung as ap_dung_holm  # noqa: E402
 ap_dung_holm(d)
+from them_doi_chung_huong_phat_trien import ap_dung as ap_dung_lan2  # noqa: E402
+ap_dung_lan2(d)
 
 # ------------------------------------------------------------------ cỡ chữ: caption 13, mục lục/danh mục 13, ô bảng số liệu 12
 from docx.shared import Pt
