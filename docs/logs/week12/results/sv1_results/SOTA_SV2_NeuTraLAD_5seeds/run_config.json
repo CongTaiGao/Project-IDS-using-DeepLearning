@@ -1,0 +1,39 @@
+{
+  "source": "src/pythonsv2w12/sv2_sota_mo_hinh.py",
+  "reference_splits": "docs/results/SHARED_SPLITS_20261020_111524_007761",
+  "split_seeds": {
+    "1": 986923,
+    "2": 553058,
+    "3": 217872,
+    "4": 778667,
+    "5": 175094
+  },
+  "models": [
+    "NeuTraL AD"
+  ],
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "batch_size": 256,
+  "max_fpr": 0.1,
+  "protocol": "train-only benign; checkpoint by each model's benign validation loss; shared validation F1 threshold under FPR cap",
+  "max_epochs_patience": {
+    "MemAE": [
+      30,
+      10
+    ],
+    "Deep SVDD pretrain AE": [
+      30,
+      10
+    ],
+    "Deep SVDD": [
+      30,
+      10
+    ]
+  },
+  "NeuTraL_AD_max_epochs_patience": [
+    30,
+    10
+  ],
+  "aggregate_note": "Seed 1 was reused from the previously completed run with matching shared-split protocol; seeds 2-5 were rerun on GPU."
+}

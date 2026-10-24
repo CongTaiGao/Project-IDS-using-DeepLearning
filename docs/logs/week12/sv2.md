@@ -300,6 +300,22 @@ Mỗi bộ chạy 1 lần (seed 41, đúng `num_repeat: 1` trong file cấu hìn
 
 **Chi phí cần lưu ý cho lượt GPU:** mỗi mẫu tạo 12 view qua encoder 8 lớp (tối đa 1.024 kênh), nặng hơn rõ so với các mô hình khác; trên CPU mỗi epoch 3.000 mẫu mất khoảng 6 phút.
 
+#### 6.5. Kết quả GPU đủ 5 split (SV1 chạy 23–24/10) và chẩn đoán NeuTraL AD
+
+Kết quả gốc: `docs/logs/week12/results/sv1_results/SOTA_SV2_*_5seeds/`; tính bảng và kiểm định: [doi_chung_sota.py](../../../src/python/week12/doi_chung_sota.py) → [doi_chung_sota.json](../../../src/python/week12/ket_qua/doi_chung_sota.json). Cả ba mô hình dùng đúng ID và nhãn Validation/Test của nhau ở cả 5 split, không có NaN.
+
+| Test (5 split) | Recall | F1 | AUROC | MSLG-CAE trừ (Recall), p gốc → Holm 8 |
+|---|:---:|:---:|:---:|---|
+| Deep SVDD | 0,7936 ± 0,0288 | 0,8694 | 0,9086 ± 0,0092 | +0,1547 (5/5), p < 0,001 → 0,003 |
+| MemAE | 0,7222 ± 0,2575 | 0,7983 | 0,8767 ± 0,1203 | +0,2261 (5/5), p = 0,127 → 0,315 |
+| NeuTraL AD (suy biến) | 0,4790 ± 0,0727 | 0,6318 | 0,7535 ± 0,0401 | +0,4693 (5/5), p < 0,001 → 0,001 |
+
+- **MemAE:** split 1, 3, 5 hội tụ (loss benign Validation 0,10–0,15, AUROC 0,937–0,945); split 2 dừng ở 1,23; split 4 gần như không học (3,44 → 3,35, Recall 0,270). Không loại split nào sau khi xem Test.
+- **Họ Holm mở rộng từ 5 lên 8 phép so sánh mỗi chỉ số:** kết luận cũ không đổi (OCSVM Recall 0,081 → 0,108, vẫn không có ý nghĩa; AUROC của LSTM-AE 0,006 → 0,008, vẫn có ý nghĩa).
+- **NeuTraL AD "residual" (cấu hình Epilepsy):** loss benign Validation 0,4507 từ epoch 1–2, đúng đáy lý thuyết của DCL với 12 view, nhiệt độ 0,2 (0,450705, tối ưu trực tiếp 12 vector đơn vị bằng `day_ly_thuyet_dcl`, nhánh `test`). Trên Test, 99,9–100% benign và 82,7–86,8% tấn công có điểm cách đáy dưới 0,001.
+- **Kiểm tra lại trên Colab** (T4, split 1, 2 epoch, `sv2_sota_colab.py` nhánh `test`; kết quả ở `docs/logs/week12/results/sv2_results/neutral_ad_colab_kiem_tra/`): cosine giữa hai request benign khác nhau là 0,623 ở đầu vào, 0,792–0,972 sau biến đổi "residual", phần cộng thêm lớn gấp 12,9–22,5 lần đầu vào, biểu diễn z của bản gốc và mọi view 0,991–1,000 → encoder cho gần như cùng một z với mọi request. Phù hợp giả thuyết "đóng dấu" (chưa chứng minh).
+- **Thử cấu hình "mul"** (config_characters.yml của paper, nhiệt độ 0,1): loss đứng ở 1,0000 (12 view trùng nhau), z giống nhau giữa mọi request, AUROC 0,508; khoảng 8 phút/epoch trên T4 nên không chạy đủ 5 split. Quyết định: không dò thêm siêu tham số, báo cáo NeuTraL AD là chuyển đổi không thành công kèm chẩn đoán (mục 4.2.3 báo cáo giữa kỳ).
+
 ---
 
 <a id="baocao"></a>
@@ -337,6 +353,7 @@ SV1 đẩy báo cáo giữa kỳ (`docs/report/Baocao.docx`, commit `12e44ed`). 
 
 1. **Trần epoch.** Tuần 11 SV2 đề xuất trần 50 epoch vì đọc "Val AUROC đạt đỉnh sát epoch 30" thành "trần 30 đang cắt mô hình". Số liệu GK_01 cho thấy ngược lại (mục 2). Log tuần 11 đã ghi đính chính; báo cáo tuần 11 đã sửa câu này trước khi nộp.
 2. **Cặp so sánh cho RQ3.** Tuần 11 dự định so C1 với C3; tuần này dùng C2 với C3 vì hai cấu hình chỉ khác nhau ở hàm mất mát (C1 với C3 lẫn thêm tác dụng của Gate).
+3. **NeuTraL AD "học thật".** Mục 6.4 kết luận từ lượt chạy thử CPU (loss 1,000 → 0,613 và vẫn giảm) rằng mô hình học thật. Lượt GPU đủ dữ liệu cho thấy loss giảm vì mô hình đi tới đáy lý thuyết của DCL bằng lời giải không phụ thuộc đầu vào (mục 6.5); loss giảm không đủ để kết luận mô hình học được đặc trưng có ích.
 
 ---
 

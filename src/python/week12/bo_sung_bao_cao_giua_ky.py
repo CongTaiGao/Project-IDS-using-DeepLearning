@@ -17,6 +17,7 @@ Thêm:
 Sửa tối thiểu 4 câu nói "chưa kèm kiểm định" để trỏ sang mục 4.4.1 (in danh sách khi chạy).
 Hiệu chỉnh Holm cho mục 4.4.1 và các câu liên quan: them_holm_bao_cao.py.
 Bổ sung lần 2 (Tóm tắt/Abstract, 2.5, 3.6.4, 4.2.3, 4.4.5, 5.3, TLTK, viết tắt): them_doi_chung_huong_phat_trien.py.
+Bổ sung lần 3 (kết quả Deep SVDD, MemAE, NeuTraL AD: Bảng 4.4, 4.5, 4.10, 4.2.3, 4.4.1, 5.1–5.3): them_ket_qua_doi_chung.py.
 Cỡ chữ theo yêu cầu: đoạn văn 13, caption bảng/hình 13, mục lục và danh mục 13, ô trong bảng số liệu 12.
 Số trang trong mục lục là trường PAGEREF; file đặt updateFields để Word cập nhật khi mở.
 
@@ -513,6 +514,8 @@ from them_holm_bao_cao import ap_dung as ap_dung_holm  # noqa: E402
 ap_dung_holm(d)
 from them_doi_chung_huong_phat_trien import ap_dung as ap_dung_lan2  # noqa: E402
 ap_dung_lan2(d)
+from them_ket_qua_doi_chung import ap_dung as ap_dung_lan3  # noqa: E402
+ap_dung_lan3(d)
 
 # ------------------------------------------------------------------ cỡ chữ: caption 13, mục lục/danh mục 13, ô bảng số liệu 12
 from docx.shared import Pt

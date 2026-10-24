@@ -1,0 +1,18 @@
+{
+  "models": [
+    "Deep SVDD",
+    "MemAE"
+  ],
+  "splits_and_seeds": {
+    "1": 986923,
+    "2": 553058,
+    "3": 217872,
+    "4": 778667,
+    "5": 175094
+  },
+  "metrics_rows": "Validation and Test rows for MemAE and Deep SVDD only",
+  "threshold_policy": "Validation F1 under FPR <= 0.10",
+  "checkpoint_policy": "Benign validation loss",
+  "note": "NeuTraL-AD artifacts/rows excluded. Split 1-2 results were completed earlier; splits 3-5 were completed in the final monitored run.",
+  "source_folder": "docs/results/SOTA_SV2_SHARED_20261023_222500"
+}

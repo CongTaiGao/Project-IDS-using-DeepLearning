@@ -1,0 +1,15 @@
+{
+  "model": "NeuTraL AD",
+  "seeds": [
+    986923,
+    553058,
+    217872,
+    778667,
+    175094
+  ],
+  "completed_test_rows": 5,
+  "threshold_policy": "Validation F1 under FPR <= 0.10",
+  "checkpoint_policy": "Benign validation loss; max 30 epochs, patience 10",
+  "raw_scores": "Each NPZ contains s_val, s_test, y_val, y_test and sample IDs.",
+  "note": "Seed 1 is the earlier completed run; seeds 2-5 were rerun on GPU with the same shared split setup."
+}
