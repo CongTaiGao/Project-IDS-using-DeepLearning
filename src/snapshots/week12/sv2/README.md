@@ -29,6 +29,19 @@ Cách chạy: cần checkout nhánh `main` đã có `datasets/processed/` — ch
 
 Chi tiết và số liệu: `docs/logs/week12/sv2.md` mục 5 và 6 (nhánh `main`).
 
+### Cập nhật 24/10: NeuTraL AD suy biến, chạy lại biến thể "mul" trên Colab
+
+Lượt GPU của SV1 (cấu hình Epilepsy, "residual") suy biến ở cả 5 split: val loss benign 0,4507 từ epoch 1–2, đúng bằng đáy lý thuyết của DCL (12 view, nhiệt độ 0,2), và 83–87% mẫu tấn công trên Test cũng có điểm sát đáy. Giả thuyết (chưa kiểm chứng) và cấu hình mới ghi ở đầu `sv2_neutral_ad.py`.
+
+| File | Nội dung |
+| :--- | :--- |
+| `sv2_neutral_ad.py` | Thêm `NEUTRAL_CFG_MUL` (nguyên `config_characters.yml` của paper), `day_ly_thuyet_dcl`, `chan_doan_phu_thuoc_dau_vao` |
+| `sv2_sota_mo_hinh.py` | `chay_sota("NeuTraL AD (mul)", ...)` |
+| `sv2_sota_colab.py` | Chạy 5 split: kiểm tra ID mẫu Validation/Test khớp lượt GPU của SV1 (`ids_chuan.npz`), ghi từng split ngay khi xong, chạy lại thì bỏ qua split đã có; cột `sota_results.csv` giống lượt của SV1 |
+| `sv2_neutral_mul_colab.ipynb` | Notebook Colab: kiểm tra nhanh 2 epoch → chạy chính thức → nén kết quả |
+
+Gói tải lên Drive (`colab_neutral_mul.zip`: 4 file .py ở trên, `notebook.ipynb` của `main`, `SR-BH 2020.zip`, `ids_chuan.npz`) không đưa vào repo. Đã chạy thử trên CPU (512 mẫu, 1 epoch, đủ 5 split): ID và nhãn khớp cả 5 split, chạy lại bỏ qua split đã xong đúng.
+
 ---
 
 ## Phát hiện chính: lớp "Normal" của SR-BH 2020 chứa rất nhiều payload tấn công

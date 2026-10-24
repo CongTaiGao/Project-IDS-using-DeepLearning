@@ -18,6 +18,16 @@ Chuyển sang chuỗi ký tự — GIỮ NGUYÊN mạng, phép biến đổi h�
   - Huấn luyện theo quy trình chốt: tối đa 30 epoch, patience 10, chọn checkpoint theo loss DCL trung bình trên mẫu
     benign của Validation (code gốc dừng theo loss Train, 100 epoch, không có Validation riêng).
 Điểm bất thường = giá trị DCL của từng mẫu (DCL(z, eval=True)), đúng như code gốc.
+
+Cập nhật 24/10 — biến thể "mul" (NEUTRAL_CFG_MUL). Lượt GPU 5 split với cấu hình Epilepsy ("residual") suy biến: val loss
+benign 0,4507 từ epoch 1–2, đúng bằng ĐÁY LÝ THUYẾT của DCL với 12 view và nhiệt độ 0,2 (day_ly_thuyet_dcl), và 83–87%
+mẫu tấn công trên Test cũng có điểm sát đáy -> điểm gần như hằng số. Giả thuyết (CHƯA kiểm chứng): với "residual",
+x_T = x + M(x), mạng biến đổi có thể cộng một hoa văn riêng ("đóng dấu") đè lên chuỗi one-hot thưa, encoder chỉ cần nhận
+ra dấu nên giải được DCL với MỌI đầu vào. Với "mul", x_T = sigmoid(M(x)) · x chỉ giữ/xoá phần tử có sẵn, không cộng thêm
+được hoa văn. Cấu hình lấy NGUYÊN từ config_characters.yml của paper — bộ dùng "mul" có chuỗi dài nhất (182 so với 216):
+8 lớp encoder, latent 64, 11 phép biến đổi "mul" 5 lớp, nhiệt độ 0,1, lr 1e-3, l2 1e-5. Không dò siêu tham số.
+chan_doan_phu_thuoc_dau_vao(...) đo trên mẫu benign của Validation (không dùng nhãn tấn công) xem các view có còn phụ
+thuộc đầu vào không, để kiểm tra giả thuyết trên checkpoint đã lưu.
 """
 
 import time
@@ -30,6 +40,10 @@ import torch.nn.functional as F
 NEUTRAL_CFG = {"num_trans": 11, "trans_type": "residual", "trans_nlayers": 5, "enc_hdim": 32, "enc_nlayers": 8,
                "latent_dim": 128, "enc_bias": False, "batch_norm": False, "loss_temp": 0.2,
                "learning_rate": 1e-3, "l2": 1e-5, "max_epochs": 30, "patience": 10}
+# config_characters.yml của paper (trans_type "mul")
+NEUTRAL_CFG_MUL = {"num_trans": 11, "trans_type": "mul", "trans_nlayers": 5, "enc_hdim": 32, "enc_nlayers": 8,
+                   "latent_dim": 64, "enc_bias": False, "batch_norm": False, "loss_temp": 0.1,
+                   "learning_rate": 1e-3, "l2": 1e-5, "max_epochs": 30, "patience": 10}
 
 
 # =====================================================================================================================
@@ -286,15 +300,71 @@ class CharNeuTraLAD(nn.Module):
         return sum(p.numel() for p in self.net.enc[0].parameters()) + sum(p.numel() for p in self.net.trans.parameters())
 
 
+def day_ly_thuyet_dcl(so_view, nhiet_do, latent_dim=64, so_buoc=4000):
+    """Giá trị nhỏ nhất DCL có thể đạt, chỉ phụ thuộc hình học của so_view vector đơn vị (không phụ thuộc đầu vào):
+    tối ưu trực tiếp các vector bằng Adam. 12 view: 0,450705 với nhiệt độ 0,2; 0,134026 với 0,1 (đo 24/10)."""
+    g = torch.Generator().manual_seed(0)
+    z = torch.randn(8, so_view, latent_dim, generator=g).requires_grad_(True)
+    opt = torch.optim.Adam([z], lr=0.05)
+    dcl = DCL(nhiet_do)
+    for _ in range(so_buoc):
+        opt.zero_grad()
+        dcl(z).sum().backward()
+        opt.step()
+    return float(dcl(z.detach()).min())
+
+
+@torch.no_grad()
+def chan_doan_phu_thuoc_dau_vao(model, loader, device, n=1024):
+    """Trên n mẫu BENIGN đầu tiên của loader (không dùng nhãn tấn công): cosine trung bình giữa hai mẫu KHÁC NHAU,
+    tính cho đầu vào gốc, cho từng view biến đổi x_T và cho từng biểu diễn z. Nếu cosine của x_T hay z gần 1 trong khi
+    của đầu vào gốc thấp hơn hẳn, view đó gần như không còn phụ thuộc nội dung truy vấn (dấu hiệu "đóng dấu")."""
+    model.eval()
+    lo = []
+    for ids, y in loader:
+        lo.append(ids[y == 0])
+        if sum(len(t) for t in lo) >= n:
+            break
+    ids = torch.cat(lo)[:n].to(device)
+    net = model.net
+    x = F.one_hot(ids.long(), model.vocab_size).permute(0, 2, 1).float()
+
+    def cos_cheo(v):
+        v = F.normalize(v.reshape(len(v), -1), dim=1)
+        s = v.sum(0)
+        return float(((s @ s) - len(v)) / (len(v) * (len(v) - 1)))
+
+    x_T, ti_le = [], []
+    for t in net.trans:
+        mask = t(x)
+        if net.trans_type == "mul":
+            xt = torch.sigmoid(mask) * x
+        elif net.trans_type == "residual":
+            xt = mask + x
+        else:
+            xt = mask
+        x_T.append(xt)
+        ti_le.append(float((xt - x).norm() / x.norm()))
+    z = model(ids)
+    return {"so_mau": len(ids), "cos_cheo_dau_vao": cos_cheo(x),
+            "cos_cheo_x_T": [cos_cheo(v) for v in x_T],
+            "do_lon_bien_doi_so_voi_dau_vao": ti_le,
+            "cos_cheo_z_goc": cos_cheo(z[:, 0]),
+            "cos_cheo_z_view": [cos_cheo(z[:, k]) for k in range(1, z.shape[1])]}
+
+
 def chay_neutral_ad(train_loader, val_loader, test_loader, vocab_size, device, cfg=NEUTRAL_CFG, max_len=216,
-                    huan_luyen=None, diem_tung_mau=None):
+                    huan_luyen=None, diem_tung_mau=None, ten="NeuTraL AD"):
     """Huấn luyện bằng hàm huan_luyen của sv2_sota_mo_hinh (quy trình chốt), điểm = DCL(z, eval=True)."""
     model = CharNeuTraLAD(vocab_size, max_len, cfg, str(device)).to(device)
     dcl = DCL(cfg["loss_temp"])
     ham = lambda m, ids: dcl(m(ids), eval=True)
+    day = day_ly_thuyet_dcl(cfg["num_trans"] + 1, cfg["loss_temp"], cfg["latent_dim"])
+    print(f"  [{ten}] đáy lý thuyết của DCL ({cfg['num_trans'] + 1} view, nhiệt độ {cfg['loss_temp']}): {day:.6f}")
     lich_su, epoch = huan_luyen(model, ham, train_loader, val_loader, device, cfg["learning_rate"], cfg["l2"],
-                                cfg["max_epochs"], cfg["patience"], None, "NeuTraL AD")
+                                cfg["max_epochs"], cfg["patience"], None, ten)
     s_val, y_val = diem_tung_mau(model, val_loader, ham, device)
     s_test, y_test = diem_tung_mau(model, test_loader, ham, device)
     return {"model": model, "s_val": s_val, "y_val": y_val, "s_test": s_test, "y_test": y_test,
-            "history": lich_su, "selected_epoch": epoch, "n_params": model.so_tham_so_dung()}
+            "history": lich_su, "selected_epoch": epoch, "n_params": model.so_tham_so_dung(), "dcl_day": day,
+            "chan_doan": chan_doan_phu_thuoc_dau_vao(model, val_loader, device)}
