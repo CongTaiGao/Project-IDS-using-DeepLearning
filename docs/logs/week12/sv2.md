@@ -48,8 +48,8 @@ Hai lượt chạy của SV1 dùng trong log:
 | RQ3 (kế hoạch) | Loss kết hợp làm hai lớp **chồng lấn ít hơn**: OVL 0,208 → 0,154 (3/3 split, p = 0,027). Lợi ích nằm ở các mẫu sát ngưỡng |
 | Nhiều mức FPR | Thứ hạng đổi theo mức FPR: ở FPR 1% MSLG-CAE vượt Isolation Forest rõ (0,774 so với 0,736), ở 5% thì thua |
 | Mẫu đoán sai | MSLG-CAE vẫn tốt nhất ở Path Traversal; vấn đề nhãn Normal-có-payload vẫn nguyên |
-| Đối chứng | Không bài phát hiện tấn công Web nào công bố code; chọn **Deep SVDD**, **MemAE** và **NeuTraL AD** (có code chính thức). Tái lập: Deep SVDD đạt ở 2/3 lớp MNIST; NeuTraL AD đạt (NATOPS 95,08 so với 94,5; Racket Sports 87,92 so với 86,5). Code cho chuỗi ký tự cả ba đã chạy được trên SR-BH (nhánh `test`) |
-| Báo cáo giữa kỳ | Bổ sung 4.4 (kiểm định, mức báo nhầm, loại tấn công, nhãn lớp thường, chi phí) và 4.5 (RQ3) vào bản `Baocao_SV2_bo_sung.docx` |
+| Đối chứng | Không bài phát hiện tấn công Web nào công bố code; chọn **Deep SVDD**, **MemAE** và **NeuTraL AD** (có code chính thức). Tái lập: Deep SVDD đạt ở 2/3 lớp MNIST; NeuTraL AD đạt (NATOPS 95,08 so với 94,5; Racket Sports 87,92 so với 86,5). Lượt GPU 5 split (mục 6.5): MSLG-CAE **hơn** Deep SVDD (Recall +0,155, Holm p = 0,003); **hoà** MemAE (+0,226 ở 5/5 split nhưng split 4 không học, Holm p = 0,315); NeuTraL AD **suy biến** (loss chạm đáy lý thuyết DCL) ở cả cấu hình residual lẫn mul |
+| Báo cáo giữa kỳ | Bổ sung 4.4 (kiểm định, mức báo nhầm, loại tấn công, nhãn lớp thường, chi phí) và 4.5 (RQ3); rồi 2.5, 3.6.4, 4.2.3 (đối chứng), 5.3 vào bản `Baocao_SV2_bo_sung.docx` (76 trang) |
 
 ---
 
@@ -360,8 +360,8 @@ SV1 đẩy báo cáo giữa kỳ (`docs/report/Baocao.docx`, commit `12e44ed`). 
 <a id="tuantoi"></a>
 ### 9. Việc tuần tới
 
-- Thống nhất với SV1 việc thêm Deep SVDD, MemAE và NeuTraL AD vào notebook, chạy trên GPU đủ 5 split cùng quy trình; nếu kịp, chạy Ablation đủ 5 split.
-- SV1 xem và gộp phần bổ sung trong `Baocao_SV2_bo_sung.docx` vào báo cáo giữa kỳ.
-- Khi có kết quả: thêm hai mô hình đối chứng vào bảng RQ1 (ba mức FPR, kiểm định), cập nhật Ablation và KDE.
-- Theo kế hoạch (dòng Tuần 14): viết `demo.py` nạp checkpoint và chấm một request nhập từ bàn phím.
+- ~~Thống nhất với SV1 việc chạy Deep SVDD, MemAE, NeuTraL AD trên GPU đủ 5 split~~ — đã xong 23–24/10 (mục 6.5). Ablation 5 split: chưa.
+- SV1 xem và gộp phần bổ sung trong `Baocao_SV2_bo_sung.docx` vào báo cáo giữa kỳ; làm phần t-SNE; chọn cách thống nhất mục 3.6.3 với 4.4.5 (đo độ trễ); xác nhận tham số chấm điểm ở 3.5.1.
+- Theo kế hoạch (dòng Tuần 14): viết `demo.py` nạp checkpoint và chấm một request nhập từ bàn phím; có thể tô màu từng ký tự theo lỗi tái tạo.
+- Bổ sung Related work và tìm thêm phương pháp đối chứng gần đây có công bố trên tạp chí (UTCDetector, ARCADE, Deep Isolation Forest).
 - Viết paper trên Overleaf theo cấu trúc mẫu (12–15 trang); tự đọc và xác thực từng tài liệu tham khảo trước khi viết câu khẳng định (mail mới nhất của GVHD).
