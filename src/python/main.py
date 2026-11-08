@@ -45,22 +45,14 @@ def main():
     import hashlib
     import json
     import os
-    import sys
     import time
     from collections import Counter
     from datetime import datetime
-    from pathlib import Path
 
     import numpy as np
     import pandas as pd
     import torch
     from torch import nn
-
-    PACKAGE_ROOT = Path.cwd()
-    if not (PACKAGE_ROOT / "package").is_dir():
-        PACKAGE_ROOT = PACKAGE_ROOT / "src"
-    if str(PACKAGE_ROOT) not in sys.path:
-        sys.path.insert(0, str(PACKAGE_ROOT))
 
     # ### **Kiểm tra GPU**
     # Cell 4
