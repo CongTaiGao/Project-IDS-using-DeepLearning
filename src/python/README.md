@@ -1,3 +1,32 @@
+
+# Installing a Virtual Enviroment & Dependencies 
+
+**Create a virtual enviroment**
+    
+- Windows / Powershell
+
+```bash
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+- Linux / zsh Terminal
+
+
+```bash
+python3 -m venv .venv
+./.venv/bin/Activate
+```
+
+
+**Install dependencies**
+
+```bash
+py -m pip install -r src/requirements.txt
+```
+
+---
+
 # Running the Python Programs
 
 This guide covers the full experiment and the short commands for reviewing saved metrics and plots without training the models again.
@@ -7,7 +36,7 @@ This guide covers the full experiment and the short commands for reviewing saved
 From the repository root, run:
 
 ```bash
-python src/package/main.py
+python src/python/main.py
 ```
 
 The program sets the working directory to the repository root automatically and does not read or execute the Jupyter notebook. Make sure the required Python packages are installed and that either `datasets/data_capec_multilabel.csv` or `datasets/SR-BH 2020.zip` is available.
@@ -19,13 +48,13 @@ The full run performs preprocessing, baseline training and evaluation, ablation 
 Run baseline only:
 
 ```bash
-python src/package/main.py --mode baseline
+python src/python/main.py --mode baseline
 ```
 
 Run ablation only:
 
 ```bash
-python src/package/main.py --mode ablation
+python src/python/main.py --mode ablation
 ```
 
 The baseline mode runs the configured shared splits and baseline models. The ablation mode runs the configured ablation configurations and splits. Both modes still prepare the dataset and create a new result/checkpoint folder. If `--mode` is omitted, the program runs both sections.
@@ -33,12 +62,12 @@ The baseline mode runs the configured shared splits and baseline models. The abl
 To reuse checkpoints from a previous run, pass the folder containing the matching split checkpoints:
 
 ```bash
-python src/package/main.py --mode baseline --reuse-model-dir models/RUN_FOLDER/SHARED_SPLITS_FOLDER
+python src/python/main.py --mode baseline --reuse-model-dir models/RUN_FOLDER/SHARED_SPLITS_FOLDER
 ```
 
 For ablation checkpoints, use the corresponding shared-splits folder; it should contain an `ablation/` subfolder. Reuse succeeds only when the checkpoint matches the current data split and model configuration. Missing or mismatched checkpoints are trained again.
 
-The reusable files in `src/package/` are imported by these entry points. They are not meant to be run individually.
+The reusable files in `src/python/` are imported by these entry points. They are not meant to be run individually.
 
 ## 3. Review saved metrics
 
@@ -47,19 +76,19 @@ Run these commands from the repository root. Replace `RUN_FOLDER` with the name 
 Show mean and standard deviation for the five-seed baseline results:
 
 ```bash
-python src/package/view_results.py --results-dir docs/results/RUN_FOLDER --view metrics
+python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view metrics
 ```
 
 Show ablation results:
 
 ```bash
-python src/package/view_results.py --results-dir docs/results/RUN_FOLDER --view ablation
+python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view ablation
 ```
 
 Show metrics by attack label:
 
 ```bash
-python src/package/view_results.py --results-dir docs/results/RUN_FOLDER --view attacks
+python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view attacks
 ```
 
 These commands read the existing CSV files and do not start training.
@@ -69,7 +98,7 @@ These commands read the existing CSV files and do not start training.
 Recreate the baseline metric bar charts and confusion-matrix plots from `five_seed_results.csv`:
 
 ```bash
-python src/package/view_results.py --results-dir docs/results/RUN_FOLDER --view plots
+python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view plots
 ```
 
 The plots are displayed on screen with `plt.show()` and are not saved as PNG files. This saved-results command does not retrain models. During a complete run, `main.py` also displays preprocessing, training-history, and ablation latent-space plots. The t-SNE latent vectors are currently kept in memory rather than saved to a result file, so the t-SNE plot cannot be recreated from the CSV files alone.
