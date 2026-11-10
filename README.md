@@ -99,9 +99,9 @@ From the repository root, run:
 python src/python/main.py
 ```
 
-The program sets the working directory to the repository root automatically and does not read or execute the Jupyter notebook. Make sure the required Python packages are installed and that either `datasets/data_capec_multilabel.csv` or `datasets/SR-BH 2020.zip` is available.
+> The program sets the working directory to the repository root automatically and does not read or execute the Jupyter notebook. Make sure the required Python packages are installed and that either `datasets/data_capec_multilabel.csv` or `datasets/SR-BH 2020.zip` is available.
 
-The full run performs preprocessing, baseline training and evaluation, ablation experiments, attack-label analysis, and plotting. It can take a long time because it trains multiple models and seeds. Checkpoints are stored under `models/`. Result files are written to a new folder under `docs/results/`; use the folder name printed in the run output.
+> The full run performs preprocessing, baseline training and evaluation, ablation experiments, attack-label analysis, and plotting. It can take a long time because it trains multiple models and seeds. Checkpoints are stored under `models/`. Result files are written to a new folder under `docs/results/`; use the folder name printed in the run output.
 
 
 **Run baseline only**
@@ -116,7 +116,7 @@ python src/python/main.py --mode baseline
 python src/python/main.py --mode ablation
 ```
 
-The baseline mode runs the configured shared splits and baseline models. The ablation mode runs the configured ablation configurations and splits. Both modes still prepare the dataset and create a new result/checkpoint folder. If `--mode` is omitted, the program runs both sections.
+> The baseline mode runs the configured shared splits and baseline models. The ablation mode runs the configured ablation configurations and splits. Both modes still prepare the dataset and create a new result/checkpoint folder. If `--mode` is omitted, the program runs both sections.
 
 **To reuse checkpoints from a previous run**
 
@@ -124,9 +124,9 @@ The baseline mode runs the configured shared splits and baseline models. The abl
 python src/python/main.py --mode baseline --reuse-model-dir models/RUN_FOLDER/SHARED_SPLITS_FOLDER
 ```
 
-For ablation checkpoints, use the corresponding shared-splits folder; it should contain an `ablation/` subfolder. Reuse succeeds only when the checkpoint matches the current data split and model configuration. Missing or mismatched checkpoints are trained again.
+> For ablation checkpoints, use the corresponding shared-splits folder; it should contain an `ablation/` subfolder. Reuse succeeds only when the checkpoint matches the current data split and model configuration. Missing or mismatched checkpoints are trained again.
 
-The reusable files in `src/package/` are imported by these entry points. They are not meant to be run individually.
+> The reusable files in `src/package/` are imported by these entry points. They are not meant to be run individually.
 
 
 **Show mean and standard deviation for the five-seed baseline results**
@@ -147,13 +147,15 @@ python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view a
 python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view attacks
 ```
 
-These commands read the existing CSV files and do not start training.
+> These commands read the existing CSV files and do not start training.
 
 **View baseline plots from saved metrics**
 
 ```bash
 python src/package/view_results.py --results-dir docs/results/RUN_FOLDER --view plots
 ```
+
+---
 
 ### References
 
