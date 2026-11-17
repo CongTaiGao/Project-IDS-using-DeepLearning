@@ -15,7 +15,7 @@
 
 [7] C. Szegedy, W. Liu, Y. Jia, P. Sermanet, S. Reed, D. Anguelov, D. Erhan, V. Vanhoucke và A. Rabinovich, “**[Going Deeper with Convolutions](https://doi.org/10.1109/CVPR.2015.7298594)**,” *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, tr. 1–9, 2015. DOI: [10.1109/CVPR.2015.7298594](https://doi.org/10.1109/CVPR.2015.7298594). [Bản arXiv](https://arxiv.org/abs/1409.4842).
 
-[8] R. K. Srivastava, K. Greff và J. Schmidhuber, “**[Highway Networks](https://doi.org/10.48550/arXiv.1505.00387)**,” *arXiv:1505.00387*, 2015. DOI bản arXiv: [10.48550/arXiv.1505.00387](https://doi.org/10.48550/arXiv.1505.00387).
+[8] R. K. Srivastava, K. Greff và J. Schmidhuber, “**[Training Very Deep Networks](https://proceedings.neurips.cc/paper_files/paper/2015/hash/215a71a12769b056c3c32e7299f1c5ed-Abstract.html)**,” *Advances in Neural Information Processing Systems*, tập 28, 2015. [Trang công bố chính thức (NeurIPS)](https://proceedings.neurips.cc/paper_files/paper/2015/hash/215a71a12769b056c3c32e7299f1c5ed-Abstract.html).
 
 [9] J. Hu, L. Shen và G. Sun, “**[Squeeze-and-Excitation Networks](https://doi.org/10.1109/CVPR.2018.00745)**,” *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, tr. 7132–7141, 2018. DOI: [10.1109/CVPR.2018.00745](https://doi.org/10.1109/CVPR.2018.00745).
 
@@ -37,7 +37,20 @@
 
 [18] L. van der Maaten và G. Hinton, “**[Visualizing Data using t-SNE](https://www.jmlr.org/papers/v9/vandermaaten08a.html)**,” *Journal of Machine Learning Research*, tập 9, tr. 2579–2605, 2008. [Trang công bố chính thức (JMLR)](https://www.jmlr.org/papers/v9/vandermaaten08a.html).
 
-[19] Nhóm phát triển scikit-learn, “**[average_precision_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html)**,” *Tài liệu scikit-learn*. Truy cập ngày 19/10/2026. [Tài liệu chính thức](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
+[19] I. Goodfellow, Y. Bengio và A. Courville, “**[Deep Learning](https://www.deeplearningbook.org/contents/mlp.html)**,” MIT Press, 2016. Chương 6, mục 6.2.1 và 6.2.2.3. [Bản trực tuyến](https://www.deeplearningbook.org/contents/mlp.html).
 
 ---
 
+[20] H. Yamada và R. Kawahara, “**[Evaluation of HTTP Request Anomaly Detection Model Using fastText and Convolutional Autoencoder](https://doi.org/10.23919/comex.2024XBL0060)**,” *IEICE Communications Express*, tập 13, số 7, tr. 240–243, 2024. DOI: [10.23919/comex.2024XBL0060](https://doi.org/10.23919/comex.2024XBL0060).
+
+[21] S. Kaufman, S. Rosset, C. Perlich và O. Stitelman, “**[Leakage in Data Mining: Formulation, Detection, and Avoidance](https://doi.org/10.1145/2382577.2382579)**,” *ACM Transactions on Knowledge Discovery from Data*, tập 6, số 4, bài 15, 2012. DOI: [10.1145/2382577.2382579](https://doi.org/10.1145/2382577.2382579).
+
+[22] C. D. Manning, P. Raghavan và H. Schütze, “**[Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)**,” Cambridge University Press, 2008, chương 8, mục 8.4. [Bản trực tuyến](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html).
+
+[23] J. Liu, Y. Huang, D. Wu, Y. Yang, Y. Chen, L. Chen và Y. Zhang, “**[Multi-Channel Multi-Scale Convolution Attention Variational Autoencoder (MCA-VAE): An Interpretable Anomaly Detection Algorithm Based on Variational Autoencoder](https://doi.org/10.3390/s24165316)**,” *Sensors*, tập 24, số 16, bài 5316, 2024. DOI: [10.3390/s24165316](https://doi.org/10.3390/s24165316).
+
+[24] L. Ruff, R. Vandermeulen, N. Goernitz, L. Deecke, S. A. Siddiqui, A. Binder, E. Müller và M. Kloft, “**[Deep One-Class Classification](https://proceedings.mlr.press/v80/ruff18a.html)**,” *Proceedings of the 35th International Conference on Machine Learning*, PMLR 80, tr. 4393–4402, 2018. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v80/ruff18a.html).
+
+[25] C. Qiu, T. Pfrommer, M. Kloft, S. Mandt và M. Rudolph, “**[Neural Transformation Learning for Deep Anomaly Detection Beyond Images](https://proceedings.mlr.press/v139/qiu21a.html)**,” *Proceedings of the 38th International Conference on Machine Learning*, PMLR 139, tr. 8703–8714, 2021. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v139/qiu21a.html).
+
+---

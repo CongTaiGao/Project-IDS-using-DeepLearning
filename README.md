@@ -1,16 +1,20 @@
-# Development of Web Query Anomaly Detection System Using Latent-Consistent Autoencoder
+# Latent-Consistent Convolutional Autoencoding for Web Request Anomaly Detection
 
 
 **Developed  by**:
 
-- Cao Thong Thai (https://github.com/CongTaiGao)
-- Pham Thuy Tien (https://github.com/ttien-pham)
+- Cao Thong Thai ([CongTaiGao](https://github.com/CongTaiGao))
+- Pham Thuy Tien ([ttien-pham](https://github.com/ttien-pham))
 
-**Academic Supervisor**: Dr. Tran Trung Tin (Email: trantrungtin@tdtu.edu.vn)
+**Academic Supervisor**: Dr. Tran Trung Tin (Github: [tranttin](https://github.com/tranttin) | Email: trantrungtin@tdtu.edu.vn)
 
 ---
 
-### Dataset
+This repository presents a study on web request anomaly detection using the SR-BH 2020 dataset. The proposed MSLG-CAE is a character-level autoencoder that combines multi-scale convolution, a latent feature gate, and latent consistency loss. The study compares MSLG-CAE with traditional and deep learning baselines, examines the contributions of its components and adaptive loss weighting through ablation studies, and analyzes latent representations and anomaly scores to assess how well normal and attack requests are separated.
+
+---
+
+### Dataset:
 
 Dataset Information
 
@@ -42,11 +46,13 @@ Project/
 │
 ├── models/      #include model checkpoints 
 │
-├── src/         #include source code
+├── src/         #include source code python & notebook
 │
 ├──.gitignore
 │
-└── README.md   
+├── README.md   
+│
+└── requirements.txt
 ```
 ---
 
@@ -82,15 +88,13 @@ python3 -m venv .venv
 **Install dependencies**
 
 ```bash
-py -m pip install -r src/requirements.txt
+py -m pip install -r requirements.txt
 ```
 
 ---
 
 
 ### Run Commands:
-
-From the repository root, run:
 
 **Run the complete experiment**
 
@@ -157,13 +161,16 @@ python src/package/view_results.py --results-dir docs/results/RUN_FOLDER --view 
 
 ---
 
-### References
+### Resources:
 
+- [Project Report](docs/report/Baocao.pdf)
 - [Weekly Progress Log](docs/logs/)
-- [Papers](docs/papers/papers.md)
+- [Installation & Usage Guide](src/python/README.md)
+- [Reference Papers](docs/papers/papers.md)
 
+---
 
-*Work in progress...*
+*Last Updated: 2026 Nov 17th*
 
 
 

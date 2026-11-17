@@ -2,6 +2,8 @@
 # Installing a Virtual Enviroment & Dependencies 
 
 **Create a virtual enviroment**
+
+From the repository root, run:
     
 - Windows / Powershell
 
@@ -21,8 +23,10 @@ python3 -m venv .venv
 
 **Install dependencies**
 
+From the repository root, run:
+
 ```bash
-py -m pip install -r src/requirements.txt
+py -m pip install -r requirements.txt
 ```
 
 ---
