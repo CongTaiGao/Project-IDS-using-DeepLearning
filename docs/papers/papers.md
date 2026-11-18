@@ -21,7 +21,7 @@
 
 [10] P. Vincent, H. Larochelle, Y. Bengio và P.-A. Manzagol, “**[Extracting and Composing Robust Features with Denoising Autoencoders](https://doi.org/10.1145/1390156.1390294)**,” *Proceedings of the 25th International Conference on Machine Learning (ICML)*, tr. 1096–1103, 2008. DOI: [10.1145/1390156.1390294](https://doi.org/10.1145/1390156.1390294).
 
-[11] S. Laine và T. Aila, “**[Temporal Ensembling for Semi-Supervised Learning](https://doi.org/10.48550/arXiv.1610.02242)**,” *International Conference on Learning Representations (ICLR)*, 2017. DOI bản arXiv: [10.48550/arXiv.1610.02242](https://doi.org/10.48550/arXiv.1610.02242).
+[11] S. Laine và T. Aila, “**[Temporal Ensembling for Semi-Supervised Learning](https://openreview.net/forum?id=BJ6oOfqge)**,” *International Conference on Learning Representations (ICLR)*, 2017. [Trang công bố chính thức (OpenReview)](https://openreview.net/forum?id=BJ6oOfqge).
 
 [12] Z. Chen, V. Badrinarayanan, C.-Y. Lee và A. Rabinovich, “**[GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks](https://proceedings.mlr.press/v80/chen18a.html)**,” *Proceedings of Machine Learning Research*, tập 80, tr. 794–803, 2018. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v80/chen18a.html).
 
@@ -52,5 +52,33 @@
 [24] L. Ruff, R. Vandermeulen, N. Goernitz, L. Deecke, S. A. Siddiqui, A. Binder, E. Müller và M. Kloft, “**[Deep One-Class Classification](https://proceedings.mlr.press/v80/ruff18a.html)**,” *Proceedings of the 35th International Conference on Machine Learning*, PMLR 80, tr. 4393–4402, 2018. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v80/ruff18a.html).
 
 [25] C. Qiu, T. Pfrommer, M. Kloft, S. Mandt và M. Rudolph, “**[Neural Transformation Learning for Deep Anomaly Detection Beyond Images](https://proceedings.mlr.press/v139/qiu21a.html)**,” *Proceedings of the 38th International Conference on Machine Learning*, PMLR 139, tr. 8703–8714, 2021. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v139/qiu21a.html).
+
+[26] C. Kruegel và G. Vigna, “**[Anomaly Detection of Web-Based Attacks](https://doi.org/10.1145/948109.948144)**,” *Proceedings of the 10th ACM Conference on Computer and Communications Security*, tr. 251–261, 2003. DOI: [10.1145/948109.948144](https://doi.org/10.1145/948109.948144).
+
+[27] H. Mac, D. Truong, L. Nguyen, H. Nguyen, H. A. Tran và D. Tran, “**[Detecting Attacks on Web Applications Using Autoencoder](https://doi.org/10.1145/3287921.3287946)**,” *Proceedings of the Ninth International Symposium on Information and Communication Technology*, tr. 416–421, 2018. DOI: [10.1145/3287921.3287946](https://doi.org/10.1145/3287921.3287946).
+
+[28] A. M. Vartouni, S. S. Kashi và M. Teshnehlab, “**[An Anomaly Detection Method to Detect Web Attacks Using Stacked Auto-Encoder](https://doi.org/10.1109/CFIS.2018.8336654)**,” *2018 6th Iranian Joint Congress on Fuzzy and Intelligent Systems*, tr. 131–134, 2018. DOI: [10.1109/CFIS.2018.8336654](https://doi.org/10.1109/CFIS.2018.8336654).
+
+[29] D. Truong, D. Tran, L. Nguyen, H. Mac, H. A. Tran và T. Bui, “**[Detecting Web Attacks Using Stacked Denoising Autoencoder and Ensemble Learning Methods](https://doi.org/10.1145/3368926.3369715)**,” *Proceedings of the Tenth International Symposium on Information and Communication Technology*, tr. 267–272, 2019. DOI: [10.1145/3368926.3369715](https://doi.org/10.1145/3368926.3369715).
+
+[30] V. Babaey và H. R. Faragardi, “**[Detecting Zero-Day Web Attacks with an Ensemble of LSTM, GRU, and Stacked Autoencoders](https://doi.org/10.3390/computers14060205)**,” *Computers*, tập 14, số 6, bài 205, 2025. DOI: [10.3390/computers14060205](https://doi.org/10.3390/computers14060205).
+
+[31] Y. Kim, “**[Convolutional Neural Networks for Sentence Classification](https://doi.org/10.3115/v1/D14-1181)**,” *Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing*, tr. 1746–1751, 2014. DOI: [10.3115/v1/D14-1181](https://doi.org/10.3115/v1/D14-1181).
+
+[32] X. Zhang, J. Zhao và Y. LeCun, “**[Character-Level Convolutional Networks for Text Classification](https://proceedings.neurips.cc/paper_files/paper/2015/hash/250cf8b51c773f3f8dc8b4be867a9a02-Abstract.html)**,” *Advances in Neural Information Processing Systems*, tập 28, 2015. [Trang công bố chính thức (NeurIPS)](https://proceedings.neurips.cc/paper_files/paper/2015/hash/250cf8b51c773f3f8dc8b4be867a9a02-Abstract.html).
+
+[33] Y. N. Dauphin, A. Fan, M. Auli và D. Grangier, “**[Language Modeling with Gated Convolutional Networks](https://proceedings.mlr.press/v70/dauphin17a.html)**,” *Proceedings of the 34th International Conference on Machine Learning*, PMLR 70, tr. 933–941, 2017. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v70/dauphin17a.html).
+
+[34] H. Park, J. Noh và B. Ham, “**[Learning Memory-Guided Normality for Anomaly Detection](https://doi.org/10.1109/CVPR42600.2020.01438)**,” *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition*, tr. 14360–14369, 2020. DOI: [10.1109/CVPR42600.2020.01438](https://doi.org/10.1109/CVPR42600.2020.01438).
+
+[35] M. Sajjadi, M. Javanmardi và T. Tasdizen, “**[Regularization with Stochastic Transformations and Perturbations for Deep Semi-Supervised Learning](https://proceedings.neurips.cc/paper_files/paper/2016/hash/30ef30b64204a3088a26bc2e6ecf7602-Abstract.html)**,” *Advances in Neural Information Processing Systems*, tập 29, 2016. [Trang công bố chính thức (NeurIPS)](https://proceedings.neurips.cc/paper_files/paper/2016/hash/30ef30b64204a3088a26bc2e6ecf7602-Abstract.html).
+
+[36] A. Tarvainen và H. Valpola, “**[Mean Teachers Are Better Role Models: Weight-Averaged Consistency Targets Improve Semi-Supervised Deep Learning Results](https://proceedings.neurips.cc/paper_files/paper/2017/hash/68053af2923e00204c3ca7c6a3150cf7-Abstract.html)**,” *Advances in Neural Information Processing Systems*, tập 30, 2017. [Trang công bố chính thức (NeurIPS)](https://proceedings.neurips.cc/paper_files/paper/2017/hash/68053af2923e00204c3ca7c6a3150cf7-Abstract.html).
+
+[37] K. Sohn, D. Berthelot, N. Carlini, Z. Zhang, H. Zhang, C. A. Raffel, E. D. Cubuk, A. Kurakin và C.-L. Li, “**[FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence](https://proceedings.neurips.cc/paper_files/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html)**,” *Advances in Neural Information Processing Systems*, tập 33, 2020. [Trang công bố chính thức (NeurIPS)](https://proceedings.neurips.cc/paper_files/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html).
+
+[38] T. Chen, S. Kornblith, M. Norouzi và G. Hinton, “**[A Simple Framework for Contrastive Learning of Visual Representations](https://proceedings.mlr.press/v119/chen20j.html)**,” *Proceedings of the 37th International Conference on Machine Learning*, PMLR 119, tr. 1597–1607, 2020. [Trang công bố chính thức (PMLR)](https://proceedings.mlr.press/v119/chen20j.html).
+
+[39] A. Kendall, Y. Gal và R. Cipolla, “**[Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics](https://doi.org/10.1109/CVPR.2018.00781)**,” *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition*, tr. 7482–7491, 2018. DOI: [10.1109/CVPR.2018.00781](https://doi.org/10.1109/CVPR.2018.00781).
 
 ---
