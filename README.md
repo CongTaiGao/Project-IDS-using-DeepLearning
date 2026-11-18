@@ -1,4 +1,4 @@
-# Latent-Consistent Convolutional Autoencoding for Web Request Anomaly Detection
+# Latent-Consistent Convolutional Autoencoder for Web Request Anomaly Detection
 
 
 **Developed  by**:
