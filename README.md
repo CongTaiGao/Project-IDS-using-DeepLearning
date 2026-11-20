@@ -1,5 +1,7 @@
 # Latent-Consistent Convolutional Autoencoder for Web Request Anomaly Detection
 
+*Official thesis title (elit): Development of Web Query Anomaly Detection System Using Latent-Consistent Autoencoder*
+
 
 **Developed  by**:
 
