@@ -7,8 +7,8 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from .data import reset_seed
-from .losses import (
+from python.data import reset_seed
+from python.losses import (
     AdaptiveLambdaCon,
     adaptive_loss,
     aug_ids,
@@ -16,8 +16,8 @@ from .losses import (
     mask_chars,
     shared_encoder_parameters,
 )
-from .models import MS1DCNNAE, make_dl
-from .scoring import get_scores
+from python.models import MS1DCNNAE, make_dl
+from python.scoring import get_scores
 
 
 def reconstruction_loss(model, ids, model_input, criterion):

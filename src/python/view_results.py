@@ -1,3 +1,4 @@
+"""Read saved experiment CSVs and display summaries or baseline plots."""
 
 import argparse
 import os
@@ -66,7 +67,7 @@ def _show_plots(result_dir):
         .reindex(models)
     )
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from package.visualization import plot_baseline_metrics
+    from python.visualization import plot_baseline_metrics
 
     plot_baseline_metrics(test_stats, models)
 

@@ -2,7 +2,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from .losses import CharCE
+from python.losses import CharCE
 
 
 class LatentFeatureGate(nn.Module):

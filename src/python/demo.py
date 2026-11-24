@@ -1,31 +1,40 @@
-"""Chấm điểm bất thường cho request HTTP bằng MSLG-CAE đã huấn luyện.
+"""Chấm điểm request HTTP bằng MSLG-CAE đã huấn luyện.
 
-Nạp checkpoint MSLG-CAE (cấu hình chính: cổng nhân + L_con + L_sparse, trọng số cố định, trần 30 vòng), chấm điểm request
-nhập trên Terminal và so với ngưỡng T* đã chọn trên tập xác thực (F1 lớn nhất với FPR <= 10%). Tô màu từng ký tự theo lỗi
-tái tạo (cross-entropy) để thấy phần nào của request làm điểm cao.
+Mô hình mặc định là baseline MSLG-CAE của seed 986923: tái tạo chéo entropy, cổng nhân,
+latent consistency loss với hệ số 0,1 và sparse gate loss với hệ số 1e-5. Adaptive weighting
+được tắt; checkpoint được chọn ở epoch 30. Mô hình nhận chuỗi ký tự dài tối đa 216, dùng từ
+điển đã lưu cùng checkpoint.
 
-Mạng, hàm mất mát, mã hóa ký tự và cách chấm điểm dùng chung module của src/python (models.build_conv_ae,
-losses.char_ce_tokens, data.encode_char_level, scoring.ce_scores), cùng mã với lượt huấn luyện. Chuẩn hóa chuỗi giống
-clean_text trong data.prep_web: NFKC, ký tự điều khiển thành khoảng trắng, gộp khoảng trắng, chữ thường, nối
-"phương thức đích phiên bản".
+Điểm bất thường dựa trên lỗi tái tạo chéo entropy ở ký tự. Cách chấm dùng 10% lỗi lớn nhất,
+nhiệt độ 2,0, số mũ lỗi 1,25 và hiệu chỉnh theo độ dài với số mũ 0,50. Ngưỡng T* được đọc
+từ dòng Validation trong CSV kết quả, khớp với seed của checkpoint; ngưỡng được chọn để tối đa
+hóa F1 với beta=1 và FPR không vượt 10%. Nhãn trong các ví dụ chỉ để đối chiếu, không tham gia
+vào quyết định của mô hình.
 
-Mặc định dùng lần chia 1 (seed 986923) của lượt chính thức:
-  - checkpoint: models/week11/.../ablation/ab_C3_L_con_split_986923_seed_986923.pth. Điểm thô của MSLG-CAE trong bảng
-    RQ1 (lượt GK_02) trùng điểm thô của checkpoint này (log tuần 12, mục 2.2), nên đây là mô hình chính.
-  - ngưỡng: cột T* dòng Validation của MSLG-CAE, lần chia 1, trong results_w11_GK_02/five_seed_results.csv.
-Kiểm tra tái lập: src/python/week16/kiem_tra_demo.py.
+Đầu vào được chuẩn hóa NFKC, ký tự điều khiển được thay bằng khoảng trắng, khoảng trắng được
+gộp lại và chữ được chuyển thành chữ thường. Nếu chỉ nhập đường dẫn, chương trình tự thêm GET
+và HTTP/1.1. Chuỗi dài hơn 216 ký tự bị cắt; ký tự ngoài từ điển được ánh xạ thành <UNK>. Kết
+quả gồm điểm, ngưỡng, kết luận và các vị trí có lỗi tái tạo cao nhất; có thể tắt màu bằng
+--khong_mau. Chương trình chỉ suy luận, không huấn luyện lại.
 
-Cách chạy (từ thư mục gốc repo):
-    python src/python/demo.py "GET /blog/index.php?id=1' or 1=1-- HTTP/1.1"
-    python src/python/demo.py /wp-login.php          # chỉ đường dẫn: tự thêm GET ... HTTP/1.1
-    python src/python/demo.py                        # chế độ hỏi đáp, gõ từng request, Enter trống để thoát
-    python src/python/demo.py --tep requests.txt     # mỗi dòng một request
-    python src/python/demo.py --mau                  # chạy vài ví dụ có sẵn
+Mặc định dùng checkpoint models/default/mslg_c3_benign_split_986923_seed_986923.pth và ngưỡng
+tương ứng trong models/default/five_seed_results.csv. CSV có ngưỡng cho cả năm seed. Khi chọn
+seed khác, truyền checkpoint cùng seed bằng --checkpoint.
+
+Ví dụ (chạy từ thư mục gốc repository, sau khi kích hoạt môi trường có PyTorch):
+    python src/python/demo.py "GET /index.php?id=1 HTTP/1.1"
+    python src/python/demo.py "/wp-login.php"
+    python src/python/demo.py --tep requests.txt
+    python src/python/demo.py --mau
+    python src/python/demo.py  # nhập request liên tục; Enter trống để thoát
+    python src/python/demo.py --mau --khong_mau --top 0
+
+Dùng checkpoint của seed khác (CSV mặc định tự tra T* theo seed):
+    python src/python/demo.py --mau --checkpoint models/default/mslg_c3_benign_split_175094_seed_175094.pth
 """
 
 import argparse
 import csv
-import importlib
 import os
 import re
 import sys
@@ -36,17 +45,15 @@ import torch
 
 PKG_DIR = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("IDS_ROOT") or PKG_DIR.parents[1])
-# Nạp các module cùng thư mục như một package, không phụ thuộc tên thư mục (hiện là src/python)
 if str(PKG_DIR.parent) not in sys.path:
     sys.path.insert(0, str(PKG_DIR.parent))
-_data = importlib.import_module(f"{PKG_DIR.name}.data")
-_losses = importlib.import_module(f"{PKG_DIR.name}.losses")
-_models = importlib.import_module(f"{PKG_DIR.name}.models")
-_scoring = importlib.import_module(f"{PKG_DIR.name}.scoring")
+from python import data as _data
+from python import losses as _losses
+from python import models as _models
+from python import scoring as _scoring
 
-CKPT = ROOT / "models" / "week11" / "sv1_w11_01" / "SHARED_SPLITS_20261019_130436_557577" / "ablation" / \
-    "ab_C3_L_con_split_986923_seed_986923.pth"
-KET_QUA = ROOT / "docs" / "logs" / "week11" / "results" / "sv1_results" / "results_w11_GK_02" / "five_seed_results.csv"
+CKPT = ROOT / "models" / "default" / "mslg_c3_benign_split_986923_seed_986923.pth"
+KET_QUA = ROOT / "models" / "default" / "five_seed_results.csv"
 # Ví dụ lấy từ tập kiểm thử của lần chia 1 (đúng nhãn trong SR-BH 2020), gồm cả trường hợp mô hình đoán sai
 MAU = [
     ("GET /blog/wp-includes/js/wp-embed.min.7z.js HTTP/1.1", "Normal"),
@@ -152,8 +159,7 @@ def main():
 
     for p, ten in ((args.checkpoint, "checkpoint"), (args.ket_qua if args.nguong is None else None, "file kết quả")):
         if p and not os.path.exists(p):
-            raise SystemExit(f"Không thấy {ten}: {p}\nChạy từ repo có thư mục models/ và docs/logs/week11/, đặt IDS_ROOT, "
-                             f"hoặc dùng --checkpoint / --nguong.")
+            raise SystemExit(f"Không thấy {ten}: {p}\nHãy kiểm tra đường dẫn hoặc truyền --checkpoint, --ket_qua / --nguong.")
     if os.name == "nt":
         os.system("")  # bật mã màu ANSI trên cửa sổ console Windows
     model, vocab, max_len, ck = nap_mo_hinh(args.checkpoint)

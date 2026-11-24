@@ -1,3 +1,5 @@
+"""Entry point for running the experiment flow independently."""
+
 import argparse as _argparse
 import os as _os
 import sys as _sys
@@ -21,6 +23,12 @@ def main():
         help="Experiment section to run (default: all).",
     )
     parser.add_argument(
+        "--n-seeds",
+        type=int,
+        default=5,
+        help="Number of configured shared splits to run (1-5; default: 5).",
+    )
+    parser.add_argument(
         "--reuse-model-dir",
         help=(
             "Optional checkpoint folder to reuse. Pass the SHARED_SPLITS_... "
@@ -28,6 +36,8 @@ def main():
         ),
     )
     args = parser.parse_args()
+    if not 1 <= args.n_seeds <= 5:
+        parser.error("--n-seeds must be between 1 and 5")
     run_baseline = args.mode in ("all", "baseline")
     run_ablation_mode = args.mode in ("all", "ablation")
 
@@ -59,7 +69,7 @@ def main():
     import shutil
     import subprocess
 
-    from package.visualization import (
+    from python.visualization import (
         plot_ablation_tsne,
         plot_baseline_metrics,
         plot_character_frequency,
@@ -80,7 +90,7 @@ def main():
 
     # ### **Tiền xử lý truy vấn Web/HTTP**
     # Cell 6
-    from package.data import find_csv, prep_web, split_web
+    from python.data import find_csv, prep_web, split_web
 
     data_dir = (
         "../datasets" if os.path.basename(os.getcwd()) == "src" else "datasets"
@@ -106,7 +116,7 @@ def main():
 
     # ### **Tuần 2 - SV2: Char-level Indexing & Thống kê dữ liệu**
     # Cell 8
-    from package.data import encode_char_level, encode_matrix
+    from python.data import encode_char_level, encode_matrix
 
     label_columns = [
         column
@@ -288,17 +298,17 @@ def main():
 
     # ### **Dataloader**
     # Cell 17
-    from package.data import SplitContext, WebSource, make_loaders
+    from python.data import SplitContext, WebSource, make_loaders
 
     web_source = WebSource(web_data, web_stamp, encoded_cache)
 
     # ### **Seed Init**
     # Cell 19
-    from package.data import reset_seed
+    from python.data import reset_seed
 
     # Bật random_seeds để sinh bộ seed mới; tắt để tái hiện bộ seed cố định.
     random_seeds = False
-    n_seeds = 5
+    n_seeds = args.n_seeds
     seed_pool = (986923, 553058, 217872, 778667, 175094)
     seeds = (
         tuple(
@@ -375,18 +385,18 @@ def main():
     # #### **Đặc trưng cho Isolation Forest, One-Class SVM và LOF**
     # Cell 31
     # Cell 32
-    from package.classical import make_features
+    from python.classical import make_features
 
     # Cell 35
     # Cell 37
-    from package.metrics import eval_t, make_stage_rows
+    from python.metrics import eval_t, make_stage_rows
 
     # Cell 36
-    from package.models import make_dl
+    from python.models import make_dl
 
     # ### **Đánh giá 5 seeds MSLG-CAE và các baseline, gồm CNN-AE**
     # Cell 34
-    from package.scoring import (
+    from python.scoring import (
         save_scores,
     )
 
@@ -502,8 +512,8 @@ def main():
 
     # Cell 38
     # Cell 39
-    from package.classical import make_ml
-    from package.training import train_dl
+    from python.classical import make_ml
+    from python.training import train_dl
 
     # Khi báo cáo cuối: khóa hyperparameter trước khi xem Test.
 
@@ -830,7 +840,7 @@ def main():
         plot_baseline_metrics(base_test_stats, model_names)
 
         # Cell 44
-        from package.resources import measure_latency_vram
+        from python.resources import measure_latency_vram
 
         # Đo latency suy luận và peak VRAM cho ba mô hình học sâu
 
@@ -931,7 +941,7 @@ def main():
 
     # ### **Ablation Study theo cơ chế bật/tắt**
     # Cell 46
-    from package.ablation import run_ablation_case
+    from python.ablation import run_ablation_case
 
     # Cell 47
     ablation_cfg = {

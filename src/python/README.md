@@ -63,6 +63,14 @@ python src/python/main.py --mode ablation
 
 The baseline mode runs the configured shared splits and baseline models. The ablation mode runs the configured ablation configurations and splits. Both modes still prepare the dataset and create a new result/checkpoint folder. If `--mode` is omitted, the program runs both sections.
 
+For a one-seed check, use the first configured seed:
+
+```bash
+python src/python/main.py --mode all --n-seeds 1
+```
+
+The option also works with `--mode baseline` or `--mode ablation`. Ablation runs at most three shared splits.
+
 To reuse checkpoints from a previous run, pass the folder containing the matching split checkpoints:
 
 ```bash
@@ -107,7 +115,19 @@ python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view p
 
 The plots are displayed on screen with `plt.show()` and are not saved as PNG files. This saved-results command does not retrain models. During a complete run, `main.py` also displays preprocessing, training-history, and ablation latent-space plots. The t-SNE latent vectors are currently kept in memory rather than saved to a result file, so the t-SNE plot cannot be recreated from the CSV files alone.
 
-## 5. Result files
+## 5. Run CLI demo
+
+```bash
+python src/python/demo.py 
+```
+
+Display available command-line options:
+
+```bash
+python src/python/demo.py --help
+```
+
+## 6. Result files
 
 A completed run may contain these files under `docs/results/RUN_FOLDER/`:
 
@@ -119,17 +139,3 @@ A completed run may contain these files under `docs/results/RUN_FOLDER/`:
 - `raw_scores_*.npz`: validation and test scores used for threshold-based evaluation.
 
 A run interrupted before completion may contain only some of these files. The `--view` option requires the corresponding CSV to exist in the selected results folder.
-
-## 6. Score a single HTTP request (demo)
-
-Score one request with the trained MSLG-CAE (main configuration, split 1, seed 986923) and compare it with the threshold T* selected on the validation set. Each character is colored by its reconstruction error.
-
-```bash
-python src/python/demo.py "GET /blog/index.php?id=1' or 1=1-- HTTP/1.1"
-python src/python/demo.py --mau
-python src/python/demo.py
-```
-
-`--mau` runs built-in test-set examples, and running without arguments starts an interactive prompt (empty line to quit). Use `--tep FILE` to score one request per line, `--nguong` to set the threshold manually, and `--khong_mau` to disable ANSI colors. The demo needs the checkpoint under `models/week11/` and `five_seed_results.csv` under `docs/logs/week11/results/sv1_results/results_w11_GK_02/`.
-
-`src/python/week16/kiem_tra_demo.py` checks that the demo reproduces the official raw scores of split 1; the result is stored in `src/python/week16/ket_qua/kiem_tra_demo.json`.
