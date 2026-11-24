@@ -119,3 +119,17 @@ A completed run may contain these files under `docs/results/RUN_FOLDER/`:
 - `raw_scores_*.npz`: validation and test scores used for threshold-based evaluation.
 
 A run interrupted before completion may contain only some of these files. The `--view` option requires the corresponding CSV to exist in the selected results folder.
+
+## 6. Score a single HTTP request (demo)
+
+Score one request with the trained MSLG-CAE (main configuration, split 1, seed 986923) and compare it with the threshold T* selected on the validation set. Each character is colored by its reconstruction error.
+
+```bash
+python src/python/demo.py "GET /blog/index.php?id=1' or 1=1-- HTTP/1.1"
+python src/python/demo.py --mau
+python src/python/demo.py
+```
+
+`--mau` runs built-in test-set examples, and running without arguments starts an interactive prompt (empty line to quit). Use `--tep FILE` to score one request per line, `--nguong` to set the threshold manually, and `--khong_mau` to disable ANSI colors. The demo needs the checkpoint under `models/week11/` and `five_seed_results.csv` under `docs/logs/week11/results/sv1_results/results_w11_GK_02/`.
+
+`src/python/week16/kiem_tra_demo.py` checks that the demo reproduces the official raw scores of split 1; the result is stored in `src/python/week16/ket_qua/kiem_tra_demo.json`.

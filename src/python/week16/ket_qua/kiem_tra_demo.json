@@ -1,0 +1,94 @@
+{
+ "split_seed": 986923,
+ "T": 0.05655210092663765,
+ "n_test": 52512,
+ "vocab_khop": true,
+ "test_ids_khop": true,
+ "n_chuoi_kiem_tra_tien_xu_ly": 164555,
+ "n_chuoi_bi_doi": 0,
+ "lech_tuyet_doi_max": 0.0013272762298583984,
+ "lech_tuyet_doi_tb": 0.00010291691432939842,
+ "n_doi_phia": 2,
+ "recall_demo": 0.9563248465331589,
+ "fpr_demo": 0.10122218740206831,
+ "recall_gk02": 0.9563751635302405,
+ "fpr_gk02": 0.10122218740206831,
+ "cham_tung_mau": [
+  {
+   "chi_so": 33446,
+   "cham": 0.026649150997400284,
+   "diem_tho": 0.02664957568049431
+  },
+  {
+   "chi_so": 26839,
+   "cham": 0.13170894980430603,
+   "diem_tho": 0.13156844675540924
+  },
+  {
+   "chi_so": 14166,
+   "cham": 0.4205469787120819,
+   "diem_tho": 0.42059698700904846
+  },
+  {
+   "chi_so": 16164,
+   "cham": 0.8975459933280945,
+   "diem_tho": 0.8974992036819458
+  },
+  {
+   "chi_so": 44664,
+   "cham": 1.7688802480697632,
+   "diem_tho": 1.7687631845474243
+  }
+ ],
+ "vi_du": [
+  {
+   "request": "get /blog/wp-includes/js/wp-embed.min.7z.js http/1.1",
+   "nhan_goc": "Normal",
+   "diem": 0.018643107265233994,
+   "ti_le_nguong": 0.329662505190016,
+   "bat_thuong": false
+  },
+  {
+   "request": "get /blog/index.php/0w45pz4p/amet-et-deleniti-tenetur-minima/embed http/1.1",
+   "nhan_goc": "Normal",
+   "diem": 0.019949505105614662,
+   "ti_le_nguong": 0.3527632886971645,
+   "bat_thuong": false
+  },
+  {
+   "request": "get /blog/index.php/search%25%27++--+/internet/feed http/1.1",
+   "nhan_goc": "SQL Injection",
+   "diem": 0.9743226170539856,
+   "ti_le_nguong": 17.228760754935134,
+   "bat_thuong": true
+  },
+  {
+   "request": "get /blog/wp-login.php?loggedout=true%0acat+%2fetc%2fpasswd%0a http/1.1",
+   "nhan_goc": "OS Command Injection, Path Traversal",
+   "diem": 0.5372838973999023,
+   "ti_le_nguong": 9.50068854377126,
+   "bat_thuong": true
+  },
+  {
+   "request": "get /blog/any%0aset-cookie%3a+tamper%3d8e1bfa12-5f46-4ccd-8412-1d519dcf941a?rsd http/1.1",
+   "nhan_goc": "HTTP Response Splitting",
+   "diem": 0.6699032187461853,
+   "ti_le_nguong": 11.845770674642466,
+   "bat_thuong": true
+  },
+  {
+   "request": "get /blog/wp-includes/js%27/shortcode.min.js?ver=4.9.5 http/1.1",
+   "nhan_goc": "SQL Injection (mô hình bỏ sót)",
+   "diem": 0.03652430698275566,
+   "ti_le_nguong": 0.6458523447278627,
+   "bat_thuong": false
+  },
+  {
+   "request": "get /blog%7c%7ccat+%2fetc%2fpasswd/index.php/search/context http/1.1",
+   "nhan_goc": "Normal, dù chứa payload cat /etc/passwd (nhãn của bộ dữ liệu, xem mục 4.4.4)",
+   "diem": 0.08345635235309601,
+   "ti_le_nguong": 1.4757427396262424,
+   "bat_thuong": true
+  }
+ ]
+}
