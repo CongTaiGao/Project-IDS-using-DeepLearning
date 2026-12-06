@@ -16,13 +16,13 @@ Repository này trình bày nghiên cứu phát hiện yêu cầu Web bất thư
 
 ## Tập dữ liệu
 
-Thông tin tập dữ liệu
+### Thông tin tập dữ liệu
 
 - **Tên**: SR-BH20 Multi-label Dataset
 
 - **Tác giả**: Tomás Sureda Riera, Juan Ramón Bermejo Higuera, Javier Bermejo Higuera, José Javier Martínez Herraiz, Juan Antonio Sicilia Montalvo
 
-- **Nguồn**: https://fkie-cad.github.io/COMIDDS/content/datasets/sr_bh_2020/
+- **Nguồn**: [Harvard Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/OGOIXX)
 
 - **DOI**: 10.7910/DVN/OGOIXX
 
@@ -33,7 +33,6 @@ Thông tin tập dữ liệu
 - **Giấy phép**: CC0 1.0
 
 - **Tài liệu tham khảo**: *A new multi-label dataset for Web attacks CAPEC classification using machine learning techniques, Computers & Security, 2022.*
-
 
 
 ## Cấu trúc repository
@@ -77,14 +76,17 @@ Project/
 git clone https://github.com/CongTaiGao/Project-IDS-using-DeepLearning
 cd Project-IDS-using-DeepLearning
 ```
-
+**Tải xuống tập dữ liệu**
+```bash
+python datasets/download_data.py
+```
 
 **Tạo môi trường ảo**
     
 - Windows / Powershell
 
 ```bash
-py -m venv .venv
+python -m venv .venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
@@ -93,7 +95,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
 source ./.venv/bin/activate
 ```
 
@@ -101,7 +103,7 @@ source ./.venv/bin/activate
 **Cài đặt các thư viện phụ thuộc**
 
 ```bash
-py -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 

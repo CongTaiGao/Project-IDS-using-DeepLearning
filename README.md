@@ -16,13 +16,13 @@ This repository presents a study on web request anomaly detection using the SR-B
 
 ## Dataset
 
-Dataset Information
+### Dataset Information
 
 - **Name**: SR-BH20 Multi-label Dataset
 
 - **Authors**: Tomás Sureda Riera, Juan Ramón Bermejo Higuera, Javier Bermejo Higuera, José Javier Martínez Herraiz, Juan Antonio Sicilia Montalvo
 
-- **Source**: https://fkie-cad.github.io/COMIDDS/content/datasets/sr_bh_2020/
+- **Source**: [Harvard Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/OGOIXX)
 
 - **DOI**: 10.7910/DVN/OGOIXX
 
@@ -33,7 +33,6 @@ Dataset Information
 - **License**: CC0 1.0
 
 - **Reference**: *A new multi-label dataset for Web attacks CAPEC classification using machine learning techniques, Computers & Security, 2022.*
-
 
 
 ## Repository structure
@@ -78,13 +77,18 @@ git clone https://github.com/CongTaiGao/Project-IDS-using-DeepLearning
 cd Project-IDS-using-DeepLearning
 ```
 
+**Download dataset**
+```bash
+python datasets/download_data.py
+```
+
 
 **Create a virtual enviroment**
     
 - Windows / Powershell
 
 ```bash
-py -m venv .venv
+python -m venv .venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
@@ -93,7 +97,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
 source ./.venv/bin/activate
 ```
 
@@ -101,7 +105,7 @@ source ./.venv/bin/activate
 **Install dependencies**
 
 ```bash
-py -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 
