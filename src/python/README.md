@@ -9,6 +9,7 @@ From the repository root, run:
 
 ```bash
 py -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -17,7 +18,7 @@ py -m venv .venv
 
 ```bash
 python3 -m venv .venv
-./.venv/bin/Activate
+source ./.venv/bin/activate
 ```
 
 
