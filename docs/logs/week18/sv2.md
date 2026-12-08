@@ -97,9 +97,20 @@ Tải mã nguồn Overleaf mới nhất (`2027___ICCIES___...zip`), soạn bản
 - Viết lại abstract theo 5 phần (bối cảnh, khoảng trống, mục tiêu và phương pháp, kết quả, đóng góp), 247 từ.
 - Theo góp ý GVHD (29/11): bỏ đường kẻ tách nhóm đối chứng một lớp, bỏ ± std ở các bảng kết quả chính (giữ ở bảng ablation), xếp mô hình từ yếu đến mạnh theo AUROC test, MSLG-CAE ở dòng cuối; bảng kiểm định và bảng FPR xếp cùng thứ tự.
 
+Rà bản PDF sau khi biên dịch (15 trang):
+- **Tham chiếu `??`:** câu NeuTraL AD trỏ tới `tab:validation`, nhưng bảng validation không được `\input` vào bài (bản gốc cũng vậy). Sửa câu chỉ trỏ tới Table 2. Kiểm lại bằng script: 15/15 `\ref` đều có nhãn trong bài; 32/32 tài liệu tham khảo được trích; 6/6 bảng, 2/2 hình được nhắc.
+- **Bảng 6 (phân bố điểm) đổi sang T\* như chú thích**, cùng 3 ô đã sửa ở Bảng 4.18 của báo cáo: dòng phân vị 10% lớp tấn công p 0.045 → **0.044**; dòng phân vị 95% lớp thường MS+G+R 0.62 → **0.61**, p 0.041 → **0.040**. Các ô còn lại khớp (cột MS tính thêm: −0.7305, −0.1808, +0.7014).
+- Thiếu dấu cách "adaptation;its" (trang 9), đã sửa.
+- Bảng 2 đổi vị trí `[t]` → `[!b]` để câu cuối trang 7 không bị bảng chen giữa; vẫn 15 trang.
+- **Tài liệu tham khảo:** tra metadata qua Crossref, trang PMLR, NeurIPS.
+  - Thêm số trang còn thiếu: Dauphin 933–941, Kendall 7482–7491, Kim 1746–1751, Park (MNAD) 14360–14369, Vartouni 131–134; E-WebGuard thêm tập 148, mã bài 104127.
+  - Đổi 2 bản arXiv sang bản có phản biện: WAMM → IEEE Access 14, 61512–61527 (2026), DOI 10.1109/ACCESS.2026.3685450; Highway Networks → "Training Very Deep Networks", NeurIPS 28 (2015).
+  - HTTP2vec (arXiv 2108.01763) chưa có bản đăng chính thức. Cùng nhóm tác giả có Sec2vec (ACM SAC 2023, tr. 1154–1162) nhưng là bài khác (so sánh BoW, fastText, RoBERTa cho phân loại), nên chưa thay, chờ nhóm quyết.
+
 ---
 
 ### 7. Việc tuần tới
 
 - Theo kế hoạch dòng Tuần 20, phần SV2: kiểm tra link GitHub mã nguồn, quyền truy cập cho giảng viên.
 - Xuất lại PDF sau khi SV1 xác nhận mục 5, cập nhật số trang mục lục.
+- ICCIES: quyết cách xử lý HTTP2vec (đổi sang Sec2vec và viết lại câu, giữ bản arXiv, hoặc bỏ).
