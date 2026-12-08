@@ -7076,12 +7076,12 @@
   "nhom": "epoch",
   "muc": "Mục 4.1.3",
   "mo_ta": "Test Recall trần 50",
-  "bao_cao": 0.9293,
+  "bao_cao": 0.9292,
   "tinh_lai": 0.9292113913798703,
-  "lech": -8.860862012971538e-05,
-  "trang_thai": "LỆCH",
+  "lech": 1.139137987027361e-05,
+  "trang_thai": "khớp",
   "nguon": "GK_01 RQ1 MSLG-CAE (3 lần chia), ngưỡng T*",
-  "ghi_chu": "Báo cáo lấy từ so_30_50_epoch.json; script đó dùng ngưỡng FPR_val = 10% thay vì T*; theo T* là 0,9292"
+  "ghi_chu": "so_30_50_epoch.json dùng ngưỡng FPR_val = 10% (0,9293); báo cáo sửa theo T* (0,9292) ở tuần 18"
  },
  {
   "nhom": "epoch",
@@ -7341,10 +7341,10 @@
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 5% của lớp tấn công: chỉ L_rec",
   "bao_cao": -0.66,
-  "tinh_lai": -0.6610630321005216,
-  "lech": -0.0010630321005216103,
+  "tinh_lai": -0.6620133620976861,
+  "lech": -0.0020133620976861,
   "trang_thai": "khớp",
-  "nguon": "GK_01, ngưỡng FPR_val = 10%",
+  "nguon": "GK_01, ngưỡng T*",
   "ghi_chu": ""
  },
  {
@@ -7352,8 +7352,8 @@
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 5% của lớp tấn công: tổ hợp",
   "bao_cao": -0.0,
-  "tinh_lai": -0.003846579440440608,
-  "lech": -0.003846579440440608,
+  "tinh_lai": -0.004603319172753029,
+  "lech": -0.004603319172753029,
   "trang_thai": "khớp",
   "nguon": "GK_01",
   "ghi_chu": ""
@@ -7374,8 +7374,8 @@
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 5% của lớp tấn công: p",
   "bao_cao": 0.02,
-  "tinh_lai": 0.020473147667093634,
-  "lech": 0.00047314766709363396,
+  "tinh_lai": 0.020264367400698702,
+  "lech": 0.0002643674006987014,
   "trang_thai": "khớp",
   "nguon": "ttest_rel",
   "ghi_chu": ""
@@ -7385,10 +7385,10 @@
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 10% của lớp tấn công: chỉ L_rec",
   "bao_cao": -0.11,
-  "tinh_lai": -0.10500000772678986,
-  "lech": 0.004999992273210144,
+  "tinh_lai": -0.10595033772395442,
+  "lech": 0.004049662276045585,
   "trang_thai": "khớp",
-  "nguon": "GK_01, ngưỡng FPR_val = 10%",
+  "nguon": "GK_01, ngưỡng T*",
   "ghi_chu": ""
  },
  {
@@ -7396,8 +7396,8 @@
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 10% của lớp tấn công: tổ hợp",
   "bao_cao": 0.4,
-  "tinh_lai": 0.3988466806000293,
-  "lech": -0.0011533193999707092,
+  "tinh_lai": 0.39808994086771693,
+  "lech": -0.0019100591322830929,
   "trang_thai": "khớp",
   "nguon": "GK_01",
   "ghi_chu": ""
@@ -7417,9 +7417,9 @@
   "nhom": "kde",
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 10% của lớp tấn công: p",
-  "bao_cao": 0.045,
-  "tinh_lai": 0.04465990098483824,
-  "lech": -0.0003400990151617572,
+  "bao_cao": 0.044,
+  "tinh_lai": 0.04434845447765699,
+  "lech": 0.00034845447765699533,
   "trang_thai": "khớp",
   "nguon": "ttest_rel",
   "ghi_chu": ""
@@ -7429,19 +7429,19 @@
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 95% của lớp thường: chỉ L_rec",
   "bao_cao": 0.82,
-  "tinh_lai": 0.8198704896997743,
-  "lech": -0.000129510300225677,
+  "tinh_lai": 0.8189201597026097,
+  "lech": -0.0010798402973902776,
   "trang_thai": "khớp",
-  "nguon": "GK_01, ngưỡng FPR_val = 10%",
+  "nguon": "GK_01, ngưỡng T*",
   "ghi_chu": ""
  },
  {
   "nhom": "kde",
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 95% của lớp thường: tổ hợp",
-  "bao_cao": 0.62,
-  "tinh_lai": 0.615121449541704,
-  "lech": -0.004878550458295994,
+  "bao_cao": 0.61,
+  "tinh_lai": 0.6143647098093915,
+  "lech": 0.00436470980939152,
   "trang_thai": "khớp",
   "nguon": "GK_01",
   "ghi_chu": ""
@@ -7461,9 +7461,9 @@
   "nhom": "kde",
   "muc": "Bảng 4.18",
   "mo_ta": "Phân vị 95% của lớp thường: p",
-  "bao_cao": 0.041,
-  "tinh_lai": 0.04067605825238472,
-  "lech": -0.0003239417476152834,
+  "bao_cao": 0.04,
+  "tinh_lai": 0.04031687678113324,
+  "lech": 0.0003168767811332421,
   "trang_thai": "khớp",
   "nguon": "ttest_rel",
   "ghi_chu": ""
@@ -7477,7 +7477,7 @@
   "lech": 0.0009503299971646006,
   "trang_thai": "khớp",
   "nguon": "GK_01",
-  "ghi_chu": "Số trong bảng tính theo ngưỡng FPR_val = 10% (script week12), tiêu đề ghi T*; theo T*: p = 0,020 / 0,044 / 0,040"
+  "ghi_chu": "Script week12 tính theo ngưỡng FPR_val = 10%; từ tuần 18 Bảng 4.18 ghi theo T* (p = 0,020 / 0,044 / 0,040), đúng với tiêu đề"
  },
  {
   "nhom": "dulieu",
@@ -10157,10 +10157,10 @@
   "muc": "Bảng 4.16",
   "mo_ta": "MSLG-CAE VRAM lô 1",
   "bao_cao": 69.039,
-  "tinh_lai": null,
-  "lech": null,
-  "trang_thai": "CHƯA CÓ NGUỒN",
-  "nguon": "notebook không in VRAM lô 1; chưa có minh chứng",
+  "tinh_lai": 69.0386,
+  "lech": -0.00039999999999906777,
+  "trang_thai": "khớp",
+  "nguon": "docs/logs/week16/results/latency_vram_summary.csv (số tổng hợp, chưa có số từng lần chia)",
   "ghi_chu": ""
  },
  {
@@ -10212,10 +10212,10 @@
   "muc": "Bảng 4.16",
   "mo_ta": "CNN-AE VRAM lô 1",
   "bao_cao": 68.803,
-  "tinh_lai": null,
-  "lech": null,
-  "trang_thai": "CHƯA CÓ NGUỒN",
-  "nguon": "notebook không in VRAM lô 1; chưa có minh chứng",
+  "tinh_lai": 68.8032,
+  "lech": 0.0002000000000066393,
+  "trang_thai": "khớp",
+  "nguon": "docs/logs/week16/results/latency_vram_summary.csv (số tổng hợp, chưa có số từng lần chia)",
   "ghi_chu": ""
  },
  {
@@ -10267,10 +10267,10 @@
   "muc": "Bảng 4.16",
   "mo_ta": "LSTM-AE VRAM lô 1",
   "bao_cao": 75.496,
-  "tinh_lai": null,
-  "lech": null,
-  "trang_thai": "CHƯA CÓ NGUỒN",
-  "nguon": "notebook không in VRAM lô 1; chưa có minh chứng",
+  "tinh_lai": 75.4957,
+  "lech": -0.0002999999999957481,
+  "trang_thai": "khớp",
+  "nguon": "docs/logs/week16/results/latency_vram_summary.csv (số tổng hợp, chưa có số từng lần chia)",
   "ghi_chu": ""
  },
  {

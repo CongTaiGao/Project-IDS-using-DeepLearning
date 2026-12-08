@@ -368,11 +368,11 @@ def nhom_epoch():
     # test: RQ1 trần 50 (GK_01) vs C3 cắt bỏ trần 30 (GK_01), 3 lần chia chung
     a50 = [tai_npz(GK01 / f"raw_scores_split{k}_MSLG-CAE.npz")[2] for k in range(1, 4)]
     a30 = [tai_npz(GK01 / f"raw_scores_ablation_split{k}_ab_C3_L_con.npz")[2] for k in range(1, 4)]
-    for c, b30, b50 in [("AUROC", 0.9787, 0.9714), ("Recall", 0.9492, 0.9293)]:
+    for c, b30, b50 in [("AUROC", 0.9787, 0.9714), ("Recall", 0.9492, 0.9292)]:
         x30 = np.array([r[c] for r in a30]); x50 = np.array([r[c] for r in a50])
         ghi("Mục 4.1.3", f"Test {c} trần 30", b30, x30.mean(), "GK_01 ablation C3 (3 lần chia)")
         ghi("Mục 4.1.3", f"Test {c} trần 50", b50, x50.mean(), "GK_01 RQ1 MSLG-CAE (3 lần chia), ngưỡng T*",
-            ghi_chu=("Báo cáo lấy từ so_30_50_epoch.json; script đó dùng ngưỡng FPR_val = 10% thay vì T*; theo T* là 0,9292"
+            ghi_chu=("so_30_50_epoch.json dùng ngưỡng FPR_val = 10% (0,9293); báo cáo sửa theo T* (0,9292) ở tuần 18"
                      if c == "Recall" else ""))
         ghi("Mục 4.1.3", f"Test {c}: số lần chia giảm khi lên 50", 3, int((x50 < x30).sum()), "GK_01")
         ghi("Mục 4.1.3", f"Test {c}: p (ttest_rel)", 0.18, stats.ttest_rel(x50, x30).pvalue, "GK_01")
@@ -408,7 +408,8 @@ def nhom_kde():
         neg = _np.sort(ben); k = int(_np.floor(len(neg) * 0.10)); t_fpr = _np.nextafter(neg[len(neg) - k - 1], _np.inf)
         t_f1 = chon_nguong(yv, sv)
         L = lambda x: _np.sign(x) * _np.log1p(_np.abs(x))
-        vt = L((st - tam) / rong); t = L((t_fpr - tam) / rong)
+        # OVL và khoảng cách trung vị không phụ thuộc ngưỡng; phân vị so với ngưỡng tính theo T* (tuần 18: Bảng 4.18 đổi sang T*)
+        vt = L((st - tam) / rong); t = L((t_f1 - tam) / rong)
         g = _np.linspace(vt.min(), vt.max(), 800)
         fb, fa = gaussian_kde(vt[yt == 0])(g), gaussian_kde(vt[yt == 1])(g)
         return dict(ovl=float(_np.trapezoid(_np.minimum(fb, fa), g)),
@@ -427,7 +428,7 @@ def nhom_kde():
     ghi("Mục 4.5", "Khoảng cách trung vị log, tổ hợp", 4.07, _np.mean([x["kc"] for x in R["ab_C3_L_con"]]), "GK_01")
     for row, key in zip(BANG["Bảng 4.18"][1:], ["a5", "a10", "b95"]):
         x2 = _np.array([x[key] for x in R["ab_C2_Gate"]]); x3 = _np.array([x[key] for x in R["ab_C3_L_con"]])
-        ghi("Bảng 4.18", f"{row[0]}: chỉ L_rec", so(row[1])[0], x2.mean(), "GK_01, ngưỡng FPR_val = 10%")
+        ghi("Bảng 4.18", f"{row[0]}: chỉ L_rec", so(row[1])[0], x2.mean(), "GK_01, ngưỡng T*")
         ghi("Bảng 4.18", f"{row[0]}: tổ hợp", so(row[2])[0], x3.mean(), "GK_01")
         tot = (x3 < x2) if key == "b95" else (x3 > x2)
         v = so(row[3]); ghi("Bảng 4.18", f"{row[0]}: số lần chia tốt hơn", v[0], int(tot.sum()), "GK_01")
@@ -446,8 +447,8 @@ def nhom_kde():
         a1 = _np.mean([q(z, True) for z in zs], axis=0); a0 = _np.mean([q(z, False) for z in zs], axis=0)
         ch = max(ch, float(_np.abs(a1 - a0).max()))
     ghi("Bảng 4.18", "Chênh lớn nhất của các phân vị nếu dùng đúng T* thay cho ngưỡng FPR_val = 10%", 0.0, ch, "GK_01",
-        dung_sai=0.005, ghi_chu="Số trong bảng tính theo ngưỡng FPR_val = 10% (script week12), tiêu đề ghi T*; "
-                                "theo T*: p = 0,020 / 0,044 / 0,040")
+        dung_sai=0.005, ghi_chu="Script week12 tính theo ngưỡng FPR_val = 10%; từ tuần 18 Bảng 4.18 ghi theo T* "
+                                "(p = 0,020 / 0,044 / 0,040), đúng với tiêu đề")
 
 
 NHOM.update(epoch=nhom_epoch, lambda_=nhom_lambda, kde=nhom_kde)

@@ -121,7 +121,14 @@ def nhom_khac():
         K.ghi("Bảng 4.16", f"{row[0]} độ trễ lô 1 (std)", b1s, r.b1.std(ddof=1), nguon, dung_sai=0.002)
         K.ghi("Bảng 4.16", f"{row[0]} lô 256 (TB)", b256, r.b256.mean(), nguon, dung_sai=0.0006)
         K.ghi("Bảng 4.16", f"{row[0]} VRAM lô 256 (TB)", v256, r.vram.mean(), nguon, dung_sai=0.06)
-        K.ghi("Bảng 4.16", f"{row[0]} VRAM lô 1", K.so(row[3])[0], None, "notebook không in VRAM lô 1; chưa có minh chứng")
+        # SV1 bổ sung file tổng hợp ngày 01/12 (commit 5b255c8); file từng lần chia không có VRAM lô 1
+        tong = K.ROOT / "docs/logs/week16/results/latency_vram_summary.csv"
+        v1 = None
+        if tong.exists():
+            s = pd.read_csv(tong)
+            v1 = float(s[(s.Model == row[0]) & (s.Batch == 1)].peak_vram_mb_mean.iloc[0])
+        K.ghi("Bảng 4.16", f"{row[0]} VRAM lô 1", K.so(row[3])[0], v1,
+              "docs/logs/week16/results/latency_vram_summary.csv (số tổng hợp, chưa có số từng lần chia)", dung_sai=0.0006)
     kd = json.loads((K.ROOT / "src/python/week12/ket_qua/kde_loss_thuan_va_ket_hop.json").read_text(encoding="utf-8"))["theo_nhom"]
     c2, c3 = list(kd.values())
     K.ghi("Mục 4.5 (Hình 4.6)", "Nhóm thường có chuỗi tấn công vượt ngưỡng (%)", 3.8, 100 * c2["Normal, URL có payload"]["ti_le_vuot_nguong"], "kde_loss_thuan_va_ket_hop.json", dung_sai=0.05)
