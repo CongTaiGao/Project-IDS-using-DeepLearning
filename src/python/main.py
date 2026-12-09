@@ -2,7 +2,6 @@
 
 import argparse as _argparse
 import os as _os
-import sys as _sys
 from pathlib import Path as _Path
 
 
@@ -44,8 +43,6 @@ def main():
     src_dir = _Path(__file__).resolve().parents[1]
     project_root = src_dir.parent
     _os.chdir(project_root)
-    if str(src_dir) not in _sys.path:
-        _sys.path.insert(0, str(src_dir))
     # # **Multi-Scale Latent-Gated Convolutional Autoencoder for Unsupervised HTTP Request Anomaly Detection** Thực hiện: - Cao Thông Thái - Phạm Thủy Tiên GVHD: TS. Trần Trung Tín ---
     # ### **Thư viện**
     # Cell 2
@@ -64,19 +61,58 @@ def main():
     import torch
     from torch import nn
 
+    if __package__:
+        from .visualization import (
+            plot_ablation_tsne,
+            plot_baseline_metrics,
+            plot_character_frequency,
+            plot_label_balance,
+            plot_request_lengths,
+            plot_training_history,
+        )
+        from .data import find_csv, prep_web, split_web
+        from .data import encode_char_level, encode_matrix
+        from .data import SplitContext, WebSource, make_loaders
+        from .data import reset_seed
+        from .classical import make_features
+        from .metrics import eval_t, make_stage_rows
+        from .models import make_dl
+        from .scoring import (
+            save_scores,
+        )
+        from .classical import make_ml
+        from .training import train_dl
+        from .resources import measure_latency_vram
+        from .ablation import run_ablation_case
+    else:
+        from visualization import (
+            plot_ablation_tsne,
+            plot_baseline_metrics,
+            plot_character_frequency,
+            plot_label_balance,
+            plot_request_lengths,
+            plot_training_history,
+        )
+        from data import find_csv, prep_web, split_web
+        from data import encode_char_level, encode_matrix
+        from data import SplitContext, WebSource, make_loaders
+        from data import reset_seed
+        from classical import make_features
+        from metrics import eval_t, make_stage_rows
+        from models import make_dl
+        from scoring import (
+            save_scores,
+        )
+        from classical import make_ml
+        from training import train_dl
+        from resources import measure_latency_vram
+        from ablation import run_ablation_case
+
     # ### **Kiểm tra GPU**
     # Cell 4
     import shutil
     import subprocess
 
-    from python.visualization import (
-        plot_ablation_tsne,
-        plot_baseline_metrics,
-        plot_character_frequency,
-        plot_label_balance,
-        plot_request_lengths,
-        plot_training_history,
-    )
 
     if shutil.which("nvidia-smi"):
         subprocess.run(["nvidia-smi"], check=False)
@@ -90,12 +126,14 @@ def main():
 
     # ### **Tiền xử lý truy vấn Web/HTTP**
     # Cell 6
-    from python.data import find_csv, prep_web, split_web
 
     data_dir = (
         "../datasets" if os.path.basename(os.getcwd()) == "src" else "datasets"
     )
-    data_path = find_csv(data_dir)
+    try:
+        data_path = find_csv(data_dir)
+    except FileNotFoundError as exc:
+        parser.error(f"{exc}. Place the SR-BH 2020 ZIP or data_capec_multilabel.csv under datasets/; see src/python/README.md")
     web_data = prep_web(data_path)
     print("Dataset:", data_path)
     # Chia nhóm request trước; vocabulary lấy từ Train benign cuối cùng.
@@ -116,7 +154,6 @@ def main():
 
     # ### **Tuần 2 - SV2: Char-level Indexing & Thống kê dữ liệu**
     # Cell 8
-    from python.data import encode_char_level, encode_matrix
 
     label_columns = [
         column
@@ -298,13 +335,11 @@ def main():
 
     # ### **Dataloader**
     # Cell 17
-    from python.data import SplitContext, WebSource, make_loaders
 
     web_source = WebSource(web_data, web_stamp, encoded_cache)
 
     # ### **Seed Init**
     # Cell 19
-    from python.data import reset_seed
 
     # Bật random_seeds để sinh bộ seed mới; tắt để tái hiện bộ seed cố định.
     random_seeds = False
@@ -385,20 +420,14 @@ def main():
     # #### **Đặc trưng cho Isolation Forest, One-Class SVM và LOF**
     # Cell 31
     # Cell 32
-    from python.classical import make_features
 
     # Cell 35
     # Cell 37
-    from python.metrics import eval_t, make_stage_rows
 
     # Cell 36
-    from python.models import make_dl
 
     # ### **Đánh giá 5 seeds MSLG-CAE và các baseline, gồm CNN-AE**
     # Cell 34
-    from python.scoring import (
-        save_scores,
-    )
 
     # Chọn T* trên Validation để tối đa F1 (beta=1), với FPR <= 10%.
     # Dùng cùng chính sách cho mọi mô hình.
@@ -512,8 +541,6 @@ def main():
 
     # Cell 38
     # Cell 39
-    from python.classical import make_ml
-    from python.training import train_dl
 
     # Khi báo cáo cuối: khóa hyperparameter trước khi xem Test.
 
@@ -840,7 +867,6 @@ def main():
         plot_baseline_metrics(base_test_stats, model_names)
 
         # Cell 44
-        from python.resources import measure_latency_vram
 
         # Đo latency suy luận và peak VRAM cho ba mô hình học sâu
 
@@ -941,7 +967,6 @@ def main():
 
     # ### **Ablation Study theo cơ chế bật/tắt**
     # Cell 46
-    from python.ablation import run_ablation_case
 
     # Cell 47
     ablation_cfg = {
@@ -1044,7 +1069,24 @@ def main():
                 stage_records.extend(case["stages"])
                 ablation_params[name] = case["params"]
                 if case["latent"] is not None:
+                    if ablation_tsne_data:
+                        first_latent = next(iter(ablation_tsne_data.values()))
+                        if not (np.array_equal(first_latent["ids"], case["latent"]["ids"])
+                                and np.array_equal(first_latent["y"], case["latent"]["y"])):
+                            raise ValueError("Các cấu hình t-SNE không dùng cùng mẫu và nhãn")
                     ablation_tsne_data[name] = case["latent"]
+                    keys = {
+                        "MS-CAE": "c1_z",
+                        "MSLG-CAE": "c2_z",
+                        "MSLG-CAE + L_con + L_sparse": "c3_z",
+                    }
+                    first = next(iter(ablation_tsne_data.values()))
+                    np.savez_compressed(
+                        os.path.join(results_dir, f"ablation_tsne_split{split_no}_seed{seed_id}.npz"),
+                        ids=first["ids"], y=first["y"], split=first["split"],
+                        split_seed=first["split_seed"], seed=first["seed"],
+                        **{keys[key]: value["z"] for key, value in ablation_tsne_data.items()},
+                    )
                 if case["stages"]:
                     pd.DataFrame(stage_records).to_csv(
                         os.path.join(results_dir, "mslg_stage_results.csv"),

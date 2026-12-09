@@ -5,8 +5,12 @@ from sklearn.decomposition import PCA
 from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader
 
-from python.losses import char_ce_tokens
-from python.models import set_score
+if __package__:
+    from .losses import char_ce_tokens
+    from .models import set_score
+else:
+    from losses import char_ce_tokens
+    from models import set_score
 
 
 def ce_scores(model, logits, ids):

@@ -45,12 +45,16 @@ import torch
 
 PKG_DIR = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("IDS_ROOT") or PKG_DIR.parents[1])
-if str(PKG_DIR.parent) not in sys.path:
-    sys.path.insert(0, str(PKG_DIR.parent))
-from python import data as _data
-from python import losses as _losses
-from python import models as _models
-from python import scoring as _scoring
+if __package__:
+    from . import data as _data
+    from . import losses as _losses
+    from . import models as _models
+    from . import scoring as _scoring
+else:
+    import data as _data
+    import losses as _losses
+    import models as _models
+    import scoring as _scoring
 
 CKPT = ROOT / "models" / "default" / "mslg_c3_benign_split_986923_seed_986923.pth"
 KET_QUA = ROOT / "models" / "default" / "five_seed_results.csv"

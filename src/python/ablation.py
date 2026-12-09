@@ -4,11 +4,18 @@ import os
 
 import torch
 
-from python.data import reset_seed
-from python.metrics import eval_t, make_stage_rows
-from python.models import build_conv_ae
-from python.scoring import get_latent, get_scores, save_scores, set_ft_score
-from python.training import fit_checkpoint
+if __package__:
+    from .data import reset_seed
+    from .metrics import eval_t, make_stage_rows
+    from .models import build_conv_ae
+    from .scoring import get_latent, get_scores, save_scores, set_ft_score
+    from .training import fit_checkpoint
+else:
+    from data import reset_seed
+    from metrics import eval_t, make_stage_rows
+    from models import build_conv_ae
+    from scoring import get_latent, get_scores, save_scores, set_ft_score
+    from training import fit_checkpoint
 
 
 def run_ablation_case(

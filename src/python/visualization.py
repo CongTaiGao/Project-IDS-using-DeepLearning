@@ -62,7 +62,7 @@ def plot_label_balance(benign_count, attack_count):
     plt.show()
 
 
-def plot_training_history(history, split_no, seed, clip_norm=None):
+def plot_training_history(history, split_no, seed, clip_norm=None, output_dir=None, show=True):
     if history is None or history.empty:
         print(
             f"Chưa có lịch sử MSLG-CAE cho split {split_no}; "
@@ -112,10 +112,15 @@ def plot_training_history(history, split_no, seed, clip_norm=None):
         plt.grid(alpha=0.25)
         plt.legend()
         plt.tight_layout()
-        plt.show()
+        if output_dir is not None:
+            plt.savefig(output_dir / ("loss.png", "gradient_norm.png", "loss_gradients.png")[index], dpi=200, bbox_inches="tight")
+        if show:
+            plt.show()
+        else:
+            plt.close()
 
 
-def plot_baseline_metrics(test_stats, model_names):
+def plot_baseline_metrics(test_stats, model_names, output_dir=None, show=True):
     colors = sns.color_palette("Blues", n_colors=len(model_names) + 2)[2:]
     hatches = ("", "//", "", "", "//", "")
     for pair in (("Precision", "Recall"), ("F1", "F2"), ("AUROC", "AUPRC")):
@@ -159,7 +164,12 @@ def plot_baseline_metrics(test_stats, model_names):
             columnspacing=1.2,
         )
         figure.tight_layout(rect=(0, 0.12, 1, 1))
-        plt.show()
+        if output_dir is not None:
+            figure.savefig(output_dir / f"baseline_{pair[0]}_{pair[1]}.png", dpi=200, bbox_inches="tight")
+        if show:
+            plt.show()
+        else:
+            plt.close(figure)
 
     figure, axes = plt.subplots(2, 3, figsize=(16, 9))
     for axis, name in zip(axes.flat, model_names):
@@ -193,10 +203,15 @@ def plot_baseline_metrics(test_stats, model_names):
         )
         axis.set(title=name, xlabel="Dự đoán", ylabel="Thực tế")
     plt.tight_layout()
-    plt.show()
+    if output_dir is not None:
+        figure.savefig(output_dir / "baseline_confusion.png", dpi=200, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close(figure)
 
 
-def plot_ablation_tsne(ablation_data, config_names=None):
+def plot_ablation_tsne(ablation_data, config_names=None, output=None, show=True):
     if config_names is None:
         config_names = ("MS-CAE", "MSLG-CAE", "MSLG-CAE + L_con + L_sparse")
     if not all(name in ablation_data for name in config_names):
@@ -257,4 +272,9 @@ def plot_ablation_tsne(ablation_data, config_names=None):
         f"split {split_no}, seed {seed}"
     )
     figure.tight_layout(rect=(0, 0.10, 1, 0.94))
-    plt.show()
+    if output is not None:
+        figure.savefig(output, dpi=200, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close(figure)

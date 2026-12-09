@@ -66,8 +66,10 @@ def _show_plots(result_dir):
         .xs("Test", level="Tập")
         .reindex(models)
     )
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from python.visualization import plot_baseline_metrics
+    if __package__:
+        from .visualization import plot_baseline_metrics
+    else:
+        from visualization import plot_baseline_metrics
 
     plot_baseline_metrics(test_stats, models)
 
@@ -76,7 +78,10 @@ def main():
     project_root = Path(__file__).resolve().parents[2]
     os.chdir(project_root)
     parser = argparse.ArgumentParser(
-        description="Inspect saved baseline and ablation results without training."
+        description="Inspect saved baseline and ablation results without training.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=("Example (from the repository root; replace RUN_FOLDER):\n"
+                "  python src/python/view_results.py --results-dir docs/results/RUN_FOLDER --view metrics"),
     )
     parser.add_argument(
         "--results-dir",
@@ -89,6 +94,9 @@ def main():
         choices=("metrics", "ablation", "attacks", "plots"),
         help="Choose a saved result table or baseline plots to display.",
     )
+    if len(sys.argv) == 1:
+        parser.print_help(sys.stderr)
+        parser.exit(2)
     args = parser.parse_args()
     result_dir = Path(args.results_dir)
     if not result_dir.is_absolute():

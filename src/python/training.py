@@ -7,17 +7,30 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from python.data import reset_seed
-from python.losses import (
-    AdaptiveLambdaCon,
-    adaptive_loss,
-    aug_ids,
-    gradient_norm_ratio,
-    mask_chars,
-    shared_encoder_parameters,
-)
-from python.models import MS1DCNNAE, make_dl
-from python.scoring import get_scores
+if __package__:
+    from .data import reset_seed
+    from .losses import (
+        AdaptiveLambdaCon,
+        adaptive_loss,
+        aug_ids,
+        gradient_norm_ratio,
+        mask_chars,
+        shared_encoder_parameters,
+    )
+    from .models import MS1DCNNAE, make_dl
+    from .scoring import get_scores
+else:
+    from data import reset_seed
+    from losses import (
+        AdaptiveLambdaCon,
+        adaptive_loss,
+        aug_ids,
+        gradient_norm_ratio,
+        mask_chars,
+        shared_encoder_parameters,
+    )
+    from models import MS1DCNNAE, make_dl
+    from scoring import get_scores
 
 
 def reconstruction_loss(model, ids, model_input, criterion):
